@@ -61,7 +61,7 @@ class CatalogService
     public function featuredUmkm(int $limit = 4): array
     {
         return UmkmProfile::approved()
-            ->withCount(['products as products_count' => fn (Builder $q) => $q->published()])
+            ->withCount(['products as products_count' => fn ($q) => $q->published()])
             ->whereHas('products', fn (Builder $q) => $q->published())
             ->orderByDesc('products_count')
             ->limit($limit)
@@ -103,7 +103,7 @@ class CatalogService
     }
 
     /**
-     * @return array{products: LengthAwarePaginator<int, array<string, mixed>>, filters: array<string, mixed>}
+     * @return array{products: LengthAwarePaginator<int, array<mixed>>, filters: array<string, mixed>}
      */
     public function search(Request $request, int $perPage = 12, ?UmkmProfile $umkm = null): array
     {
@@ -162,8 +162,8 @@ class CatalogService
             default => $query->orderByDesc('products.created_at')->orderByDesc('products.id'),
         };
 
-        $paginator = $query->paginate($perPage)->withQueryString();
-        $paginator->through(fn (Product $p) => ProductCardResource::make($p)->resolve());
+        $paginator = $query->paginate($perPage)->withQueryString()
+            ->through(fn (Product $p): array => ProductCardResource::make($p)->resolve());
 
         return ['products' => $paginator, 'filters' => $filters];
     }

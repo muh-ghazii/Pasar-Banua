@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,7 @@ class CategoryRequest extends FormRequest
         $category = $this->route('category');
 
         return [
-            'name' => ['required', 'string', 'min:3', 'max:80', Rule::unique('categories', 'name')->ignore($category?->id)],
+            'name' => ['required', 'string', 'min:3', 'max:80', Rule::unique('categories', 'name')->ignore($category instanceof Category ? $category->id : null)],
             'description' => ['nullable', 'string', 'max:255'],
             'icon' => ['required', Rule::in(self::ICONS)],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],

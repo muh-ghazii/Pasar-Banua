@@ -28,7 +28,7 @@ class ProductCardResource extends JsonResource
             'sold_count' => $this->sold_count,
             'is_featured' => $this->is_featured,
             'image_url' => $this->images->first()?->url(),
-            'image_alt' => $this->images->first()?->alt ?? $this->name,
+            'image_alt' => $this->images->first()->alt ?? $this->name,
             'category' => $this->category ? [
                 'name' => $this->category->name,
                 'slug' => $this->category->slug,

@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Penyimpanan gambar lewat Laravel Filesystem. Nama file asli tidak dipakai;
@@ -22,7 +23,13 @@ class ImageStorage
 
         $name = Str::lower(Str::random(32)).'.'.$extension;
 
-        return $file->storeAs(trim($directory, '/'), $name, $this->disk());
+        $path = $file->storeAs(trim($directory, '/'), $name, $this->disk());
+
+        if ($path === false) {
+            throw new RuntimeException('Gagal menyimpan gambar ke storage.');
+        }
+
+        return $path;
     }
 
     public function delete(?string $path): void

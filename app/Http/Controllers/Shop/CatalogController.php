@@ -133,6 +133,10 @@ class CatalogController extends Controller
     {
         $parts = preg_split('/\s+/', trim($name));
 
+        if ($parts === false) {
+            return $name;
+        }
+
         return count($parts) > 1
             ? $parts[0].' '.mb_substr($parts[count($parts) - 1], 0, 1).'.'
             : $parts[0];

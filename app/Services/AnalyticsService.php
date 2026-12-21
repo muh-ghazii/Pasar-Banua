@@ -12,6 +12,7 @@ use App\Models\ProductReview;
 use App\Models\UmkmProfile;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -23,8 +24,10 @@ class AnalyticsService
 {
     /**
      * Pesanan yang dihitung sebagai transaksi (bukan dibatalkan).
+     *
+     * @return Builder<Order>
      */
-    private function transactions()
+    private function transactions(): Builder
     {
         return Order::query()->where('status', '!=', OrderStatus::Cancelled->value);
     }
@@ -126,7 +129,7 @@ class AnalyticsService
         for ($i = 0; $i < $months; $i++) {
             $month = $start->addMonths($i);
             $buckets[$month->format('Y-m')] = [
-                'label' => $month->locale('id')->translatedFormat('M y'),
+                'label' => $month->settings(['locale' => 'id'])->translatedFormat('M y'),
                 'key' => $month->format('Y-m'),
                 'orders' => 0,
                 'revenue' => 0,
@@ -176,11 +179,13 @@ class AnalyticsService
     }
 
     /**
-     * @return array<int, array{name: string, slug: string, city: string, orders: int, revenue: int}>
+     * @return array<int, array{id: int, name: string, slug: string, city: string, orders: int, revenue: int}>
      */
     public function topUmkm(int $limit = 5): array
     {
+        // Baris agregat, bukan model Order: pakai query builder dasar.
         $rows = $this->transactions()
+            ->toBase()
             ->select('umkm_profile_id', DB::raw('COUNT(*) as orders'), DB::raw('SUM(total) as revenue'))
             ->groupBy('umkm_profile_id')
             ->orderByDesc('revenue')

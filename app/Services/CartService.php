@@ -31,7 +31,7 @@ class CartService
 
     public function current(?User $user, bool $create = false): ?Cart
     {
-        $owner = $user?->id ?? 'guest';
+        $owner = $user->id ?? 'guest';
 
         if ($this->resolved && $this->resolvedFor === $owner && ($create || $this->resolved->exists)) {
             return $this->resolved;
@@ -69,7 +69,7 @@ class CartService
                 ->lockForUpdate()
                 ->first();
 
-            $newQuantity = min(($item?->quantity ?? 0) + max($quantity, 1), $product->stock);
+            $newQuantity = min(($item->quantity ?? 0) + max($quantity, 1), $product->stock);
 
             if ($item) {
                 $item->update(['quantity' => $newQuantity]);
@@ -133,7 +133,7 @@ class CartService
                         ->where('product_id', $guestItem->product_id)
                         ->first();
 
-                    $quantity = min(($existing?->quantity ?? 0) + $guestItem->quantity, $product->stock);
+                    $quantity = min(($existing->quantity ?? 0) + $guestItem->quantity, $product->stock);
 
                     CartItem::updateOrCreate(
                         ['cart_id' => $target->id, 'product_id' => $guestItem->product_id],

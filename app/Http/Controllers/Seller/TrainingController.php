@@ -44,7 +44,7 @@ class TrainingController extends SellerController
 
         $all = TrainingMaterial::published()->orderBy('sort_order')->orderBy('id')->get(['id', 'title', 'slug']);
         $index = $all->search(fn ($m) => $m->id === $training->id);
-        $completedAt = $request->user()->completedTrainings()->whereKey($training->id)->first()?->pivot?->completed_at;
+        $completedAt = $request->user()->completedTrainings()->whereKey($training->id)->value('training_progress.completed_at');
 
         $link = fn ($m) => $m ? ['title' => $m->title, 'slug' => $m->slug] : null;
 

@@ -17,7 +17,7 @@ class UmkmDirectoryController extends Controller
         $city = (string) $request->query('kota', '');
 
         $umkms = UmkmProfile::approved()
-            ->withCount(['products as products_count' => fn (Builder $q) => $q->published()])
+            ->withCount(['products as products_count' => fn ($q) => $q->published()])
             ->whereHas('products', fn (Builder $q) => $q->published())
             ->when($city !== '', fn ($q) => $q->where('city', $city))
             ->orderByDesc('products_count')

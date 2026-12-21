@@ -13,6 +13,25 @@ class CheckoutRequest extends FormRequest
     }
 
     /**
+     * Data pesanan yang sudah tervalidasi, dengan tipe yang jelas untuk OrderService.
+     *
+     * @return array{recipient_name: string, phone: string, address_line: string, city: string, postal_code: ?string, notes: ?string, payment_method: string, save_address: bool}
+     */
+    public function orderData(): array
+    {
+        return [
+            'recipient_name' => $this->string('recipient_name')->toString(),
+            'phone' => $this->string('phone')->toString(),
+            'address_line' => $this->string('address_line')->toString(),
+            'city' => $this->string('city')->toString(),
+            'postal_code' => $this->filled('postal_code') ? $this->string('postal_code')->toString() : null,
+            'notes' => $this->filled('notes') ? $this->string('notes')->toString() : null,
+            'payment_method' => $this->string('payment_method')->toString(),
+            'save_address' => $this->boolean('save_address'),
+        ];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function rules(): array

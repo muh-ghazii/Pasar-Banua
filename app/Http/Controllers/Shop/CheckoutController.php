@@ -57,10 +57,7 @@ class CheckoutController extends Controller
             return back()->withErrors(['cart' => 'Ada produk yang stoknya habis. Hapus produk tersebut dari keranjang sebelum checkout.']);
         }
 
-        $placed = $orders->placeFromCart($request->user(), [
-            ...$request->validated(),
-            'save_address' => $request->boolean('save_address'),
-        ]);
+        $placed = $orders->placeFromCart($request->user(), $request->orderData());
 
         $request->session()->flash('placed_orders', $placed->pluck('number')->all());
 

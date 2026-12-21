@@ -18,7 +18,7 @@ class UmkmProfileFactory extends Factory
      */
     public function definition(): array
     {
-        $name = 'UMKM '.fake()->unique()->words(2, true);
+        $name = 'UMKM '.ucfirst(fake()->unique()->word()).' '.ucfirst(fake()->word());
 
         return [
             'user_id' => User::factory()->seller(),

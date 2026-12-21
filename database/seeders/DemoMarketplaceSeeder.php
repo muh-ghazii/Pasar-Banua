@@ -15,6 +15,7 @@ use App\Models\ProductStory;
 use App\Models\UmkmProfile;
 use App\Models\User;
 use App\Support\Slug;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -366,7 +367,7 @@ class DemoMarketplaceSeeder extends Seeder
     /**
      * @param  array<int, array<int, string>>  $comments
      */
-    private function review(Product $product, User $customer, array $comments, $at): void
+    private function review(Product $product, User $customer, array $comments, CarbonImmutable $at): void
     {
         if (ProductReview::where('product_id', $product->id)->where('user_id', $customer->id)->exists()) {
             return;

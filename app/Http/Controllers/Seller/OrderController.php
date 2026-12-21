@@ -41,7 +41,7 @@ class OrderController extends SellerController
 
         return Inertia::render('seller/orders/index', [
             'orders' => $orders,
-            'filters' => ['status' => $status?->value ?? '', 'q' => $q],
+            'filters' => ['status' => $status->value ?? '', 'q' => $q],
             'counts' => collect(OrderStatus::cases())->mapWithKeys(fn ($s) => [$s->value => (int) ($counts[$s->value] ?? 0)])->all()
                 + ['all' => (int) $counts->sum()],
         ]);

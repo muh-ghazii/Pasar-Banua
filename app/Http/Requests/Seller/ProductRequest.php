@@ -65,7 +65,7 @@ class ProductRequest extends FormRequest
                 }
 
                 $product = $this->route('product');
-                $removed = collect($this->input('removed_images', []))->map(fn ($id) => (int) $id)->all();
+                $removed = $this->collect('removed_images')->map(fn ($id) => (int) $id)->all();
                 $existing = $product instanceof Product
                     ? $product->images()->whereNotIn('id', $removed)->count()
                     : 0;

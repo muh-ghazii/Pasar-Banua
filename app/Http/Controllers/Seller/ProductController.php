@@ -38,7 +38,7 @@ class ProductController extends SellerController
 
         return Inertia::render('seller/products/index', [
             'products' => $products,
-            'filters' => ['q' => $q, 'status' => $status?->value ?? '', 'kategori' => $category],
+            'filters' => ['q' => $q, 'status' => $status->value ?? '', 'kategori' => $category],
             'counts' => collect(ProductStatus::cases())->mapWithKeys(fn ($s) => [$s->value => (int) ($counts[$s->value] ?? 0)])->all()
                 + ['all' => (int) $counts->sum()],
             'categories' => Category::active()->ordered()->get(['id', 'name', 'slug'])->all(),

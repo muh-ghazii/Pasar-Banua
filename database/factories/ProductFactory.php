@@ -19,7 +19,7 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
-        $name = ucfirst(fake()->unique()->words(3, true));
+        $name = ucfirst(fake()->unique()->word().' '.fake()->word().' '.fake()->word());
 
         return [
             'umkm_profile_id' => UmkmProfile::factory(),

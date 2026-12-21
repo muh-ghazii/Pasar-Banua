@@ -2,9 +2,22 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $product_id
+ * @property string $title
+ * @property string $body
+ * @property string|null $process_note
+ * @property string|null $material_note
+ * @property string|null $cultural_note
+ * @property bool $is_verified
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ */
 class ProductStory extends Model
 {
     protected $fillable = [
@@ -19,6 +32,9 @@ class ProductStory extends Model
         return ['is_verified' => 'boolean'];
     }
 
+    /**
+     * @return BelongsTo<Product, $this>
+     */
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

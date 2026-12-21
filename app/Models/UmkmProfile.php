@@ -4,14 +4,41 @@ namespace App\Models;
 
 use App\Enums\UmkmStatus;
 use App\Support\Media;
+use Carbon\CarbonImmutable;
+use Database\Factories\UmkmProfileFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string $name
+ * @property string $slug
+ * @property string|null $tagline
+ * @property string|null $description
+ * @property string|null $story
+ * @property string $city
+ * @property string|null $address
+ * @property string|null $phone
+ * @property string|null $whatsapp
+ * @property string|null $instagram
+ * @property string|null $logo_path
+ * @property string|null $cover_path
+ * @property UmkmStatus $status
+ * @property CarbonImmutable|null $verified_at
+ * @property string|null $rejection_reason
+ * @property bool $is_demo
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
+ * @property-read int|null $products_count
+ * @property-read int|null $orders_count
+ */
 class UmkmProfile extends Model
 {
+    /** @use HasFactory<UmkmProfileFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -32,21 +59,34 @@ class UmkmProfile extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return HasMany<Product, $this>
+     */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }
 
+    /**
+     * @return HasMany<Order, $this>
+     */
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
     }
 
+    /**
+     * @param  Builder<UmkmProfile>  $query
+     * @return Builder<UmkmProfile>
+     */
     public function scopeApproved(Builder $query): Builder
     {
         return $query->where('status', UmkmStatus::Approved);

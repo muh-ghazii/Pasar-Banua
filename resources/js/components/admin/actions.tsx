@@ -85,29 +85,46 @@ export function ReasonDialog({
                         </div>
                     )}
                     <div className="grid gap-1.5">
-                        <label htmlFor="reason" className="text-[0.8125rem] font-semibold text-navy">
+                        <label
+                            htmlFor="reason"
+                            className="text-[0.8125rem] font-semibold text-navy"
+                        >
                             Alasan<span className="ml-0.5 text-brick">*</span>
                         </label>
                         <Textarea
                             id="reason"
                             value={form.data.reason}
-                            onChange={(e) => form.setData('reason', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('reason', e.target.value)
+                            }
                             placeholder={placeholder}
                             rows={4}
                             maxLength={500}
                             aria-invalid={!!form.errors.reason}
                         />
                         {form.errors.reason && (
-                            <p role="alert" className="text-xs font-medium text-brick">
+                            <p
+                                role="alert"
+                                className="text-xs font-medium text-brick"
+                            >
                                 {form.errors.reason}
                             </p>
                         )}
                     </div>
                     <DialogFooter className="gap-2 sm:gap-2">
-                        <Button type="button" variant="outline" onClick={() => close(false)} disabled={form.processing}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => close(false)}
+                            disabled={form.processing}
+                        >
                             Batal
                         </Button>
-                        <Button type="submit" variant="destructive" disabled={form.processing}>
+                        <Button
+                            type="submit"
+                            variant="destructive"
+                            disabled={form.processing}
+                        >
                             {form.processing && <Spinner />}
                             {confirmLabel}
                         </Button>
@@ -147,7 +164,13 @@ export function ConfirmPostButton({
 
     return (
         <>
-            <Button type="button" variant={variant} size={size} className={className} onClick={() => setOpen(true)}>
+            <Button
+                type="button"
+                variant={variant}
+                size={size}
+                className={className}
+                onClick={() => setOpen(true)}
+            >
                 {children}
             </Button>
             <ConfirmDialog

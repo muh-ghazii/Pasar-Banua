@@ -31,7 +31,11 @@ export default function ListSearch({
             }
         });
 
-        router.get(path, query, { preserveState: true, preserveScroll: true, replace: true });
+        router.get(path, query, {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        });
     };
 
     return (

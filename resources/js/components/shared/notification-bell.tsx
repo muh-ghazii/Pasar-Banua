@@ -9,7 +9,11 @@ import {
 import { timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-export default function NotificationBell({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
+export default function NotificationBell({
+    tone = 'dark',
+}: {
+    tone?: 'dark' | 'light';
+}) {
     const { notifications } = usePage().props;
 
     if (!notifications) {
@@ -35,19 +39,30 @@ export default function NotificationBell({ tone = 'dark' }: { tone?: 'dark' | 'l
                     <Bell className="size-5" strokeWidth={1.75} />
                     {notifications.unread > 0 && (
                         <span className="absolute top-1.5 right-1.5 flex min-w-4 items-center justify-center rounded-full bg-brick px-1 text-[0.6rem] leading-4 font-bold text-white ring-2 ring-cream">
-                            {notifications.unread > 9 ? '9+' : notifications.unread}
+                            {notifications.unread > 9
+                                ? '9+'
+                                : notifications.unread}
                         </span>
                     )}
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[min(22rem,calc(100vw-1.5rem))] p-0">
+            <DropdownMenuContent
+                align="end"
+                className="w-[min(22rem,calc(100vw-1.5rem))] p-0"
+            >
                 <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                    <p className="font-heading text-sm font-bold text-navy">Notifikasi</p>
+                    <p className="font-heading text-sm font-bold text-navy">
+                        Notifikasi
+                    </p>
                     {notifications.unread > 0 && (
                         <button
                             type="button"
                             onClick={() =>
-                                router.post('/notifikasi/baca-semua', {}, { preserveScroll: true })
+                                router.post(
+                                    '/notifikasi/baca-semua',
+                                    {},
+                                    { preserveScroll: true },
+                                )
                             }
                             className="inline-flex items-center gap-1 text-xs font-semibold text-teal hover:underline"
                         >
@@ -75,7 +90,9 @@ export default function NotificationBell({ tone = 'dark' }: { tone?: 'dark' | 'l
                                     <span
                                         className={cn(
                                             'mt-1.5 size-2 shrink-0 rounded-full',
-                                            n.read ? 'bg-transparent' : 'bg-teal',
+                                            n.read
+                                                ? 'bg-transparent'
+                                                : 'bg-teal',
                                         )}
                                     />
                                     <span className="min-w-0">

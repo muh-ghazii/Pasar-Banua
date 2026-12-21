@@ -42,32 +42,54 @@ export default function AdminTrainingForm({
     return (
         <>
             <Head title={material ? 'Ubah materi' : 'Materi baru'} />
-            <Link href="/admin/pelatihan" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+            <Link
+                href="/admin/pelatihan"
+                className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
+            >
                 <ArrowLeft className="size-4" />
                 Pelatihan UMKM
             </Link>
             <PageHeader
-                title={material ? 'Ubah materi pelatihan' : 'Materi pelatihan baru'}
+                title={
+                    material ? 'Ubah materi pelatihan' : 'Materi pelatihan baru'
+                }
                 description="Tulis dengan bahasa sederhana dan langkah yang bisa langsung dipraktikkan oleh pelaku UMKM."
             />
 
-            <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <form
+                onSubmit={submit}
+                className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]"
+            >
                 <section className="grid content-start gap-5 rounded-2xl border border-border/80 bg-card p-5 shadow-soft sm:p-6">
-                    <FormField label="Judul" htmlFor="title" error={form.errors.title} required>
+                    <FormField
+                        label="Judul"
+                        htmlFor="title"
+                        error={form.errors.title}
+                        required
+                    >
                         <Input
                             id="title"
                             value={form.data.title}
-                            onChange={(e) => form.setData('title', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('title', e.target.value)
+                            }
                             maxLength={160}
                             required
                             aria-invalid={!!form.errors.title}
                         />
                     </FormField>
-                    <FormField label="Ringkasan" htmlFor="summary" error={form.errors.summary} hint="Tampil di daftar materi, maksimal 240 karakter.">
+                    <FormField
+                        label="Ringkasan"
+                        htmlFor="summary"
+                        error={form.errors.summary}
+                        hint="Tampil di daftar materi, maksimal 240 karakter."
+                    >
                         <Textarea
                             id="summary"
                             value={form.data.summary}
-                            onChange={(e) => form.setData('summary', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('summary', e.target.value)
+                            }
                             maxLength={240}
                             rows={2}
                         />
@@ -82,7 +104,9 @@ export default function AdminTrainingForm({
                         <Textarea
                             id="content"
                             value={form.data.content}
-                            onChange={(e) => form.setData('content', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('content', e.target.value)
+                            }
                             rows={16}
                             className="font-mono text-[0.85rem] leading-relaxed"
                             aria-invalid={!!form.errors.content}
@@ -91,8 +115,20 @@ export default function AdminTrainingForm({
                 </section>
 
                 <aside className="grid content-start gap-5 rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
-                    <FormField label="Topik" htmlFor="topic" error={form.errors.topic} required>
-                        <NativeSelect id="topic" value={form.data.topic} onChange={(e) => form.setData('topic', e.target.value)} className="sm:w-full">
+                    <FormField
+                        label="Topik"
+                        htmlFor="topic"
+                        error={form.errors.topic}
+                        required
+                    >
+                        <NativeSelect
+                            id="topic"
+                            value={form.data.topic}
+                            onChange={(e) =>
+                                form.setData('topic', e.target.value)
+                            }
+                            className="sm:w-full"
+                        >
                             {Object.entries(topics).map(([value, label]) => (
                                 <option key={value} value={value}>
                                     {label}
@@ -101,33 +137,61 @@ export default function AdminTrainingForm({
                         </NativeSelect>
                     </FormField>
                     <div className="grid grid-cols-2 gap-3">
-                        <FormField label="Durasi (menit)" htmlFor="duration" error={form.errors.duration_minutes} required>
+                        <FormField
+                            label="Durasi (menit)"
+                            htmlFor="duration"
+                            error={form.errors.duration_minutes}
+                            required
+                        >
                             <Input
                                 id="duration"
                                 type="number"
                                 min={1}
                                 max={240}
                                 value={form.data.duration_minutes}
-                                onChange={(e) => form.setData('duration_minutes', Number(e.target.value))}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'duration_minutes',
+                                        Number(e.target.value),
+                                    )
+                                }
                             />
                         </FormField>
-                        <FormField label="Urutan" htmlFor="order" error={form.errors.sort_order}>
+                        <FormField
+                            label="Urutan"
+                            htmlFor="order"
+                            error={form.errors.sort_order}
+                        >
                             <Input
                                 id="order"
                                 type="number"
                                 min={0}
                                 max={999}
                                 value={form.data.sort_order}
-                                onChange={(e) => form.setData('sort_order', Number(e.target.value))}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'sort_order',
+                                        Number(e.target.value),
+                                    )
+                                }
                             />
                         </FormField>
                     </div>
                     <label className="flex items-center justify-between gap-3 rounded-xl bg-cream-200/60 px-4 py-3">
                         <span>
-                            <span className="block text-sm font-semibold text-navy">Terbitkan</span>
-                            <span className="block text-xs text-muted-foreground">Draf tidak terlihat oleh penjual.</span>
+                            <span className="block text-sm font-semibold text-navy">
+                                Terbitkan
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                                Draf tidak terlihat oleh penjual.
+                            </span>
                         </span>
-                        <Switch checked={form.data.is_published} onCheckedChange={(v) => form.setData('is_published', v)} />
+                        <Switch
+                            checked={form.data.is_published}
+                            onCheckedChange={(v) =>
+                                form.setData('is_published', v)
+                            }
+                        />
                     </label>
                     <div className="flex flex-col gap-2">
                         <Button type="submit" disabled={form.processing}>

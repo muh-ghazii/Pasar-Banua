@@ -25,7 +25,11 @@ declare module '@inertiajs/core' {
             app: {
                 demo: boolean;
                 contact: { email: string; phone: string; address: string };
-                social: { instagram: string; facebook: string; youtube: string };
+                social: {
+                    instagram: string;
+                    facebook: string;
+                    youtube: string;
+                };
                 shippingFlat: number;
             };
             [key: string]: unknown;

@@ -15,7 +15,13 @@ export type FilterOptions = {
 
 type Patch = Partial<Omit<CatalogFilters, 'urut' | 'q'>>;
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({
+    title,
+    children,
+}: {
+    title: string;
+    children: React.ReactNode;
+}) {
     return (
         <fieldset className="border-b border-border py-5 first:pt-0 last:border-0">
             <legend className="mb-3 font-heading text-sm font-bold text-navy">
@@ -134,40 +140,63 @@ export default function CatalogFilterPanel({
                     className="grid gap-3"
                     onSubmit={(e) => {
                         e.preventDefault();
-                        onApply({ harga_min: toNumber(min), harga_maks: toNumber(max) });
+                        onApply({
+                            harga_min: toNumber(min),
+                            harga_maks: toNumber(max),
+                        });
                     }}
                 >
                     <div className="grid grid-cols-2 gap-2">
                         <div className="grid gap-1">
-                            <Label htmlFor="harga_min" className="text-xs text-muted-foreground">
+                            <Label
+                                htmlFor="harga_min"
+                                className="text-xs text-muted-foreground"
+                            >
                                 Minimum
                             </Label>
                             <Input
                                 id="harga_min"
                                 inputMode="numeric"
-                                placeholder={formatRupiah(options.priceRange.min)}
+                                placeholder={formatRupiah(
+                                    options.priceRange.min,
+                                )}
                                 value={min}
-                                onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))}
+                                onChange={(e) =>
+                                    setMin(e.target.value.replace(/\D/g, ''))
+                                }
                             />
                         </div>
                         <div className="grid gap-1">
-                            <Label htmlFor="harga_maks" className="text-xs text-muted-foreground">
+                            <Label
+                                htmlFor="harga_maks"
+                                className="text-xs text-muted-foreground"
+                            >
                                 Maksimum
                             </Label>
                             <Input
                                 id="harga_maks"
                                 inputMode="numeric"
-                                placeholder={formatRupiah(options.priceRange.max)}
+                                placeholder={formatRupiah(
+                                    options.priceRange.max,
+                                )}
                                 value={max}
-                                onChange={(e) => setMax(e.target.value.replace(/\D/g, ''))}
+                                onChange={(e) =>
+                                    setMax(e.target.value.replace(/\D/g, ''))
+                                }
                             />
                         </div>
                     </div>
                     <div className="flex gap-2">
-                        <Button type="submit" variant="navy" size="sm" className="flex-1">
+                        <Button
+                            type="submit"
+                            variant="navy"
+                            size="sm"
+                            className="flex-1"
+                        >
                             Terapkan harga
                         </Button>
-                        {(filters.harga_min !== null || filters.harga_maks !== null) && (
+                        {(filters.harga_min !== null ||
+                            filters.harga_maks !== null) && (
                             <Button
                                 type="button"
                                 variant="ghost"
@@ -175,7 +204,10 @@ export default function CatalogFilterPanel({
                                 onClick={() => {
                                     setMin('');
                                     setMax('');
-                                    onApply({ harga_min: null, harga_maks: null });
+                                    onApply({
+                                        harga_min: null,
+                                        harga_maks: null,
+                                    });
                                 }}
                             >
                                 Reset
@@ -190,9 +222,14 @@ export default function CatalogFilterPanel({
                     <Checkbox
                         id="tersedia"
                         checked={filters.tersedia}
-                        onCheckedChange={(v) => onApply({ tersedia: v === true })}
+                        onCheckedChange={(v) =>
+                            onApply({ tersedia: v === true })
+                        }
                     />
-                    <Label htmlFor="tersedia" className="text-sm font-normal text-navy">
+                    <Label
+                        htmlFor="tersedia"
+                        className="text-sm font-normal text-navy"
+                    >
                         Hanya tampilkan yang tersedia
                     </Label>
                 </div>

@@ -26,8 +26,17 @@ export default function OrderTimeline({
 }) {
     const steps = [
         { key: 'pending', label: 'Pesanan dibuat', at: order.created_at },
-        { key: 'processing', label: 'Diproses penjual', at: order.processed_at },
-        { key: 'shipped', label: 'Dikirim', at: order.shipped_at, note: order.tracking_note },
+        {
+            key: 'processing',
+            label: 'Diproses penjual',
+            at: order.processed_at,
+        },
+        {
+            key: 'shipped',
+            label: 'Dikirim',
+            at: order.shipped_at,
+            note: order.tracking_note,
+        },
         { key: 'completed', label: 'Selesai', at: order.completed_at },
     ];
 
@@ -58,7 +67,9 @@ export default function OrderTimeline({
                             <span
                                 className={cn(
                                     'absolute top-7 bottom-[-1.25rem] left-[0.8125rem] w-0.5',
-                                    done && all[i + 1]?.at ? 'bg-teal' : 'bg-border',
+                                    done && all[i + 1]?.at
+                                        ? 'bg-teal'
+                                        : 'bg-border',
                                 )}
                                 aria-hidden="true"
                             />
@@ -83,7 +94,11 @@ export default function OrderTimeline({
                             <p
                                 className={cn(
                                     'text-sm font-semibold',
-                                    isCancel ? 'text-brick' : done ? 'text-navy' : 'text-muted-foreground',
+                                    isCancel
+                                        ? 'text-brick'
+                                        : done
+                                          ? 'text-navy'
+                                          : 'text-muted-foreground',
                                 )}
                             >
                                 {step.label}

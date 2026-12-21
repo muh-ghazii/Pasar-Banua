@@ -46,7 +46,10 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                         label: t.label,
                         count: counts[t.value || 'all'],
                         active: filters.status === t.value,
-                        href: withQuery('/seller/pesanan', { status: t.value, q: filters.q }),
+                        href: withQuery('/seller/pesanan', {
+                            status: t.value,
+                            q: filters.q,
+                        }),
                     }))}
                 />
                 <ListSearch
@@ -60,7 +63,11 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
             {orders.data.length === 0 ? (
                 <EmptyState
                     icon={ClipboardList}
-                    title={isFiltered ? 'Tidak ada pesanan yang cocok' : 'Belum ada pesanan'}
+                    title={
+                        isFiltered
+                            ? 'Tidak ada pesanan yang cocok'
+                            : 'Belum ada pesanan'
+                    }
                     description={
                         isFiltered
                             ? 'Coba ubah filter status atau kata kunci pencarian.'
@@ -69,7 +76,9 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                     action={
                         isFiltered ? (
                             <Button asChild variant="outline">
-                                <Link href="/seller/pesanan">Lihat semua pesanan</Link>
+                                <Link href="/seller/pesanan">
+                                    Lihat semua pesanan
+                                </Link>
                             </Button>
                         ) : (
                             <Button asChild variant="outline">
@@ -97,11 +106,20 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                                             {o.number}
                                             <ChevronRight className="size-4 md:hidden" />
                                         </Link>
-                                        <p className="mt-0.5 text-xs text-muted-foreground">{formatDateTime(o.created_at)}</p>
-                                        <p className="mt-1 line-clamp-1 text-[0.8125rem] text-navy/80">
-                                            {o.items.map((i) => `${i.product_name} ×${i.quantity}`).join(', ')}
+                                        <p className="mt-0.5 text-xs text-muted-foreground">
+                                            {formatDateTime(o.created_at)}
                                         </p>
-                                        {o.is_demo && <DemoBadge className="mt-1.5 px-1.5 py-0 text-[0.6rem]" />}
+                                        <p className="mt-1 line-clamp-1 text-[0.8125rem] text-navy/80">
+                                            {o.items
+                                                .map(
+                                                    (i) =>
+                                                        `${i.product_name} ×${i.quantity}`,
+                                                )
+                                                .join(', ')}
+                                        </p>
+                                        {o.is_demo && (
+                                            <DemoBadge className="mt-1.5 px-1.5 py-0 text-[0.6rem]" />
+                                        )}
                                     </div>
                                 ),
                             },
@@ -110,8 +128,12 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                                 header: 'Penerima',
                                 cell: (o) => (
                                     <div className="text-sm md:text-left">
-                                        <p className="font-semibold text-navy">{o.recipient_name}</p>
-                                        <p className="text-xs text-muted-foreground">{o.city ?? '-'}</p>
+                                        <p className="font-semibold text-navy">
+                                            {o.recipient_name}
+                                        </p>
+                                        <p className="text-xs text-muted-foreground">
+                                            {o.city ?? '-'}
+                                        </p>
                                     </div>
                                 ),
                             },
@@ -119,12 +141,18 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                                 key: 'total',
                                 header: 'Total',
                                 align: 'right',
-                                cell: (o) => <span className="font-semibold text-navy">{formatRupiah(o.total)}</span>,
+                                cell: (o) => (
+                                    <span className="font-semibold text-navy">
+                                        {formatRupiah(o.total)}
+                                    </span>
+                                ),
                             },
                             {
                                 key: 'status',
                                 header: 'Status',
-                                cell: (o) => <OrderStatusBadge status={o.status} />,
+                                cell: (o) => (
+                                    <OrderStatusBadge status={o.status} />
+                                ),
                             },
                             {
                                 key: 'actions',
@@ -133,9 +161,21 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                                 align: 'right',
                                 cell: (o) => (
                                     <div className="flex flex-wrap items-center justify-end gap-2">
-                                        <OrderStatusActions order={o} size="sm" className="justify-end" />
-                                        <Button asChild variant="ghost" size="sm">
-                                            <Link href={`/seller/pesanan/${o.number}`}>Detail</Link>
+                                        <OrderStatusActions
+                                            order={o}
+                                            size="sm"
+                                            className="justify-end"
+                                        />
+                                        <Button
+                                            asChild
+                                            variant="ghost"
+                                            size="sm"
+                                        >
+                                            <Link
+                                                href={`/seller/pesanan/${o.number}`}
+                                            >
+                                                Detail
+                                            </Link>
                                         </Button>
                                     </div>
                                 ),

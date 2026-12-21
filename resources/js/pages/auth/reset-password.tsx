@@ -27,21 +27,64 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="email" className="font-semibold text-navy">Email</Label>
-                            <Input id="email" type="email" name="email" autoComplete="email" value={email} readOnly />
+                            <Label
+                                htmlFor="email"
+                                className="font-semibold text-navy"
+                            >
+                                Email
+                            </Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                value={email}
+                                readOnly
+                            />
                             <InputError message={errors.email} />
                         </div>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="password" className="font-semibold text-navy">Kata sandi baru</Label>
-                            <PasswordInput id="password" name="password" autoComplete="new-password" autoFocus placeholder="Minimal 8 karakter" passwordrules={passwordRules} />
+                            <Label
+                                htmlFor="password"
+                                className="font-semibold text-navy"
+                            >
+                                Kata sandi baru
+                            </Label>
+                            <PasswordInput
+                                id="password"
+                                name="password"
+                                autoComplete="new-password"
+                                autoFocus
+                                placeholder="Minimal 8 karakter"
+                                passwordrules={passwordRules}
+                            />
                             <InputError message={errors.password} />
                         </div>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="password_confirmation" className="font-semibold text-navy">Ulangi kata sandi baru</Label>
-                            <PasswordInput id="password_confirmation" name="password_confirmation" autoComplete="new-password" placeholder="Ketik ulang kata sandi" passwordrules={passwordRules} />
-                            <InputError message={errors.password_confirmation} />
+                            <Label
+                                htmlFor="password_confirmation"
+                                className="font-semibold text-navy"
+                            >
+                                Ulangi kata sandi baru
+                            </Label>
+                            <PasswordInput
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                autoComplete="new-password"
+                                placeholder="Ketik ulang kata sandi"
+                                passwordrules={passwordRules}
+                            />
+                            <InputError
+                                message={errors.password_confirmation}
+                            />
                         </div>
-                        <Button type="submit" size="lg" className="w-full" disabled={processing} data-test="reset-password-button">
+                        <Button
+                            type="submit"
+                            size="lg"
+                            className="w-full"
+                            disabled={processing}
+                            data-test="reset-password-button"
+                        >
                             {processing && <Spinner />}
                             Simpan kata sandi baru
                         </Button>

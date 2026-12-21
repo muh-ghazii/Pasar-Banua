@@ -6,13 +6,13 @@ Marketplace terkurasi untuk produk kuliner dan kerajinan khas Kalimantan Selatan
 
 ## Teknologi
 
-| Lapisan | Teknologi |
-|---|---|
-| Backend | Laravel 13, PHP 8.3, Laravel Fortify (autentikasi sesi) |
-| Frontend | React 19 + TypeScript, Inertia.js v3, Vite |
-| UI | Tailwind CSS v4, komponen shadcn/ui (Radix) yang disesuaikan, Lucide React |
-| Database | MySQL 8 (pengujian memakai SQLite in-memory) |
-| Testing | PHPUnit 12 |
+| Lapisan  | Teknologi                                                                  |
+| -------- | -------------------------------------------------------------------------- |
+| Backend  | Laravel 13, PHP 8.3, Laravel Fortify (autentikasi sesi)                    |
+| Frontend | React 19 + TypeScript, Inertia.js v3, Vite                                 |
+| UI       | Tailwind CSS v4, komponen shadcn/ui (Radix) yang disesuaikan, Lucide React |
+| Database | MySQL 8 (pengujian memakai SQLite in-memory)                               |
+| Testing  | PHPUnit 12                                                                 |
 
 Arsitektur monolitik: Laravel menangani routing, validasi (Form Request), otorisasi (Gate + Policy), dan business logic (folder `app/Services`). React hanya menerima data lewat Inertia dan tidak pernah mengakses database.
 
@@ -51,12 +51,12 @@ Buka http://localhost:8000. Untuk mengulang data demo: `php artisan migrate:fres
 
 Konfigurasi tambahan (opsional) di `.env`:
 
-| Variabel | Fungsi | Bawaan |
-|---|---|---|
-| `PASARBANUA_DEMO_DATA` | Seeder data demo & label DEMO | `true` |
-| `PASARBANUA_SHIPPING_FLAT` | Ongkir flat per UMKM (Rupiah) | `12000` |
-| `PASARBANUA_UPLOAD_DISK` | Disk penyimpanan foto (mis. `s3`) | `public` |
-| `PASARBANUA_PUBLIC_STORAGE_URL` | URL dasar file publik (CDN) | `/storage` |
+| Variabel                        | Fungsi                            | Bawaan     |
+| ------------------------------- | --------------------------------- | ---------- |
+| `PASARBANUA_DEMO_DATA`          | Seeder data demo & label DEMO     | `true`     |
+| `PASARBANUA_SHIPPING_FLAT`      | Ongkir flat per UMKM (Rupiah)     | `12000`    |
+| `PASARBANUA_UPLOAD_DISK`        | Disk penyimpanan foto (mis. `s3`) | `public`   |
+| `PASARBANUA_PUBLIC_STORAGE_URL` | URL dasar file publik (CDN)       | `/storage` |
 
 ### Catatan lingkungan lokal pengembang (Windows)
 
@@ -66,14 +66,14 @@ Folder `.tools/` berisi skrip untuk menjalankan MySQL portabel di port 3310 (`.t
 
 Semua kata sandi: `password`
 
-| Role | Email | Keterangan |
-|---|---|---|
-| Admin | `admin@pasarbanua.test` | Panel admin `/admin` |
-| Seller (UMKM) | `penjual@pasarbanua.test` | UMKM "Dapur Kayuh Banua", terverifikasi, `/seller` |
-| Seller | `seller2@pasarbanua.test` … `seller8@pasarbanua.test` | UMKM terverifikasi lainnya |
-| Seller | `baru@pasarbanua.test` | UMKM menunggu verifikasi |
-| Seller | `tolak@pasarbanua.test` | UMKM ditolak |
-| Customer | `pembeli@pasarbanua.test` | Memiliki riwayat pesanan |
+| Role          | Email                                                 | Keterangan                                         |
+| ------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| Admin         | `admin@pasarbanua.test`                               | Panel admin `/admin`                               |
+| Seller (UMKM) | `penjual@pasarbanua.test`                             | UMKM "Dapur Kayuh Banua", terverifikasi, `/seller` |
+| Seller        | `seller2@pasarbanua.test` … `seller8@pasarbanua.test` | UMKM terverifikasi lainnya                         |
+| Seller        | `baru@pasarbanua.test`                                | UMKM menunggu verifikasi                           |
+| Seller        | `tolak@pasarbanua.test`                               | UMKM ditolak                                       |
+| Customer      | `pembeli@pasarbanua.test`                             | Memiliki riwayat pesanan                           |
 
 ## Fitur
 
@@ -103,15 +103,16 @@ Semua kata sandi: `password`
 
 Repo sudah berisi `Dockerfile`, `docker/entrypoint.sh`, dan `render.yaml`. Saat container menyala, entrypoint menjalankan `migrate --force` lalu `db:seed --force` (seeder hanya mengisi data bila masih kosong, jadi aman dijalankan ulang).
 
-1. **Database (TiDB Cloud Serverless, gratis, kompatibel MySQL):** daftar di tidbcloud.com → buat cluster *Serverless* (region Singapore) → buat database `pasar_banua` → klik *Connect* dan catat host, port (4000), user, dan password.
+1. **Database (TiDB Cloud Serverless, gratis, kompatibel MySQL):** daftar di tidbcloud.com → buat cluster _Serverless_ (region Singapore) → buat database `pasar_banua` → klik _Connect_ dan catat host, port (4000), user, dan password.
 2. **Kode:** push repo ini ke GitHub.
-3. **Render:** daftar di render.com dengan akun GitHub → *New → Blueprint* → pilih repo ini. Render membaca `render.yaml` dan meminta nilai berikut:
-   - `APP_KEY`: hasil `php artisan key:generate --show` di laptop.
-   - `APP_URL`: URL layanan, mis. `https://pasar-banua.onrender.com`.
-   - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: dari TiDB.
+3. **Render:** daftar di render.com dengan akun GitHub → _New → Blueprint_ → pilih repo ini. Render membaca `render.yaml` dan meminta nilai berikut:
+    - `APP_KEY`: hasil `php artisan key:generate --show` di laptop.
+    - `APP_URL`: URL layanan, mis. `https://pasar-banua.onrender.com`.
+    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: dari TiDB.
 4. Tunggu build selesai (±5–10 menit), lalu buka URL-nya.
 
 Batasan paket gratis:
+
 - Layanan tidur setelah 15 menit tanpa pengunjung; akses pertama butuh ±30–60 detik.
 - Filesystem Render bersifat sementara: foto yang **diunggah** seller/admin hilang saat layanan restart atau deploy ulang. Foto data demo aman karena disajikan dari `public/images/demo`. Untuk foto unggahan permanen, arahkan `PASARBANUA_UPLOAD_DISK` ke object storage (mis. S3/R2).
 - Memakai Aiven MySQL sebagai ganti TiDB? Hapus `MYSQL_ATTR_SSL_CA` dan isi `DB_SSL_CA_PEM` dengan isi file `ca.pem` dari Aiven.

@@ -26,7 +26,8 @@ type Props = {
 /** Input stok per baris; simpan hanya bila nilainya berubah. */
 function StockEditor({ product }: { product: StockRow }) {
     const form = useForm({ stock: String(product.stock) });
-    const changed = form.data.stock !== '' && Number(form.data.stock) !== product.stock;
+    const changed =
+        form.data.stock !== '' && Number(form.data.stock) !== product.stock;
 
     return (
         <form
@@ -35,7 +36,9 @@ function StockEditor({ product }: { product: StockRow }) {
                 e.preventDefault();
 
                 if (changed) {
-                    form.patch(`/seller/stok/${product.slug}`, { preserveScroll: true });
+                    form.patch(`/seller/stok/${product.slug}`, {
+                        preserveScroll: true,
+                    });
                 }
             }}
         >
@@ -46,7 +49,14 @@ function StockEditor({ product }: { product: StockRow }) {
                         aria-label={`Kurangi stok ${product.name}`}
                         className="flex size-9 items-center justify-center text-navy hover:bg-accent disabled:opacity-40"
                         disabled={Number(form.data.stock) <= 0}
-                        onClick={() => form.setData('stock', String(Math.max(0, Number(form.data.stock) - 1)))}
+                        onClick={() =>
+                            form.setData(
+                                'stock',
+                                String(
+                                    Math.max(0, Number(form.data.stock) - 1),
+                                ),
+                            )
+                        }
                     >
                         −
                     </button>
@@ -54,19 +64,33 @@ function StockEditor({ product }: { product: StockRow }) {
                         inputMode="numeric"
                         aria-label={`Stok ${product.name}`}
                         value={form.data.stock}
-                        onChange={(e) => form.setData('stock', e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        onChange={(e) =>
+                            form.setData(
+                                'stock',
+                                e.target.value.replace(/\D/g, '').slice(0, 6),
+                            )
+                        }
                         className="w-14 bg-transparent text-center text-sm font-semibold text-navy outline-none"
                     />
                     <button
                         type="button"
                         aria-label={`Tambah stok ${product.name}`}
                         className="flex size-9 items-center justify-center text-navy hover:bg-accent"
-                        onClick={() => form.setData('stock', String(Number(form.data.stock || 0) + 1))}
+                        onClick={() =>
+                            form.setData(
+                                'stock',
+                                String(Number(form.data.stock || 0) + 1),
+                            )
+                        }
                     >
                         +
                     </button>
                 </div>
-                {form.errors.stock && <p className="mt-1 text-xs font-medium text-brick">{form.errors.stock}</p>}
+                {form.errors.stock && (
+                    <p className="mt-1 text-xs font-medium text-brick">
+                        {form.errors.stock}
+                    </p>
+                )}
             </div>
             <Button
                 type="submit"
@@ -81,7 +105,12 @@ function StockEditor({ product }: { product: StockRow }) {
     );
 }
 
-export default function SellerStock({ products, summary, filters, lowStock }: Props) {
+export default function SellerStock({
+    products,
+    summary,
+    filters,
+    lowStock,
+}: Props) {
     return (
         <>
             <Head title="Stok produk" />
@@ -92,30 +121,68 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
             />
 
             <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-                <StatCard label="Jumlah produk" value={formatNumber(summary.total)} icon={Boxes} tone="navy" />
-                <StatCard label="Total unit tersedia" value={formatNumber(summary.units)} icon={Check} tone="teal" />
-                <StatCard label={`Stok menipis (≤${lowStock})`} value={summary.low} icon={AlertTriangle} tone="gold" />
-                <StatCard label="Stok habis" value={summary.empty} icon={PackageX} tone="brick" />
+                <StatCard
+                    label="Jumlah produk"
+                    value={formatNumber(summary.total)}
+                    icon={Boxes}
+                    tone="navy"
+                />
+                <StatCard
+                    label="Total unit tersedia"
+                    value={formatNumber(summary.units)}
+                    icon={Check}
+                    tone="teal"
+                />
+                <StatCard
+                    label={`Stok menipis (≤${lowStock})`}
+                    value={summary.low}
+                    icon={AlertTriangle}
+                    tone="gold"
+                />
+                <StatCard
+                    label="Stok habis"
+                    value={summary.empty}
+                    icon={PackageX}
+                    tone="brick"
+                />
             </div>
 
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <FilterPills
                     label="Filter stok"
                     items={[
-                        { label: 'Semua', value: 'semua', count: summary.total },
-                        { label: 'Menipis', value: 'menipis', count: summary.low },
-                        { label: 'Habis', value: 'habis', count: summary.empty },
+                        {
+                            label: 'Semua',
+                            value: 'semua',
+                            count: summary.total,
+                        },
+                        {
+                            label: 'Menipis',
+                            value: 'menipis',
+                            count: summary.low,
+                        },
+                        {
+                            label: 'Habis',
+                            value: 'habis',
+                            count: summary.empty,
+                        },
                     ].map((f) => ({
                         label: f.label,
                         count: f.count,
                         active: filters.filter === f.value,
-                        href: withQuery('/seller/stok', { filter: f.value === 'semua' ? '' : f.value, q: filters.q }),
+                        href: withQuery('/seller/stok', {
+                            filter: f.value === 'semua' ? '' : f.value,
+                            q: filters.q,
+                        }),
                     }))}
                 />
                 <ListSearch
                     path="/seller/stok"
                     initial={filters.q}
-                    params={{ filter: filters.filter === 'semua' ? '' : filters.filter }}
+                    params={{
+                        filter:
+                            filters.filter === 'semua' ? '' : filters.filter,
+                    }}
                     placeholder="Cari nama produk"
                 />
             </div>
@@ -123,7 +190,11 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
             {products.data.length === 0 ? (
                 <EmptyState
                     icon={Boxes}
-                    title={filters.filter !== 'semua' || filters.q ? 'Tidak ada produk pada filter ini' : 'Belum ada produk'}
+                    title={
+                        filters.filter !== 'semua' || filters.q
+                            ? 'Tidak ada produk pada filter ini'
+                            : 'Belum ada produk'
+                    }
                     description={
                         filters.filter === 'habis'
                             ? 'Bagus, semua produk masih memiliki stok.'
@@ -133,8 +204,16 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
                     }
                     action={
                         <Button asChild variant="outline">
-                            <Link href={filters.filter !== 'semua' || filters.q ? '/seller/stok' : '/seller/produk/tambah'}>
-                                {filters.filter !== 'semua' || filters.q ? 'Lihat semua produk' : 'Tambah produk'}
+                            <Link
+                                href={
+                                    filters.filter !== 'semua' || filters.q
+                                        ? '/seller/stok'
+                                        : '/seller/produk/tambah'
+                                }
+                            >
+                                {filters.filter !== 'semua' || filters.q
+                                    ? 'Lihat semua produk'
+                                    : 'Tambah produk'}
                             </Link>
                         </Button>
                     }
@@ -152,15 +231,26 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
                                 cell: (p) => (
                                     <div className="flex min-w-0 items-center gap-3">
                                         <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-cream-200">
-                                            <ProductImage src={p.image_url} name={p.name} categorySlug={p.category?.slug} icon={p.category?.icon} label={false} />
+                                            <ProductImage
+                                                src={p.image_url}
+                                                name={p.name}
+                                                categorySlug={p.category?.slug}
+                                                icon={p.category?.icon}
+                                                label={false}
+                                            />
                                         </div>
                                         <div className="min-w-0">
-                                            <Link href={`/seller/produk/${p.slug}/ubah`} className="line-clamp-1 font-semibold text-navy hover:text-teal">
+                                            <Link
+                                                href={`/seller/produk/${p.slug}/ubah`}
+                                                className="line-clamp-1 font-semibold text-navy hover:text-teal"
+                                            >
                                                 {p.name}
                                             </Link>
                                             <p className="text-xs text-muted-foreground">
-                                                {formatRupiah(p.price)} · terjual {p.sold_count}
-                                                {!p.is_active && ' · disembunyikan'}
+                                                {formatRupiah(p.price)} ·
+                                                terjual {p.sold_count}
+                                                {!p.is_active &&
+                                                    ' · disembunyikan'}
                                             </p>
                                         </div>
                                     </div>
@@ -170,8 +260,20 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
                                 key: 'state',
                                 header: 'Kondisi',
                                 cell: (p) => (
-                                    <Badge variant={p.stock === 0 ? 'brick' : p.stock <= lowStock ? 'gold' : 'teal'}>
-                                        {p.stock === 0 ? 'Habis' : p.stock <= lowStock ? 'Menipis' : 'Aman'}
+                                    <Badge
+                                        variant={
+                                            p.stock === 0
+                                                ? 'brick'
+                                                : p.stock <= lowStock
+                                                  ? 'gold'
+                                                  : 'teal'
+                                        }
+                                    >
+                                        {p.stock === 0
+                                            ? 'Habis'
+                                            : p.stock <= lowStock
+                                              ? 'Menipis'
+                                              : 'Aman'}
                                     </Badge>
                                 ),
                             },
@@ -181,7 +283,14 @@ export default function SellerStock({ products, summary, filters, lowStock }: Pr
                                 align: 'right',
                                 hideOnMobile: true,
                                 cell: (p) => (
-                                    <span className={cn('font-heading text-base font-bold', p.stock === 0 ? 'text-brick' : 'text-navy')}>
+                                    <span
+                                        className={cn(
+                                            'font-heading text-base font-bold',
+                                            p.stock === 0
+                                                ? 'text-brick'
+                                                : 'text-navy',
+                                        )}
+                                    >
                                         {p.stock}
                                     </span>
                                 ),

@@ -77,7 +77,8 @@ export default function Catalog({
         : (category?.name ?? 'Semua produk');
 
     const chips: { label: string; clear: Partial<CatalogFilters> }[] = [];
-    if (filters.q) chips.push({ label: `Kata kunci: ${filters.q}`, clear: { q: '' } });
+    if (filters.q)
+        chips.push({ label: `Kata kunci: ${filters.q}`, clear: { q: '' } });
     if (category) chips.push({ label: category.name, clear: { kategori: '' } });
     if (filters.kota) chips.push({ label: filters.kota, clear: { kota: '' } });
     if (filters.harga_min !== null || filters.harga_maks !== null) {
@@ -86,7 +87,8 @@ export default function Catalog({
             clear: { harga_min: null, harga_maks: null },
         });
     }
-    if (filters.tersedia) chips.push({ label: 'Tersedia', clear: { tersedia: false } });
+    if (filters.tersedia)
+        chips.push({ label: 'Tersedia', clear: { tersedia: false } });
 
     const activeFilterCount = chips.filter((c) => !('q' in c.clear)).length;
     const options = { categories, cities, priceRange };
@@ -163,12 +165,18 @@ export default function Catalog({
                                     apply({ urut: v as CatalogFilters['urut'] })
                                 }
                             >
-                                <SelectTrigger id="urut" className="w-[11.5rem]">
+                                <SelectTrigger
+                                    id="urut"
+                                    className="w-[11.5rem]"
+                                >
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent align="end">
                                     {sorts.map((s) => (
-                                        <SelectItem key={s.value} value={s.value}>
+                                        <SelectItem
+                                            key={s.value}
+                                            value={s.value}
+                                        >
                                             {s.label}
                                         </SelectItem>
                                     ))}
@@ -204,7 +212,10 @@ export default function Catalog({
                     {products.data.length > 0 ? (
                         <>
                             <ProductGrid products={products.data} columns={3} />
-                            <Pagination paginator={products} className="mt-12" />
+                            <Pagination
+                                paginator={products}
+                                className="mt-12"
+                            />
                         </>
                     ) : (
                         <EmptyState
@@ -212,7 +223,10 @@ export default function Catalog({
                             title="Produk tidak ditemukan"
                             description="Coba kata kunci lain atau longgarkan filter yang sedang aktif."
                             action={
-                                <Button variant="outline" onClick={() => router.get('/produk')}>
+                                <Button
+                                    variant="outline"
+                                    onClick={() => router.get('/produk')}
+                                >
                                     Lihat semua produk
                                 </Button>
                             }

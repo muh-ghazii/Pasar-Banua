@@ -9,7 +9,10 @@ export default function Pagination({
     className,
     only,
 }: {
-    paginator: Pick<Paginated<unknown>, 'links' | 'last_page' | 'from' | 'to' | 'total'>;
+    paginator: Pick<
+        Paginated<unknown>,
+        'links' | 'last_page' | 'from' | 'to' | 'total'
+    >;
     className?: string;
     only?: string[];
 }) {
@@ -25,9 +28,7 @@ export default function Pagination({
     const itemClass = (active: boolean, disabled = false) =>
         cn(
             'inline-flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-semibold transition-colors',
-            active
-                ? 'bg-navy text-cream'
-                : 'text-navy hover:bg-accent',
+            active ? 'bg-navy text-cream' : 'text-navy hover:bg-accent',
             disabled && 'pointer-events-none opacity-40',
         );
 
@@ -40,7 +41,8 @@ export default function Pagination({
             )}
         >
             <p className="text-sm text-muted-foreground">
-                Menampilkan {paginator.from}–{paginator.to} dari {paginator.total}
+                Menampilkan {paginator.from}–{paginator.to} dari{' '}
+                {paginator.total}
             </p>
             <div className="flex items-center gap-1">
                 <Link

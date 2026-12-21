@@ -39,10 +39,7 @@ export default function ProductCard({
 
     return (
         <article
-            className={cn(
-                'group relative flex min-w-0 flex-col',
-                className,
-            )}
+            className={cn('group relative flex min-w-0 flex-col', className)}
         >
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-cream-200">
                 <Link
@@ -114,7 +111,10 @@ export default function ProductCard({
                     <p className="mt-1 flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
                         <span className="truncate">{product.umkm.name}</span>
                         <span aria-hidden="true">·</span>
-                        <MapPin className="size-3 shrink-0" strokeWidth={1.75} />
+                        <MapPin
+                            className="size-3 shrink-0"
+                            strokeWidth={1.75}
+                        />
                         <span className="truncate">{product.umkm.city}</span>
                     </p>
                 )}

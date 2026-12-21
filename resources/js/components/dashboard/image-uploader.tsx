@@ -3,7 +3,11 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-export type ExistingImage = { id: number; url: string | null; alt?: string | null };
+export type ExistingImage = {
+    id: number;
+    url: string | null;
+    alt?: string | null;
+};
 
 /**
  * Pemilih gambar dengan pratinjau. Mengelola daftar File baru dan gambar
@@ -61,7 +65,12 @@ export default function ImageUploader({
                 f.size <= maxSizeMb * 1024 * 1024,
         );
         const next = multiple ? [...files, ...accepted] : accepted.slice(0, 1);
-        onFilesChange(next.slice(0, Math.max(0, multiple ? max - keptExisting.length : 1)));
+        onFilesChange(
+            next.slice(
+                0,
+                Math.max(0, multiple ? max - keptExisting.length : 1),
+            ),
+        );
 
         if (inputRef.current) {
             inputRef.current.value = '';
@@ -96,7 +105,9 @@ export default function ImageUploader({
                             <button
                                 type="button"
                                 aria-label="Hapus foto"
-                                onClick={() => onRemovedChange([...removedIds, img.id])}
+                                onClick={() =>
+                                    onRemovedChange([...removedIds, img.id])
+                                }
                                 className="absolute top-1.5 right-1.5 flex size-8 items-center justify-center rounded-full bg-navy/80 text-cream hover:bg-brick"
                             >
                                 <Trash2 className="size-4" />
@@ -106,14 +117,22 @@ export default function ImageUploader({
                 ))}
                 {previews.map((url, i) => (
                     <div key={url} className={tile}>
-                        <img src={url} alt="" className="size-full object-cover" />
+                        <img
+                            src={url}
+                            alt=""
+                            className="size-full object-cover"
+                        />
                         <span className="absolute bottom-1.5 left-1.5 rounded bg-gold px-1.5 py-0.5 text-[0.6rem] font-bold text-navy">
                             BARU
                         </span>
                         <button
                             type="button"
                             aria-label="Batalkan foto baru"
-                            onClick={() => onFilesChange(files.filter((_, idx) => idx !== i))}
+                            onClick={() =>
+                                onFilesChange(
+                                    files.filter((_, idx) => idx !== i),
+                                )
+                            }
                             className="absolute top-1.5 right-1.5 flex size-8 items-center justify-center rounded-full bg-navy/80 text-cream hover:bg-brick"
                         >
                             <Trash2 className="size-4" />
@@ -126,11 +145,15 @@ export default function ImageUploader({
                         onClick={() => inputRef.current?.click()}
                         className={cn(
                             'flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-input bg-[#faf6f0] text-sm font-semibold text-teal transition-colors hover:border-primary hover:bg-teal-50',
-                            shape === 'square' ? 'aspect-square' : 'aspect-[16/9]',
+                            shape === 'square'
+                                ? 'aspect-square'
+                                : 'aspect-[16/9]',
                         )}
                     >
                         <ImagePlus className="size-6" strokeWidth={1.75} />
-                        <span className="px-2 text-center text-xs">{label}</span>
+                        <span className="px-2 text-center text-xs">
+                            {label}
+                        </span>
                     </button>
                 )}
             </div>

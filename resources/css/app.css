@@ -12,10 +12,11 @@
  */
 @theme {
     --font-sans:
-        'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-heading:
-        'Manrope', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+        'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
         sans-serif;
+    --font-heading:
+        'Manrope', 'DM Sans', ui-sans-serif, system-ui, -apple-system,
+        'Segoe UI', sans-serif;
 
     /* Brand */
     --color-navy: #14263e;
@@ -86,8 +87,10 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 
-    --shadow-soft: 0 1px 2px rgb(20 38 62 / 0.05), 0 4px 14px rgb(20 38 62 / 0.05);
-    --shadow-lift: 0 2px 4px rgb(20 38 62 / 0.05), 0 12px 28px rgb(20 38 62 / 0.1);
+    --shadow-soft:
+        0 1px 2px rgb(20 38 62 / 0.05), 0 4px 14px rgb(20 38 62 / 0.05);
+    --shadow-lift:
+        0 2px 4px rgb(20 38 62 / 0.05), 0 12px 28px rgb(20 38 62 / 0.1);
 }
 
 :root {

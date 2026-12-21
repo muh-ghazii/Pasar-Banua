@@ -30,7 +30,12 @@ export type Paginated<T> = {
 
 export type CategoryLite = { name: string; slug: string; icon?: string | null };
 
-export type NavCategory = { id: number; name: string; slug: string; icon: string };
+export type NavCategory = {
+    id: number;
+    name: string;
+    slug: string;
+    icon: string;
+};
 
 export type ProductCardData = {
     id: number;

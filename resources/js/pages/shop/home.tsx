@@ -176,7 +176,10 @@ function ValueStrip() {
     ];
 
     return (
-        <section aria-label="Keunggulan Pasar Banua" className="border-y border-border bg-ivory/70">
+        <section
+            aria-label="Keunggulan Pasar Banua"
+            className="border-y border-border bg-ivory/70"
+        >
             <ul className="container-page grid gap-6 py-8 sm:grid-cols-3 sm:gap-8">
                 {items.map((item) => (
                     <li key={item.title} className="flex gap-3.5">
@@ -228,7 +231,10 @@ function CategorySection({ categories }: { categories: CategoryWithStats[] }) {
                             )}
                         >
                             {!c.cover_url && (
-                                <div className="motif-wave absolute inset-x-0 bottom-16 -z-10 h-4 opacity-40" aria-hidden="true" />
+                                <div
+                                    className="motif-wave absolute inset-x-0 bottom-16 -z-10 h-4 opacity-40"
+                                    aria-hidden="true"
+                                />
                             )}
                             {c.cover_url && (
                                 <img
@@ -245,7 +251,9 @@ function CategorySection({ categories }: { categories: CategoryWithStats[] }) {
                             <h3
                                 className={cn(
                                     'font-heading font-extrabold',
-                                    large ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl',
+                                    large
+                                        ? 'text-2xl sm:text-3xl'
+                                        : 'text-lg sm:text-xl',
                                 )}
                             >
                                 {c.name}
@@ -322,9 +330,21 @@ function StorySection({ stories }: { stories: StoryCardData[] }) {
 function UmkmSection({ umkms }: { umkms: UmkmCardData[] }) {
     const { auth } = usePage().props;
     const steps = [
-        { icon: UserPlus, title: 'Daftar akun UMKM', text: 'Isi data usaha dan kontak.' },
-        { icon: ClipboardCheck, title: 'Diverifikasi admin', text: 'Kami meninjau profil usaha Anda.' },
-        { icon: PackageOpen, title: 'Unggah produk', text: 'Produk tayang setelah dikurasi.' },
+        {
+            icon: UserPlus,
+            title: 'Daftar akun UMKM',
+            text: 'Isi data usaha dan kontak.',
+        },
+        {
+            icon: ClipboardCheck,
+            title: 'Diverifikasi admin',
+            text: 'Kami meninjau profil usaha Anda.',
+        },
+        {
+            icon: PackageOpen,
+            title: 'Unggah produk',
+            text: 'Produk tayang setelah dikurasi.',
+        },
     ];
 
     return (
@@ -349,7 +369,9 @@ function UmkmSection({ umkms }: { umkms: UmkmCardData[] }) {
                     />
                     <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center lg:p-12">
                         <div>
-                            <p className="eyebrow text-gold-100">Untuk pelaku UMKM</p>
+                            <p className="eyebrow text-gold-100">
+                                Untuk pelaku UMKM
+                            </p>
                             <h2 className="mt-2 font-heading text-2xl leading-tight font-extrabold text-balance sm:text-3xl">
                                 Punya produk khas Banua? Jual di Pasar Banua.
                             </h2>
@@ -358,7 +380,12 @@ function UmkmSection({ umkms }: { umkms: UmkmCardData[] }) {
                                 dashboard, lengkap dengan panduan untuk mulai
                                 berjualan online.
                             </p>
-                            <Button asChild variant="gold" size="lg" className="mt-6">
+                            <Button
+                                asChild
+                                variant="gold"
+                                size="lg"
+                                className="mt-6"
+                            >
                                 <Link href="/register?sebagai=umkm">
                                     Gabung sebagai UMKM
                                     <ArrowRight />

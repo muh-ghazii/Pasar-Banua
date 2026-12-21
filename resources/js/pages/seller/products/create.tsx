@@ -15,7 +15,7 @@ export default function CreateProduct({
     return (
         <>
             <Head title="Tambah produk" />
-            <Button asChild variant="ghost" size="sm" className="-ml-2 mb-3">
+            <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
                 <Link href="/seller/produk">
                     <ArrowLeft />
                     Kelola produk
@@ -26,7 +26,11 @@ export default function CreateProduct({
                 title="Tambah produk"
                 description="Lengkapi data produk. Setelah disimpan, produk ditinjau admin sebelum tampil di katalog Pasar Banua."
             />
-            <ProductForm product={null} categories={categories} limits={limits} />
+            <ProductForm
+                product={null}
+                categories={categories}
+                limits={limits}
+            />
         </>
     );
 }

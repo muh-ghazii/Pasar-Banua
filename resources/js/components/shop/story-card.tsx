@@ -72,7 +72,9 @@ export default function StoryCard({
             <div
                 className={cn(
                     'relative overflow-hidden rounded-2xl bg-cream-200',
-                    feature ? 'aspect-[4/3] lg:aspect-[16/11]' : 'aspect-[16/10]',
+                    feature
+                        ? 'aspect-[4/3] lg:aspect-[16/11]'
+                        : 'aspect-[16/10]',
                 )}
             >
                 <ProductImage

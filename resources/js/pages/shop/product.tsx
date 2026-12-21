@@ -131,7 +131,10 @@ export default function ProductPage(props: Props) {
                                 'Penjual belum menambahkan deskripsi.'}
                         </div>
                         <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                            <Spec label="Kategori" value={product.category?.name ?? '-'} />
+                            <Spec
+                                label="Kategori"
+                                value={product.category?.name ?? '-'}
+                            />
                             <Spec
                                 label="Berat"
                                 value={
@@ -140,11 +143,16 @@ export default function ProductPage(props: Props) {
                                         : '-'
                                 }
                             />
-                            <Spec label="Terjual" value={`${formatNumber(product.sold_count)} unit`} />
+                            <Spec
+                                label="Terjual"
+                                value={`${formatNumber(product.sold_count)} unit`}
+                            />
                         </dl>
                     </section>
 
-                    {story && <StorySection story={story} slug={product.slug} />}
+                    {story && (
+                        <StorySection story={story} slug={product.slug} />
+                    )}
 
                     <ReviewsSection {...props} />
                 </div>
@@ -168,7 +176,9 @@ export default function ProductPage(props: Props) {
             )}
 
             {/* Ruang untuk bar beli yang menempel di ponsel */}
-            {!isPreview && <div className="h-16 lg:hidden" aria-hidden="true" />}
+            {!isPreview && (
+                <div className="h-16 lg:hidden" aria-hidden="true" />
+            )}
         </>
     );
 }
@@ -196,7 +206,10 @@ function Breadcrumb({ product }: { product: ProductDetail }) {
                     </>
                 )}
                 <ChevronRight className="size-3.5 shrink-0" />
-                <li className="truncate font-semibold text-navy" aria-current="page">
+                <li
+                    className="truncate font-semibold text-navy"
+                    aria-current="page"
+                >
                     {product.name}
                 </li>
             </ol>
@@ -220,7 +233,7 @@ function Gallery({ product }: { product: ProductDetail }) {
                     categorySlug={product.category?.slug}
                     icon={product.category?.icon}
                     priority
-                    className="animate-in fade-in duration-300"
+                    className="animate-in duration-300 fade-in"
                 />
                 {product.is_featured && (
                     <span className="absolute top-3 left-3 rounded-md bg-navy/90 px-2.5 py-1 text-[0.68rem] font-bold tracking-wide text-cream uppercase">
@@ -306,7 +319,10 @@ function PurchasePanel({
 
             <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
                 {product.rating !== null && product.reviews_count > 0 ? (
-                    <a href="#ulasan" className="inline-flex items-center gap-1.5 hover:underline">
+                    <a
+                        href="#ulasan"
+                        className="inline-flex items-center gap-1.5 hover:underline"
+                    >
                         <RatingStars value={product.rating} />
                         <span className="font-semibold text-navy">
                             {product.rating.toFixed(1).replace('.', ',')}
@@ -316,9 +332,13 @@ function PurchasePanel({
                         </span>
                     </a>
                 ) : (
-                    <span className="text-muted-foreground">Belum ada ulasan</span>
+                    <span className="text-muted-foreground">
+                        Belum ada ulasan
+                    </span>
                 )}
-                <span className="text-border" aria-hidden="true">|</span>
+                <span className="text-border" aria-hidden="true">
+                    |
+                </span>
                 <span className="text-muted-foreground">
                     {formatNumber(product.sold_count)} terjual
                 </span>
@@ -339,7 +359,11 @@ function PurchasePanel({
                     href={`/umkm/${umkm.slug}`}
                     className="mt-6 flex items-center gap-3 rounded-xl border border-border/80 bg-card p-3 transition-colors hover:border-teal/40"
                 >
-                    <UmkmAvatar name={umkm.name} logoUrl={umkm.logo_url} className="size-11 ring-0" />
+                    <UmkmAvatar
+                        name={umkm.name}
+                        logoUrl={umkm.logo_url}
+                        className="size-11 ring-0"
+                    />
                     <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-1.5 font-heading text-sm font-bold text-navy">
                             <span className="truncate">{umkm.name}</span>
@@ -356,7 +380,9 @@ function PurchasePanel({
 
             <div className="mt-6 rounded-2xl border border-border/80 bg-ivory p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-navy">Jumlah</span>
+                    <span className="text-sm font-semibold text-navy">
+                        Jumlah
+                    </span>
                     <span
                         className={cn(
                             'text-sm',
@@ -467,10 +493,16 @@ function StorySection({ story, slug }: { story: StoryDetail; slug: string }) {
             aria-labelledby="cerita"
             className="relative overflow-hidden rounded-2xl bg-navy p-6 text-cream sm:p-8"
         >
-            <div className="motif-wave absolute inset-x-0 top-0 h-4 opacity-60" aria-hidden="true" />
+            <div
+                className="motif-wave absolute inset-x-0 top-0 h-4 opacity-60"
+                aria-hidden="true"
+            />
             <div className="flex flex-wrap items-center gap-2">
                 <p className="eyebrow text-gold">Cerita produk</p>
-                <StoryVerificationNote verified={story.is_verified} tone="light" />
+                <StoryVerificationNote
+                    verified={story.is_verified}
+                    tone="light"
+                />
             </div>
             <h2
                 id="cerita"
@@ -484,12 +516,17 @@ function StorySection({ story, slug }: { story: StoryDetail; slug: string }) {
             {notes.length > 0 && (
                 <dl className="mt-6 grid gap-4 sm:grid-cols-3">
                     {notes.map((n) => (
-                        <div key={n.title} className="rounded-xl bg-navy-800 p-4">
+                        <div
+                            key={n.title}
+                            className="rounded-xl bg-navy-800 p-4"
+                        >
                             <dt className="flex items-center gap-2 text-sm font-bold text-gold">
                                 <n.icon className="size-4" strokeWidth={1.75} />
                                 {n.title}
                             </dt>
-                            <dd className="mt-1.5 line-clamp-4 text-sm text-cream/75">{n.text}</dd>
+                            <dd className="mt-1.5 line-clamp-4 text-sm text-cream/75">
+                                {n.text}
+                            </dd>
                         </div>
                     ))}
                 </dl>
@@ -513,9 +550,15 @@ function UmkmAside({ umkm }: { umkm: NonNullable<Props['umkm']> }) {
             <div className="rounded-2xl border border-border/80 bg-card p-6">
                 <p className="eyebrow text-teal">Asal UMKM</p>
                 <div className="mt-4 flex items-center gap-3">
-                    <UmkmAvatar name={umkm.name} logoUrl={umkm.logo_url} className="size-14 ring-0" />
+                    <UmkmAvatar
+                        name={umkm.name}
+                        logoUrl={umkm.logo_url}
+                        className="size-14 ring-0"
+                    />
                     <div className="min-w-0">
-                        <p className="font-heading text-lg font-bold text-navy">{umkm.name}</p>
+                        <p className="font-heading text-lg font-bold text-navy">
+                            {umkm.name}
+                        </p>
                         <p className="flex items-center gap-1 text-sm text-muted-foreground">
                             <MapPin className="size-3.5" />
                             {umkm.city}
@@ -558,22 +601,36 @@ function ReviewsSection({
     const total = ratingDistribution.reduce((a, b) => a + b.count, 0);
 
     return (
-        <section id="ulasan" aria-labelledby="ulasan-title" className="scroll-mt-24">
-            <h2 id="ulasan-title" className="font-heading text-2xl font-extrabold text-navy">
+        <section
+            id="ulasan"
+            aria-labelledby="ulasan-title"
+            className="scroll-mt-24"
+        >
+            <h2
+                id="ulasan-title"
+                className="font-heading text-2xl font-extrabold text-navy"
+            >
                 Ulasan pembeli
             </h2>
 
             <div className="mt-5 grid gap-6 rounded-2xl border border-border/80 bg-card p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-6">
                 <div className="flex flex-col items-start justify-center">
                     <p className="font-heading text-5xl font-extrabold text-navy">
-                        {product.rating !== null ? product.rating.toFixed(1).replace('.', ',') : '–'}
+                        {product.rating !== null
+                            ? product.rating.toFixed(1).replace('.', ',')
+                            : '–'}
                     </p>
                     <RatingStars value={product.rating ?? 0} className="mt-2" />
-                    <p className="mt-1.5 text-xs text-muted-foreground">{total} ulasan</p>
+                    <p className="mt-1.5 text-xs text-muted-foreground">
+                        {total} ulasan
+                    </p>
                 </div>
                 <ul className="grid gap-1.5">
                     {ratingDistribution.map((r) => (
-                        <li key={r.star} className="flex items-center gap-3 text-xs">
+                        <li
+                            key={r.star}
+                            className="flex items-center gap-3 text-xs"
+                        >
                             <span className="inline-flex w-7 items-center gap-0.5 font-semibold text-navy">
                                 {r.star}
                                 <Star className="size-3 fill-gold text-gold" />
@@ -581,26 +638,42 @@ function ReviewsSection({
                             <span className="h-2 flex-1 overflow-hidden rounded-full bg-cream-200">
                                 <span
                                     className="block h-full rounded-full bg-gold"
-                                    style={{ width: total ? `${(r.count / total) * 100}%` : '0%' }}
+                                    style={{
+                                        width: total
+                                            ? `${(r.count / total) * 100}%`
+                                            : '0%',
+                                    }}
                                 />
                             </span>
-                            <span className="w-6 text-right text-muted-foreground">{r.count}</span>
+                            <span className="w-6 text-right text-muted-foreground">
+                                {r.count}
+                            </span>
                         </li>
                     ))}
                 </ul>
             </div>
 
-            {canReview && <ReviewForm slug={product.slug} existing={myReview} />}
+            {canReview && (
+                <ReviewForm slug={product.slug} existing={myReview} />
+            )}
 
             {reviews.data.length > 0 ? (
                 <ul className="mt-6 divide-y divide-border">
                     {reviews.data.map((r) => (
                         <li key={r.id} className="py-5">
                             <div className="flex items-center justify-between gap-3">
-                                <p className="text-sm font-bold text-navy">{r.author}</p>
-                                <p className="text-xs text-muted-foreground">{formatDate(r.created_at)}</p>
+                                <p className="text-sm font-bold text-navy">
+                                    {r.author}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    {formatDate(r.created_at)}
+                                </p>
                             </div>
-                            <RatingStars value={r.rating} size="size-3.5" className="mt-1" />
+                            <RatingStars
+                                value={r.rating}
+                                size="size-3.5"
+                                className="mt-1"
+                            />
                             {r.comment && (
                                 <p className="mt-2 text-sm leading-relaxed text-pretty text-navy-700">
                                     {r.comment}
@@ -612,10 +685,15 @@ function ReviewsSection({
             ) : (
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                     <MessageSquareText className="size-4" />
-                    Belum ada ulasan. Ulasan dapat diberikan setelah pesanan selesai.
+                    Belum ada ulasan. Ulasan dapat diberikan setelah pesanan
+                    selesai.
                 </p>
             )}
-            <Pagination paginator={reviews} only={['reviews']} className="mt-4" />
+            <Pagination
+                paginator={reviews}
+                only={['reviews']}
+                className="mt-4"
+            />
         </section>
     );
 }
@@ -642,11 +720,17 @@ function ReviewForm({
         >
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-heading text-sm font-bold text-navy">
-                    {existing ? 'Perbarui ulasan Anda' : 'Bagikan pengalaman Anda'}
+                    {existing
+                        ? 'Perbarui ulasan Anda'
+                        : 'Bagikan pengalaman Anda'}
                 </p>
                 <Badge variant="teal">Pembelian terverifikasi</Badge>
             </div>
-            <div className="mt-3 flex gap-1" role="radiogroup" aria-label="Rating">
+            <div
+                className="mt-3 flex gap-1"
+                role="radiogroup"
+                aria-label="Rating"
+            >
                 {[1, 2, 3, 4, 5].map((n) => (
                     <button
                         key={n}
@@ -660,7 +744,9 @@ function ReviewForm({
                         <Star
                             className={cn(
                                 'size-7',
-                                n <= form.data.rating ? 'fill-gold text-gold' : 'text-cream-300',
+                                n <= form.data.rating
+                                    ? 'fill-gold text-gold'
+                                    : 'text-cream-300',
                             )}
                             strokeWidth={1.5}
                         />

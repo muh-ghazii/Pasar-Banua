@@ -61,29 +61,43 @@ export default function SiteHeader() {
                         <span className="mr-2 rounded bg-gold px-1.5 py-0.5 text-[0.62rem] font-extrabold tracking-wide text-navy">
                             MODE DEMO
                         </span>
-                        Produk, UMKM, dan transaksi bersifat simulasi. Pembayaran dan ekspedisi belum terintegrasi.
+                        Produk, UMKM, dan transaksi bersifat simulasi.
+                        Pembayaran dan ekspedisi belum terintegrasi.
                     </p>
                 </div>
             )}
 
             <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
                 <div className="container-page flex h-16 items-center gap-3 lg:h-[4.5rem] lg:gap-6">
-                    <Link href="/" aria-label="Pasar Banua — Beranda" className="shrink-0">
+                    <Link
+                        href="/"
+                        aria-label="Pasar Banua — Beranda"
+                        className="shrink-0"
+                    >
                         <Logo />
                     </Link>
 
-                    <nav aria-label="Navigasi utama" className="ml-2 hidden items-center gap-0.5 lg:flex">
+                    <nav
+                        aria-label="Navigasi utama"
+                        className="ml-2 hidden items-center gap-0.5 lg:flex"
+                    >
                         <Link href="/" className={link(isCurrentUrl('/'))}>
                             Beranda
                         </Link>
-                        <Link href="/produk" className={link(isCurrentOrParentUrl('/produk'))}>
+                        <Link
+                            href="/produk"
+                            className={link(isCurrentOrParentUrl('/produk'))}
+                        >
                             Jelajahi Produk
                         </Link>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <button
                                     type="button"
-                                    className={cn(link(isCurrentOrParentUrl('/kategori')), 'gap-1 outline-none')}
+                                    className={cn(
+                                        link(isCurrentOrParentUrl('/kategori')),
+                                        'gap-1 outline-none',
+                                    )}
                                 >
                                     Kategori
                                     <ChevronDown className="size-4 opacity-60" />
@@ -95,7 +109,10 @@ export default function SiteHeader() {
 
                                     return (
                                         <DropdownMenuItem key={c.id} asChild>
-                                            <Link href={`/produk?kategori=${c.slug}`} className="cursor-pointer py-2">
+                                            <Link
+                                                href={`/produk?kategori=${c.slug}`}
+                                                className="cursor-pointer py-2"
+                                            >
                                                 <Icon className="text-teal" />
                                                 {c.name}
                                             </Link>
@@ -104,13 +121,21 @@ export default function SiteHeader() {
                                 })}
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem asChild>
-                                    <Link href="/kategori" className="cursor-pointer font-semibold text-teal">
+                                    <Link
+                                        href="/kategori"
+                                        className="cursor-pointer font-semibold text-teal"
+                                    >
                                         Lihat semua kategori
                                     </Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        <Link href="/cerita-banua" className={link(isCurrentOrParentUrl('/cerita-banua'))}>
+                        <Link
+                            href="/cerita-banua"
+                            className={link(
+                                isCurrentOrParentUrl('/cerita-banua'),
+                            )}
+                        >
                             Cerita Banua
                         </Link>
                     </nav>
@@ -122,11 +147,19 @@ export default function SiteHeader() {
                             variant="ghost"
                             size="icon"
                             className="lg:hidden"
-                            aria-label={searchOpen ? 'Tutup pencarian' : 'Buka pencarian'}
+                            aria-label={
+                                searchOpen
+                                    ? 'Tutup pencarian'
+                                    : 'Buka pencarian'
+                            }
                             aria-expanded={searchOpen}
                             onClick={() => setSearchOpen((v) => !v)}
                         >
-                            {searchOpen ? <X className="size-5" /> : <Search className="size-5" strokeWidth={1.75} />}
+                            {searchOpen ? (
+                                <X className="size-5" />
+                            ) : (
+                                <Search className="size-5" strokeWidth={1.75} />
+                            )}
                         </Button>
                         <CartButton className="hidden lg:inline-flex" />
                         {auth.user ? (
@@ -136,7 +169,12 @@ export default function SiteHeader() {
                             </>
                         ) : (
                             <div className="flex items-center gap-1.5">
-                                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                                <Button
+                                    asChild
+                                    variant="ghost"
+                                    size="sm"
+                                    className="hidden sm:inline-flex"
+                                >
                                     <Link href="/login">Masuk</Link>
                                 </Button>
                                 <Button asChild size="sm">
@@ -149,7 +187,11 @@ export default function SiteHeader() {
 
                 {searchOpen && (
                     <div className="border-t border-border/70 bg-background px-4 py-3 lg:hidden">
-                        <SearchForm id="mobile-search" autoFocus onDone={() => setSearchOpen(false)} />
+                        <SearchForm
+                            id="mobile-search"
+                            autoFocus
+                            onDone={() => setSearchOpen(false)}
+                        />
                     </div>
                 )}
             </header>

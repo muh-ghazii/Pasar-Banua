@@ -71,8 +71,12 @@ export default function AccountMenu({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuLabel className="font-normal">
-                    <p className="truncate text-sm font-bold text-navy">{user.name}</p>
-                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                    <p className="truncate text-sm font-bold text-navy">
+                        {user.name}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                        {user.email}
+                    </p>
                     <p className="mt-1 text-[0.7rem] font-semibold text-teal">
                         {user.role_label}
                     </p>

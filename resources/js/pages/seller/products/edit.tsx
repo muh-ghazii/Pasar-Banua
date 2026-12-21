@@ -21,7 +21,7 @@ export default function EditProduct({
     return (
         <>
             <Head title={`Ubah ${product.name}`} />
-            <Button asChild variant="ghost" size="sm" className="-ml-2 mb-3">
+            <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
                 <Link href="/seller/produk">
                     <ArrowLeft />
                     Kelola produk
@@ -35,12 +35,18 @@ export default function EditProduct({
                     <Button asChild variant="outline" size="sm">
                         <Link href={`/produk/${product.slug}`}>
                             <Eye />
-                            {product.status === 'approved' && product.is_active ? 'Lihat di toko' : 'Pratinjau'}
+                            {product.status === 'approved' && product.is_active
+                                ? 'Lihat di toko'
+                                : 'Pratinjau'}
                         </Link>
                     </Button>
                 }
             />
-            <ProductForm product={product} categories={categories} limits={limits} />
+            <ProductForm
+                product={product}
+                categories={categories}
+                limits={limits}
+            />
         </>
     );
 }

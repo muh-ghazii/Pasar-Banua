@@ -25,12 +25,17 @@ export default function Story({ story, product, umkm }: Props) {
             <Head title={story.title} />
             <article>
                 <header className="container-page max-w-4xl pt-8 lg:pt-12">
-                    <Link href="/cerita-banua" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+                    <Link
+                        href="/cerita-banua"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
+                    >
                         <ArrowLeft className="size-4" />
                         Cerita Banua
                     </Link>
                     <div className="mt-6 flex flex-wrap items-center gap-2">
-                        <p className="eyebrow text-gold-700">{product.category?.name}</p>
+                        <p className="eyebrow text-gold-700">
+                            {product.category?.name}
+                        </p>
                         <StoryVerificationNote verified={story.is_verified} />
                     </div>
                     <h1 className="mt-3 font-heading text-3xl leading-[1.12] font-extrabold text-balance text-navy sm:text-5xl">
@@ -38,7 +43,10 @@ export default function Story({ story, product, umkm }: Props) {
                     </h1>
                     <p className="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground">
                         Oleh{' '}
-                        <Link href={`/umkm/${umkm.slug}`} className="font-semibold text-navy hover:text-teal">
+                        <Link
+                            href={`/umkm/${umkm.slug}`}
+                            className="font-semibold text-navy hover:text-teal"
+                        >
                             {umkm.name}
                         </Link>
                         <span aria-hidden="true">·</span>
@@ -49,7 +57,14 @@ export default function Story({ story, product, umkm }: Props) {
 
                 <div className="container-page mt-8 max-w-5xl">
                     <div className="aspect-[16/9] overflow-hidden rounded-2xl bg-cream-200">
-                        <ProductImage src={product.image_url} alt={product.image_alt} name={product.name} categorySlug={product.category?.slug} priority label={false} />
+                        <ProductImage
+                            src={product.image_url}
+                            alt={product.image_alt}
+                            name={product.name}
+                            categorySlug={product.category?.slug}
+                            priority
+                            label={false}
+                        />
                     </div>
                 </div>
 
@@ -62,12 +77,20 @@ export default function Story({ story, product, umkm }: Props) {
                         {notes.length > 0 && (
                             <div className="mt-10 grid gap-4">
                                 {notes.map((n) => (
-                                    <section key={n.title} className="rounded-2xl border-l-4 border-gold bg-ivory p-5">
+                                    <section
+                                        key={n.title}
+                                        className="rounded-2xl border-l-4 border-gold bg-ivory p-5"
+                                    >
                                         <h2 className="flex items-center gap-2 font-heading text-base font-bold text-navy">
-                                            <n.icon className="size-4 text-gold-700" strokeWidth={1.75} />
+                                            <n.icon
+                                                className="size-4 text-gold-700"
+                                                strokeWidth={1.75}
+                                            />
                                             {n.title}
                                         </h2>
-                                        <p className="mt-2 text-sm leading-relaxed text-pretty text-navy-700">{n.text}</p>
+                                        <p className="mt-2 text-sm leading-relaxed text-pretty text-navy-700">
+                                            {n.text}
+                                        </p>
                                     </section>
                                 ))}
                             </div>
@@ -75,17 +98,23 @@ export default function Story({ story, product, umkm }: Props) {
 
                         {!story.is_verified && (
                             <p className="mt-8 rounded-xl bg-gold-100/70 px-4 py-3 text-xs leading-relaxed text-gold-700">
-                                Catatan redaksi: cerita ini adalah konten contoh yang ditulis penjual dan belum diverifikasi kurator Pasar Banua.
-                                Jangan jadikan rujukan sejarah atau budaya.
+                                Catatan redaksi: cerita ini adalah konten contoh
+                                yang ditulis penjual dan belum diverifikasi
+                                kurator Pasar Banua. Jangan jadikan rujukan
+                                sejarah atau budaya.
                             </p>
                         )}
                     </div>
 
                     <aside className="lg:sticky lg:top-24 lg:self-start">
-                        <p className="eyebrow mb-3 text-teal">Produk dalam cerita</p>
+                        <p className="eyebrow mb-3 text-teal">
+                            Produk dalam cerita
+                        </p>
                         <ProductCard product={product} />
                         <Button asChild variant="navy" className="mt-5 w-full">
-                            <Link href={`/umkm/${umkm.slug}`}>Kunjungi {umkm.name}</Link>
+                            <Link href={`/umkm/${umkm.slug}`}>
+                                Kunjungi {umkm.name}
+                            </Link>
                         </Button>
                     </aside>
                 </div>

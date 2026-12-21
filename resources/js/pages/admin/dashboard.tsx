@@ -74,10 +74,15 @@ function QueueCard({
                 <h2 className="flex items-center gap-2 font-heading text-base font-bold text-navy">
                     {title}
                     {count > 0 && (
-                        <span className="rounded-full bg-gold px-2 text-xs leading-5 font-bold text-navy">{count}</span>
+                        <span className="rounded-full bg-gold px-2 text-xs leading-5 font-bold text-navy">
+                            {count}
+                        </span>
                     )}
                 </h2>
-                <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-teal hover:underline">
+                <Link
+                    href={href}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-teal hover:underline"
+                >
                     Lihat semua
                     <ArrowRight className="size-4" />
                 </Link>
@@ -125,7 +130,10 @@ export default function AdminDashboard({
 
                 <section aria-labelledby="angka-aktual">
                     <div className="mb-3 flex items-center gap-2">
-                        <h2 id="angka-aktual" className="font-heading text-base font-bold text-navy">
+                        <h2
+                            id="angka-aktual"
+                            className="font-heading text-base font-bold text-navy"
+                        >
                             Angka saat ini
                         </h2>
                         {demo && <DemoBadge />}
@@ -164,23 +172,36 @@ export default function AdminDashboard({
                 <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft sm:p-6">
                     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                         <div>
-                            <h2 className="font-heading text-base font-bold text-navy">Transaksi 6 bulan terakhir</h2>
-                            <p className="text-sm text-muted-foreground">Jumlah pesanan per bulan, di luar yang dibatalkan.</p>
+                            <h2 className="font-heading text-base font-bold text-navy">
+                                Transaksi 6 bulan terakhir
+                            </h2>
+                            <p className="text-sm text-muted-foreground">
+                                Jumlah pesanan per bulan, di luar yang
+                                dibatalkan.
+                            </p>
                         </div>
                         {demo && <DemoBadge />}
                     </div>
                     <LineChart
-                        data={trend.map((t) => ({ label: t.label, value: t.orders }))}
+                        data={trend.map((t) => ({
+                            label: t.label,
+                            value: t.orders,
+                        }))}
                         format={(v) => `${formatNumber(v)} pesanan`}
                         height={170}
                     />
                 </section>
 
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <QueueCard title="Verifikasi UMKM" href="/admin/umkm?status=pending" count={totals.umkm_pending}>
+                    <QueueCard
+                        title="Verifikasi UMKM"
+                        href="/admin/umkm?status=pending"
+                        count={totals.umkm_pending}
+                    >
                         {pendingUmkm.length === 0 ? (
                             <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                                Tidak ada pendaftaran yang menunggu. Semua sudah ditinjau.
+                                Tidak ada pendaftaran yang menunggu. Semua sudah
+                                ditinjau.
                             </p>
                         ) : (
                             <ul>
@@ -191,15 +212,23 @@ export default function AdminDashboard({
                                             className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-accent/60"
                                         >
                                             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gold-100 text-gold-700">
-                                                <Store className="size-[18px]" strokeWidth={1.75} />
+                                                <Store
+                                                    className="size-[18px]"
+                                                    strokeWidth={1.75}
+                                                />
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-semibold text-navy">{u.name}</span>
+                                                <span className="block truncate text-sm font-semibold text-navy">
+                                                    {u.name}
+                                                </span>
                                                 <span className="block truncate text-xs text-muted-foreground">
-                                                    {u.owner} · {u.city} · {u.products_count} produk
+                                                    {u.owner} · {u.city} ·{' '}
+                                                    {u.products_count} produk
                                                 </span>
                                             </span>
-                                            <span className="shrink-0 text-xs text-muted-foreground">{timeAgo(u.created_at)}</span>
+                                            <span className="shrink-0 text-xs text-muted-foreground">
+                                                {timeAgo(u.created_at)}
+                                            </span>
                                         </Link>
                                     </li>
                                 ))}
@@ -207,7 +236,11 @@ export default function AdminDashboard({
                         )}
                     </QueueCard>
 
-                    <QueueCard title="Kurasi produk" href="/admin/produk?status=pending" count={totals.products_pending}>
+                    <QueueCard
+                        title="Kurasi produk"
+                        href="/admin/produk?status=pending"
+                        count={totals.products_pending}
+                    >
                         {pendingProducts.length === 0 ? (
                             <p className="px-3 py-8 text-center text-sm text-muted-foreground">
                                 Belum ada produk baru yang perlu dikurasi.
@@ -224,15 +257,20 @@ export default function AdminDashboard({
                                                 <ProductImage
                                                     src={p.image_url}
                                                     name={p.name}
-                                                    categorySlug={p.category_slug}
+                                                    categorySlug={
+                                                        p.category_slug
+                                                    }
                                                     icon={p.category_icon}
                                                     label={false}
                                                 />
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-semibold text-navy">{p.name}</span>
+                                                <span className="block truncate text-sm font-semibold text-navy">
+                                                    {p.name}
+                                                </span>
                                                 <span className="block truncate text-xs text-muted-foreground">
-                                                    {p.umkm} · {p.category} · {formatRupiah(p.price)}
+                                                    {p.umkm} · {p.category} ·{' '}
+                                                    {formatRupiah(p.price)}
                                                 </span>
                                             </span>
                                             <BadgeCheck className="size-4 shrink-0 text-muted-foreground" />
@@ -246,14 +284,23 @@ export default function AdminDashboard({
 
                 <section>
                     <div className="mb-3 flex items-center justify-between gap-3">
-                        <h2 className="font-heading text-base font-bold text-navy">Pesanan terbaru</h2>
-                        <Link href="/admin/pesanan" className="inline-flex items-center gap-1 text-sm font-semibold text-teal hover:underline">
+                        <h2 className="font-heading text-base font-bold text-navy">
+                            Pesanan terbaru
+                        </h2>
+                        <Link
+                            href="/admin/pesanan"
+                            className="inline-flex items-center gap-1 text-sm font-semibold text-teal hover:underline"
+                        >
                             Semua pesanan
                             <ArrowRight className="size-4" />
                         </Link>
                     </div>
                     {latestOrders.length === 0 ? (
-                        <EmptyState icon={ClipboardList} title="Belum ada pesanan" description="Pesanan dari pembeli akan muncul di sini." />
+                        <EmptyState
+                            icon={ClipboardList}
+                            title="Belum ada pesanan"
+                            description="Pesanan dari pembeli akan muncul di sini."
+                        />
                     ) : (
                         <ResponsiveTable
                             rows={latestOrders}
@@ -264,7 +311,10 @@ export default function AdminDashboard({
                                     header: 'Pesanan',
                                     primary: true,
                                     cell: (o) => (
-                                        <Link href={`/admin/pesanan/${o.number}`} className="font-semibold text-navy hover:text-teal">
+                                        <Link
+                                            href={`/admin/pesanan/${o.number}`}
+                                            className="font-semibold text-navy hover:text-teal"
+                                        >
                                             {o.number}
                                             <span className="block text-xs font-normal text-muted-foreground">
                                                 {formatDate(o.created_at)}
@@ -272,14 +322,32 @@ export default function AdminDashboard({
                                         </Link>
                                     ),
                                 },
-                                { key: 'buyer', header: 'Pembeli', cell: (o) => o.buyer ?? '-' },
-                                { key: 'umkm', header: 'UMKM', cell: (o) => o.umkm ?? '-' },
-                                { key: 'status', header: 'Status', cell: (o) => <OrderStatusBadge status={o.status} /> },
+                                {
+                                    key: 'buyer',
+                                    header: 'Pembeli',
+                                    cell: (o) => o.buyer ?? '-',
+                                },
+                                {
+                                    key: 'umkm',
+                                    header: 'UMKM',
+                                    cell: (o) => o.umkm ?? '-',
+                                },
+                                {
+                                    key: 'status',
+                                    header: 'Status',
+                                    cell: (o) => (
+                                        <OrderStatusBadge status={o.status} />
+                                    ),
+                                },
                                 {
                                     key: 'total',
                                     header: 'Total',
                                     align: 'right',
-                                    cell: (o) => <span className="font-semibold text-navy">{formatRupiah(o.total)}</span>,
+                                    cell: (o) => (
+                                        <span className="font-semibold text-navy">
+                                            {formatRupiah(o.total)}
+                                        </span>
+                                    ),
                                 },
                             ]}
                         />

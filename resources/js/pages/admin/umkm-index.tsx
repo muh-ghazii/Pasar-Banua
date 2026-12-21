@@ -1,6 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
 import { Store } from 'lucide-react';
-import { applyFilters, SearchBox, StatusTabs } from '@/components/admin/filters';
+import {
+    applyFilters,
+    SearchBox,
+    StatusTabs,
+} from '@/components/admin/filters';
 import PageHeader from '@/components/dashboard/page-header';
 import ResponsiveTable from '@/components/dashboard/responsive-table';
 import EmptyState from '@/components/shared/empty-state';
@@ -22,7 +26,8 @@ export default function AdminUmkmIndex({
     filters: { status: UmkmStatus | null; q: string };
     counts: StatusCounts<UmkmStatus>;
 }) {
-    const go = (next: Partial<typeof filters>) => applyFilters(PATH, { ...filters, ...next });
+    const go = (next: Partial<typeof filters>) =>
+        applyFilters(PATH, { ...filters, ...next });
 
     return (
         <>
@@ -36,13 +41,31 @@ export default function AdminUmkmIndex({
             <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <StatusTabs
                     value={filters.status}
-                    onChange={(status) => go({ status: status as UmkmStatus | null })}
+                    onChange={(status) =>
+                        go({ status: status as UmkmStatus | null })
+                    }
                     items={[
                         { value: null, label: 'Semua', count: counts.all },
-                        { value: 'pending', label: 'Menunggu verifikasi', count: counts.pending },
-                        { value: 'approved', label: 'Terverifikasi', count: counts.approved },
-                        { value: 'rejected', label: 'Ditolak', count: counts.rejected },
-                        { value: 'suspended', label: 'Dinonaktifkan', count: counts.suspended },
+                        {
+                            value: 'pending',
+                            label: 'Menunggu verifikasi',
+                            count: counts.pending,
+                        },
+                        {
+                            value: 'approved',
+                            label: 'Terverifikasi',
+                            count: counts.approved,
+                        },
+                        {
+                            value: 'rejected',
+                            label: 'Ditolak',
+                            count: counts.rejected,
+                        },
+                        {
+                            value: 'suspended',
+                            label: 'Dinonaktifkan',
+                            count: counts.suspended,
+                        },
                     ]}
                 />
                 <SearchBox
@@ -68,9 +91,16 @@ export default function AdminUmkmIndex({
                             header: 'UMKM',
                             primary: true,
                             cell: (u) => (
-                                <Link href={`/admin/umkm/${u.id}`} className="group flex items-center gap-3">
+                                <Link
+                                    href={`/admin/umkm/${u.id}`}
+                                    className="group flex items-center gap-3"
+                                >
                                     {u.logo_url ? (
-                                        <img src={u.logo_url} alt="" className="size-10 shrink-0 rounded-lg object-cover" />
+                                        <img
+                                            src={u.logo_url}
+                                            alt=""
+                                            className="size-10 shrink-0 rounded-lg object-cover"
+                                        />
                                     ) : (
                                         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-navy text-xs font-bold text-cream">
                                             {initials(u.name)}
@@ -78,10 +108,16 @@ export default function AdminUmkmIndex({
                                     )}
                                     <span className="min-w-0">
                                         <span className="flex items-center gap-1.5 font-semibold text-navy group-hover:text-teal">
-                                            <span className="truncate">{u.name}</span>
-                                            {u.is_demo && <DemoBadge className="text-[0.6rem]" />}
+                                            <span className="truncate">
+                                                {u.name}
+                                            </span>
+                                            {u.is_demo && (
+                                                <DemoBadge className="text-[0.6rem]" />
+                                            )}
                                         </span>
-                                        <span className="block truncate text-xs text-muted-foreground">{u.city}</span>
+                                        <span className="block truncate text-xs text-muted-foreground">
+                                            {u.city}
+                                        </span>
                                     </span>
                                 </Link>
                             ),
@@ -92,26 +128,60 @@ export default function AdminUmkmIndex({
                             cell: (u) =>
                                 u.owner ? (
                                     <span className="block min-w-0">
-                                        <span className="block truncate text-sm text-navy">{u.owner.name}</span>
-                                        <span className="block truncate text-xs text-muted-foreground">{u.owner.email}</span>
+                                        <span className="block truncate text-sm text-navy">
+                                            {u.owner.name}
+                                        </span>
+                                        <span className="block truncate text-xs text-muted-foreground">
+                                            {u.owner.email}
+                                        </span>
                                     </span>
                                 ) : (
                                     '-'
                                 ),
                         },
-                        { key: 'status', header: 'Status', cell: (u) => <UmkmStatusBadge status={u.status} /> },
-                        { key: 'products', header: 'Produk', align: 'right', cell: (u) => u.products_count },
-                        { key: 'orders', header: 'Pesanan', align: 'right', cell: (u) => u.orders_count, hideOnMobile: true },
-                        { key: 'joined', header: 'Bergabung', cell: (u) => formatDate(u.created_at), hideOnMobile: true },
+                        {
+                            key: 'status',
+                            header: 'Status',
+                            cell: (u) => <UmkmStatusBadge status={u.status} />,
+                        },
+                        {
+                            key: 'products',
+                            header: 'Produk',
+                            align: 'right',
+                            cell: (u) => u.products_count,
+                        },
+                        {
+                            key: 'orders',
+                            header: 'Pesanan',
+                            align: 'right',
+                            cell: (u) => u.orders_count,
+                            hideOnMobile: true,
+                        },
+                        {
+                            key: 'joined',
+                            header: 'Bergabung',
+                            cell: (u) => formatDate(u.created_at),
+                            hideOnMobile: true,
+                        },
                         {
                             key: 'actions',
                             header: '',
                             actions: true,
                             align: 'right',
                             cell: (u) => (
-                                <Button asChild size="sm" variant={u.status === 'pending' ? 'default' : 'outline'}>
+                                <Button
+                                    asChild
+                                    size="sm"
+                                    variant={
+                                        u.status === 'pending'
+                                            ? 'default'
+                                            : 'outline'
+                                    }
+                                >
                                     <Link href={`/admin/umkm/${u.id}`}>
-                                        {u.status === 'pending' ? 'Tinjau' : 'Detail'}
+                                        {u.status === 'pending'
+                                            ? 'Tinjau'
+                                            : 'Detail'}
                                     </Link>
                                 </Button>
                             ),

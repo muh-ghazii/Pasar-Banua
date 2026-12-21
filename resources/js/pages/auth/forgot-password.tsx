@@ -14,7 +14,10 @@ export default function ForgotPassword({ status }: { status?: string }) {
             <Head title="Lupa kata sandi" />
 
             {status && (
-                <div role="status" className="mb-5 rounded-lg bg-teal-50 px-4 py-3 text-sm font-medium text-teal-700">
+                <div
+                    role="status"
+                    className="mb-5 rounded-lg bg-teal-50 px-4 py-3 text-sm font-medium text-teal-700"
+                >
                     {status}
                 </div>
             )}
@@ -23,11 +26,29 @@ export default function ForgotPassword({ status }: { status?: string }) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="email" className="font-semibold text-navy">Email</Label>
-                            <Input id="email" type="email" name="email" autoComplete="off" autoFocus placeholder="nama@email.com" aria-invalid={!!errors.email} />
+                            <Label
+                                htmlFor="email"
+                                className="font-semibold text-navy"
+                            >
+                                Email
+                            </Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                autoComplete="off"
+                                autoFocus
+                                placeholder="nama@email.com"
+                                aria-invalid={!!errors.email}
+                            />
                             <InputError message={errors.email} />
                         </div>
-                        <Button size="lg" className="w-full" disabled={processing} data-test="email-password-reset-link-button">
+                        <Button
+                            size="lg"
+                            className="w-full"
+                            disabled={processing}
+                            data-test="email-password-reset-link-button"
+                        >
                             {processing && <Spinner />}
                             Kirim tautan atur ulang
                         </Button>
@@ -36,7 +57,8 @@ export default function ForgotPassword({ status }: { status?: string }) {
             </Form>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
-                Ingat kata sandi Anda? <TextLink href={login()}>Kembali masuk</TextLink>
+                Ingat kata sandi Anda?{' '}
+                <TextLink href={login()}>Kembali masuk</TextLink>
             </p>
         </>
     );
@@ -44,5 +66,6 @@ export default function ForgotPassword({ status }: { status?: string }) {
 
 ForgotPassword.layout = {
     title: 'Lupa kata sandi?',
-    description: 'Masukkan email akun Anda. Kami akan mengirim tautan untuk mengatur ulang kata sandi.',
+    description:
+        'Masukkan email akun Anda. Kami akan mengirim tautan untuk mengatur ulang kata sandi.',
 };

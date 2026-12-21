@@ -30,7 +30,9 @@ export default function Orders({ orders, status, counts }: Props) {
             <Head title="Pesanan saya" />
             <div className="container-page py-8 lg:py-12">
                 <p className="eyebrow mb-2 text-teal">Akun</p>
-                <h1 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">Pesanan saya</h1>
+                <h1 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                    Pesanan saya
+                </h1>
                 <p className="mt-1.5 text-sm text-muted-foreground">
                     Riwayat dan status pesanan Anda di Pasar Banua.
                 </p>
@@ -46,7 +48,11 @@ export default function Orders({ orders, status, counts }: Props) {
                         return (
                             <Link
                                 key={t.label}
-                                href={t.value ? `/akun/pesanan?status=${t.value}` : '/akun/pesanan'}
+                                href={
+                                    t.value
+                                        ? `/akun/pesanan?status=${t.value}`
+                                        : '/akun/pesanan'
+                                }
                                 preserveScroll
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
@@ -57,7 +63,14 @@ export default function Orders({ orders, status, counts }: Props) {
                                 )}
                             >
                                 {t.label}
-                                <span className={cn('text-xs', active ? 'text-cream/70' : 'text-muted-foreground')}>
+                                <span
+                                    className={cn(
+                                        'text-xs',
+                                        active
+                                            ? 'text-cream/70'
+                                            : 'text-muted-foreground',
+                                    )}
+                                >
                                     {count}
                                 </span>
                             </Link>
@@ -69,7 +82,11 @@ export default function Orders({ orders, status, counts }: Props) {
                     {orders.data.length === 0 ? (
                         <EmptyState
                             icon={Receipt}
-                            title={status ? 'Tidak ada pesanan dengan status ini' : 'Belum ada pesanan'}
+                            title={
+                                status
+                                    ? 'Tidak ada pesanan dengan status ini'
+                                    : 'Belum ada pesanan'
+                            }
                             description="Pesanan yang Anda buat akan muncul di sini beserta statusnya."
                             action={
                                 <Button asChild>
@@ -114,7 +131,11 @@ function OrderCard({ order }: { order: OrderData }) {
                 <div className="flex items-center gap-4 p-4 sm:p-5">
                     {first && (
                         <span className="size-16 shrink-0 overflow-hidden rounded-xl bg-cream-200">
-                            <ProductImage src={first.image_url} name={first.product_name} label={false} />
+                            <ProductImage
+                                src={first.image_url}
+                                name={first.product_name}
+                                label={false}
+                            />
                         </span>
                     )}
                     <div className="min-w-0 flex-1">
@@ -122,7 +143,8 @@ function OrderCard({ order }: { order: OrderData }) {
                             {first?.product_name}
                         </p>
                         <p className="mt-0.5 text-xs text-muted-foreground">
-                            {first?.quantity} × {formatRupiah(first?.unit_price)}
+                            {first?.quantity} ×{' '}
+                            {formatRupiah(first?.unit_price)}
                             {more > 0 && ` · +${more} produk lain`}
                         </p>
                         <p className="mt-1.5 text-xs text-muted-foreground">
@@ -131,7 +153,9 @@ function OrderCard({ order }: { order: OrderData }) {
                     </div>
                     <div className="text-right">
                         <p className="text-xs text-muted-foreground">Total</p>
-                        <p className="font-heading font-extrabold text-navy">{formatRupiah(order.total)}</p>
+                        <p className="font-heading font-extrabold text-navy">
+                            {formatRupiah(order.total)}
+                        </p>
                     </div>
                     <ChevronRight className="hidden size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 sm:block" />
                 </div>

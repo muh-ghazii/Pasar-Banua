@@ -36,7 +36,9 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                             className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-5 sm:flex-row sm:items-center sm:justify-between"
                         >
                             <div className="min-w-0">
-                                <p className="font-heading text-sm font-bold text-navy">{o.number}</p>
+                                <p className="font-heading text-sm font-bold text-navy">
+                                    {o.number}
+                                </p>
                                 <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                                     <Store className="size-4 text-teal" />
                                     {o.umkm?.name} · {o.items.length} produk
@@ -44,9 +46,13 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                             </div>
                             <div className="flex items-center justify-between gap-4 sm:justify-end">
                                 <OrderStatusBadge status={o.status} />
-                                <span className="font-heading font-extrabold text-navy">{formatRupiah(o.total)}</span>
+                                <span className="font-heading font-extrabold text-navy">
+                                    {formatRupiah(o.total)}
+                                </span>
                                 <Button asChild variant="outline" size="sm">
-                                    <Link href={`/akun/pesanan/${o.number}`}>Detail</Link>
+                                    <Link href={`/akun/pesanan/${o.number}`}>
+                                        Detail
+                                    </Link>
                                 </Button>
                             </div>
                         </li>
@@ -54,8 +60,12 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                 </ul>
 
                 <p className="mt-5 flex justify-between rounded-xl bg-ivory px-5 py-4 text-sm">
-                    <span className="font-semibold text-navy">Total seluruh pesanan</span>
-                    <span className="font-heading text-lg font-extrabold text-navy">{formatRupiah(grandTotal)}</span>
+                    <span className="font-semibold text-navy">
+                        Total seluruh pesanan
+                    </span>
+                    <span className="font-heading text-lg font-extrabold text-navy">
+                        {formatRupiah(grandTotal)}
+                    </span>
                 </p>
 
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

@@ -15,7 +15,10 @@ function Meter({ ratio, reached }: { ratio: number; reached: boolean }) {
             aria-valuenow={Math.round(pct)}
         >
             <div
-                className={cn('h-full rounded-full transition-[width]', reached ? 'bg-teal' : 'bg-gold')}
+                className={cn(
+                    'h-full rounded-full transition-[width]',
+                    reached ? 'bg-teal' : 'bg-gold',
+                )}
                 style={{ width: `${pct}%` }}
             />
         </div>
@@ -40,14 +43,19 @@ function Row({
     return (
         <li className="grid gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:items-center sm:gap-8">
             <div className="min-w-0">
-                <p className="font-heading text-[0.95rem] font-bold text-navy">{title}</p>
+                <p className="font-heading text-[0.95rem] font-bold text-navy">
+                    {title}
+                </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                    Target: <span className="font-semibold text-navy">{target}</span>
+                    Target:{' '}
+                    <span className="font-semibold text-navy">{target}</span>
                 </p>
             </div>
             <div className="grid gap-1.5">
                 <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-heading text-lg font-extrabold text-navy">{actual}</span>
+                    <span className="font-heading text-lg font-extrabold text-navy">
+                        {actual}
+                    </span>
                     <span
                         className={cn(
                             'text-[0.7rem] font-bold tracking-wide uppercase',
@@ -68,7 +76,13 @@ function Row({
  * Target proyek (dokumen charter) dibandingkan dengan capaian dari database.
  * Target dan capaian dipisah jelas; capaian ditandai DEMO bila datanya simulasi.
  */
-export default function KpiTargets({ kpis, demo }: { kpis: KpiData; demo: boolean }) {
+export default function KpiTargets({
+    kpis,
+    demo,
+}: {
+    kpis: KpiData;
+    demo: boolean;
+}) {
     const g = kpis.transaction_growth;
     const s = kpis.satisfaction;
     const u = kpis.active_umkm;
@@ -83,8 +97,8 @@ export default function KpiTargets({ kpis, demo }: { kpis: KpiData; demo: boolea
                         Capaian terhadap target Pasar Banua
                     </h2>
                     <p className="mt-1 max-w-xl text-sm text-pretty text-muted-foreground">
-                        Angka target berasal dari Project Charter. Kolom capaian dihitung langsung dari data
-                        aplikasi saat ini.
+                        Angka target berasal dari Project Charter. Kolom capaian
+                        dihitung langsung dari data aplikasi saat ini.
                     </p>
                 </div>
                 {demo && (
@@ -105,7 +119,11 @@ export default function KpiTargets({ kpis, demo }: { kpis: KpiData; demo: boolea
                 <Row
                     title="Peningkatan transaksi online"
                     target={`+${g.target}% dalam ${g.months} bulan`}
-                    actual={g.actual === null ? 'Belum terukur' : `${g.actual > 0 ? '+' : ''}${g.actual.toString().replace('.', ',')}%`}
+                    actual={
+                        g.actual === null
+                            ? 'Belum terukur'
+                            : `${g.actual > 0 ? '+' : ''}${g.actual.toString().replace('.', ',')}%`
+                    }
                     note={
                         g.actual === null
                             ? `Belum ada transaksi pada ${g.months} bulan pembanding sebelumnya.`
@@ -117,7 +135,11 @@ export default function KpiTargets({ kpis, demo }: { kpis: KpiData; demo: boolea
                 <Row
                     title="Kepuasan pengguna"
                     target={`minimal ${s.target.toString().replace('.', ',')} / 5`}
-                    actual={s.actual === null ? 'Belum ada ulasan' : `${s.actual.toFixed(2).replace('.', ',')} / 5`}
+                    actual={
+                        s.actual === null
+                            ? 'Belum ada ulasan'
+                            : `${s.actual.toFixed(2).replace('.', ',')} / 5`
+                    }
                     note={`Rata-rata dari ${formatNumber(s.reviews)} ulasan produk.`}
                     ratio={s.actual === null ? 0 : s.actual / 5}
                     reached={s.actual !== null && s.actual >= s.target}
@@ -125,7 +147,11 @@ export default function KpiTargets({ kpis, demo }: { kpis: KpiData; demo: boolea
                 <Row
                     title="Penyelesaian pelatihan UMKM"
                     target={`${t.target}% materi selesai`}
-                    actual={t.actual === null ? 'Belum terukur' : `${t.actual.toString().replace('.', ',')}%`}
+                    actual={
+                        t.actual === null
+                            ? 'Belum terukur'
+                            : `${t.actual.toString().replace('.', ',')}%`
+                    }
                     note="Persentase materi terbit yang telah ditandai selesai oleh pelaku UMKM."
                     ratio={t.actual === null ? 0 : t.actual / t.target}
                     reached={t.actual !== null && t.actual >= t.target}

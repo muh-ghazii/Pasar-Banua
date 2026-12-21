@@ -30,11 +30,18 @@ export default function Login({ status, canResetPassword }: Props) {
                 </div>
             )}
 
-            <Form {...store.form()} resetOnSuccess={['password']} className="flex flex-col gap-5">
+            <Form
+                {...store.form()}
+                resetOnSuccess={['password']}
+                className="flex flex-col gap-5"
+            >
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="email" className="font-semibold text-navy">
+                            <Label
+                                htmlFor="email"
+                                className="font-semibold text-navy"
+                            >
                                 Email
                             </Label>
                             <Input
@@ -53,11 +60,18 @@ export default function Login({ status, canResetPassword }: Props) {
 
                         <div className="grid gap-1.5">
                             <div className="flex items-center">
-                                <Label htmlFor="password" className="font-semibold text-navy">
+                                <Label
+                                    htmlFor="password"
+                                    className="font-semibold text-navy"
+                                >
                                     Kata sandi
                                 </Label>
                                 {canResetPassword && (
-                                    <TextLink href={request()} className="ml-auto text-sm" tabIndex={5}>
+                                    <TextLink
+                                        href={request()}
+                                        className="ml-auto text-sm"
+                                        tabIndex={5}
+                                    >
                                         Lupa kata sandi?
                                     </TextLink>
                                 )}
@@ -75,7 +89,11 @@ export default function Login({ status, canResetPassword }: Props) {
                         </div>
 
                         <div className="flex items-center gap-2.5">
-                            <Checkbox id="remember" name="remember" tabIndex={3} />
+                            <Checkbox
+                                id="remember"
+                                name="remember"
+                                tabIndex={3}
+                            />
                             <Label htmlFor="remember" className="font-normal">
                                 Ingat saya di perangkat ini
                             </Label>

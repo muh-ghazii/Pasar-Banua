@@ -21,7 +21,10 @@ export default function FilterPills({
     return (
         <nav
             aria-label={label}
-            className={cn('no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0', className)}
+            className={cn(
+                'no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0',
+                className,
+            )}
         >
             {items.map((item) => (
                 <Link
@@ -42,7 +45,9 @@ export default function FilterPills({
                         <span
                             className={cn(
                                 'rounded-full px-1.5 text-[0.7rem] leading-5',
-                                item.active ? 'bg-cream/15 text-cream' : 'bg-cream-200 text-muted-foreground',
+                                item.active
+                                    ? 'bg-cream/15 text-cream'
+                                    : 'bg-cream-200 text-muted-foreground',
                             )}
                         >
                             {item.count}
@@ -55,7 +60,10 @@ export default function FilterPills({
 }
 
 /** Bangun URL dengan query string, mengabaikan nilai kosong. */
-export function withQuery(path: string, params: Record<string, string | number | null | undefined>): string {
+export function withQuery(
+    path: string,
+    params: Record<string, string | number | null | undefined>,
+): string {
     const search = new URLSearchParams();
 
     Object.entries(params).forEach(([key, value]) => {

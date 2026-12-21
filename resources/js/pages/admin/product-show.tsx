@@ -1,7 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, BadgeCheck, Eye, EyeOff, ExternalLink, XCircle } from 'lucide-react';
+import {
+    ArrowLeft,
+    BadgeCheck,
+    Eye,
+    EyeOff,
+    ExternalLink,
+    XCircle,
+} from 'lucide-react';
 import { useState } from 'react';
-import { ConfirmPostButton, quickPost, ReasonDialog } from '@/components/admin/actions';
+import {
+    ConfirmPostButton,
+    quickPost,
+    ReasonDialog,
+} from '@/components/admin/actions';
 import ProductImage from '@/components/brand/product-visual';
 import PageHeader from '@/components/dashboard/page-header';
 import { RatingInline } from '@/components/shared/rating';
@@ -16,7 +27,10 @@ import { Button } from '@/components/ui/button';
 import { formatDateTime, formatNumber, formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { AdminProductDetail } from '@/types/admin';
-import { FeaturedToggle, REJECT_SUGGESTIONS } from '@/components/admin/product-actions';
+import {
+    FeaturedToggle,
+    REJECT_SUGGESTIONS,
+} from '@/components/admin/product-actions';
 
 function Spec({ label, value }: { label: string; value: React.ReactNode }) {
     return (
@@ -27,7 +41,11 @@ function Spec({ label, value }: { label: string; value: React.ReactNode }) {
     );
 }
 
-export default function AdminProductShow({ product }: { product: AdminProductDetail }) {
+export default function AdminProductShow({
+    product,
+}: {
+    product: AdminProductDetail;
+}) {
     const [active, setActive] = useState(0);
     const [rejecting, setRejecting] = useState(false);
     const image = product.images[active];
@@ -36,7 +54,10 @@ export default function AdminProductShow({ product }: { product: AdminProductDet
     return (
         <>
             <Head title={`Kurasi: ${product.name}`} />
-            <Link href="/admin/produk" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+            <Link
+                href="/admin/produk"
+                className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
+            >
                 <ArrowLeft className="size-4" />
                 Kurasi Produk
             </Link>
@@ -47,13 +68,24 @@ export default function AdminProductShow({ product }: { product: AdminProductDet
                 actions={
                     <>
                         <Button asChild variant="outline" size="sm">
-                            <a href={`/produk/${product.slug}`} target="_blank" rel="noopener noreferrer">
+                            <a
+                                href={`/produk/${product.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 <ExternalLink />
-                                {product.is_published ? 'Lihat di katalog' : 'Pratinjau'}
+                                {product.is_published
+                                    ? 'Lihat di katalog'
+                                    : 'Pratinjau'}
                             </a>
                         </Button>
                         {product.status !== 'rejected' && (
-                            <Button variant="outline" size="sm" className="text-brick" onClick={() => setRejecting(true)}>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="text-brick"
+                                onClick={() => setRejecting(true)}
+                            >
                                 <XCircle />
                                 Tolak
                             </Button>
@@ -80,14 +112,25 @@ export default function AdminProductShow({ product }: { product: AdminProductDet
             <div className="mb-6 flex flex-wrap items-center gap-2">
                 <ProductStatusBadge status={product.status} />
                 {product.is_featured && <Badge variant="gold">Unggulan</Badge>}
-                {!product.is_active && <ActiveBadge active={false} inactiveLabel="Disembunyikan" />}
-                {product.is_published ? <Badge variant="teal">Tayang di katalog</Badge> : <Badge variant="neutral">Belum tayang</Badge>}
+                {!product.is_active && (
+                    <ActiveBadge active={false} inactiveLabel="Disembunyikan" />
+                )}
+                {product.is_published ? (
+                    <Badge variant="teal">Tayang di katalog</Badge>
+                ) : (
+                    <Badge variant="neutral">Belum tayang</Badge>
+                )}
                 {product.is_demo && <DemoBadge />}
             </div>
 
             {product.rejection_reason && product.status === 'rejected' && (
-                <div role="note" className="mb-6 rounded-xl border border-brick/20 bg-brick-100/60 px-4 py-3 text-sm text-navy">
-                    <span className="font-semibold text-brick">Catatan penolakan: </span>
+                <div
+                    role="note"
+                    className="mb-6 rounded-xl border border-brick/20 bg-brick-100/60 px-4 py-3 text-sm text-navy"
+                >
+                    <span className="font-semibold text-brick">
+                        Catatan penolakan:{' '}
+                    </span>
                     {product.rejection_reason}
                 </div>
             )}
@@ -115,10 +158,17 @@ export default function AdminProductShow({ product }: { product: AdminProductDet
                                             aria-current={i === active}
                                             className={cn(
                                                 'block size-16 overflow-hidden rounded-lg border-2 sm:size-20',
-                                                i === active ? 'border-teal' : 'border-transparent opacity-70 hover:opacity-100',
+                                                i === active
+                                                    ? 'border-teal'
+                                                    : 'border-transparent opacity-70 hover:opacity-100',
                                             )}
                                         >
-                                            <ProductImage src={img.url} alt={img.alt} name={product.name} label={false} />
+                                            <ProductImage
+                                                src={img.url}
+                                                alt={img.alt}
+                                                name={product.name}
+                                                label={false}
+                                            />
                                         </button>
                                     </li>
                                 ))}
@@ -127,97 +177,188 @@ export default function AdminProductShow({ product }: { product: AdminProductDet
                     </section>
                     {product.images.length === 0 && (
                         <p className="-mt-3 text-sm font-medium text-gold-700">
-                            Produk ini belum memiliki foto. Pertimbangkan meminta penjual menambahkan foto sebelum disetujui.
+                            Produk ini belum memiliki foto. Pertimbangkan
+                            meminta penjual menambahkan foto sebelum disetujui.
                         </p>
                     )}
 
                     <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft sm:p-6">
-                        <h2 className="font-heading text-base font-bold text-navy">Deskripsi</h2>
-                        <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-pretty text-navy/85">
-                            {product.description || 'Penjual belum menulis deskripsi.'}
+                        <h2 className="font-heading text-base font-bold text-navy">
+                            Deskripsi
+                        </h2>
+                        <p className="mt-2 text-sm leading-relaxed text-pretty whitespace-pre-line text-navy/85">
+                            {product.description ||
+                                'Penjual belum menulis deskripsi.'}
                         </p>
                     </section>
 
                     <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft sm:p-6">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h2 className="font-heading text-base font-bold text-navy">Cerita produk</h2>
+                            <h2 className="font-heading text-base font-bold text-navy">
+                                Cerita produk
+                            </h2>
                             {story && (
-                                <Badge variant={story.is_verified ? 'teal' : 'gold'}>
-                                    {story.is_verified ? 'Terverifikasi' : 'Konten contoh — belum diverifikasi'}
+                                <Badge
+                                    variant={
+                                        story.is_verified ? 'teal' : 'gold'
+                                    }
+                                >
+                                    {story.is_verified
+                                        ? 'Terverifikasi'
+                                        : 'Konten contoh — belum diverifikasi'}
                                 </Badge>
                             )}
                         </div>
                         {story ? (
                             <div className="mt-3 grid gap-3 text-sm leading-relaxed text-navy/85">
-                                <p className="font-heading font-bold text-navy">{story.title}</p>
-                                <p className="whitespace-pre-line text-pretty">{story.body}</p>
+                                <p className="font-heading font-bold text-navy">
+                                    {story.title}
+                                </p>
+                                <p className="text-pretty whitespace-pre-line">
+                                    {story.body}
+                                </p>
                                 {[
                                     ['Proses pembuatan', story.process_note],
                                     ['Bahan', story.material_note],
                                     ['Nilai budaya', story.cultural_note],
                                 ].map(([label, text]) =>
                                     text ? (
-                                        <div key={label} className="rounded-xl bg-cream-200/60 px-4 py-3">
-                                            <p className="eyebrow mb-1 text-teal">{label}</p>
-                                            <p className="text-pretty">{text}</p>
+                                        <div
+                                            key={label}
+                                            className="rounded-xl bg-cream-200/60 px-4 py-3"
+                                        >
+                                            <p className="eyebrow mb-1 text-teal">
+                                                {label}
+                                            </p>
+                                            <p className="text-pretty">
+                                                {text}
+                                            </p>
                                         </div>
                                     ) : null,
                                 )}
                                 <p className="text-xs text-muted-foreground">
-                                    Pastikan klaim sejarah atau budaya tidak disajikan sebagai fakta bila belum diverifikasi.
+                                    Pastikan klaim sejarah atau budaya tidak
+                                    disajikan sebagai fakta bila belum
+                                    diverifikasi.
                                 </p>
                             </div>
                         ) : (
-                            <p className="mt-2 text-sm text-muted-foreground">Penjual belum menulis cerita untuk produk ini.</p>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                Penjual belum menulis cerita untuk produk ini.
+                            </p>
                         )}
                     </section>
                 </div>
 
                 <aside className="grid content-start gap-6">
                     <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
-                        <h2 className="font-heading text-base font-bold text-navy">Rincian</h2>
+                        <h2 className="font-heading text-base font-bold text-navy">
+                            Rincian
+                        </h2>
                         <dl className="mt-2 divide-y divide-border/70">
-                            <Spec label="Harga" value={formatRupiah(product.price)} />
-                            <Spec label="Stok" value={formatNumber(product.stock)} />
-                            <Spec label="Berat" value={product.weight_gram ? `${formatNumber(product.weight_gram)} g` : '-'} />
-                            <Spec label="Kategori" value={product.category?.name ?? '-'} />
-                            <Spec label="Terjual" value={formatNumber(product.sold_count)} />
-                            <Spec label="Ulasan" value={<RatingInline rating={product.rating} count={product.reviews_count} />} />
-                            <Spec label="Diperbarui" value={formatDateTime(product.updated_at)} />
+                            <Spec
+                                label="Harga"
+                                value={formatRupiah(product.price)}
+                            />
+                            <Spec
+                                label="Stok"
+                                value={formatNumber(product.stock)}
+                            />
+                            <Spec
+                                label="Berat"
+                                value={
+                                    product.weight_gram
+                                        ? `${formatNumber(product.weight_gram)} g`
+                                        : '-'
+                                }
+                            />
+                            <Spec
+                                label="Kategori"
+                                value={product.category?.name ?? '-'}
+                            />
+                            <Spec
+                                label="Terjual"
+                                value={formatNumber(product.sold_count)}
+                            />
+                            <Spec
+                                label="Ulasan"
+                                value={
+                                    <RatingInline
+                                        rating={product.rating}
+                                        count={product.reviews_count}
+                                    />
+                                }
+                            />
+                            <Spec
+                                label="Diperbarui"
+                                value={formatDateTime(product.updated_at)}
+                            />
                         </dl>
                     </section>
 
                     {product.umkm && (
                         <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
-                            <h2 className="font-heading text-base font-bold text-navy">UMKM</h2>
-                            <p className="mt-2 font-semibold text-navy">{product.umkm.name}</p>
-                            <p className="text-sm text-muted-foreground">{product.umkm.city}</p>
+                            <h2 className="font-heading text-base font-bold text-navy">
+                                UMKM
+                            </h2>
+                            <p className="mt-2 font-semibold text-navy">
+                                {product.umkm.name}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                                {product.umkm.city}
+                            </p>
                             <div className="mt-2">
                                 <UmkmStatusBadge status={product.umkm.status} />
                             </div>
-                            <Link href={`/admin/umkm/${product.umkm.id}`} className="mt-3 inline-block text-sm font-semibold text-teal hover:underline">
+                            <Link
+                                href={`/admin/umkm/${product.umkm.id}`}
+                                className="mt-3 inline-block text-sm font-semibold text-teal hover:underline"
+                            >
                                 Lihat profil UMKM
                             </Link>
                         </section>
                     )}
 
                     <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
-                        <h2 className="font-heading text-base font-bold text-navy">Penayangan</h2>
+                        <h2 className="font-heading text-base font-bold text-navy">
+                            Penayangan
+                        </h2>
                         <div className="mt-3 flex items-center justify-between gap-3">
                             <div>
-                                <p className="text-sm font-semibold text-navy">Produk unggulan</p>
-                                <p className="text-xs text-muted-foreground">Tampil di beranda dan urutan atas katalog.</p>
+                                <p className="text-sm font-semibold text-navy">
+                                    Produk unggulan
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    Tampil di beranda dan urutan atas katalog.
+                                </p>
                             </div>
                             <FeaturedToggle product={product} />
                         </div>
                         <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/70 pt-4">
                             <div>
-                                <p className="text-sm font-semibold text-navy">{product.is_active ? 'Ditampilkan' : 'Disembunyikan'}</p>
-                                <p className="text-xs text-muted-foreground">Sembunyikan sementara tanpa mengubah status kurasi.</p>
+                                <p className="text-sm font-semibold text-navy">
+                                    {product.is_active
+                                        ? 'Ditampilkan'
+                                        : 'Disembunyikan'}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    Sembunyikan sementara tanpa mengubah status
+                                    kurasi.
+                                </p>
                             </div>
-                            <Button variant="outline" size="sm" onClick={() => quickPost(`/admin/produk/${product.id}/tampil`)}>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                    quickPost(
+                                        `/admin/produk/${product.id}/tampil`,
+                                    )
+                                }
+                            >
                                 {product.is_active ? <EyeOff /> : <Eye />}
-                                {product.is_active ? 'Sembunyikan' : 'Tampilkan'}
+                                {product.is_active
+                                    ? 'Sembunyikan'
+                                    : 'Tampilkan'}
                             </Button>
                         </div>
                     </section>

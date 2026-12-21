@@ -2,12 +2,22 @@ import { Link, usePage } from '@inertiajs/react';
 import { ExternalLink, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 import Logo from '@/components/brand/logo';
-import { adminNav, sellerNav, type DashboardNavItem } from '@/components/dashboard/nav';
+import {
+    adminNav,
+    sellerNav,
+    type DashboardNavItem,
+} from '@/components/dashboard/nav';
 import AccountMenu from '@/components/shared/account-menu';
 import NotificationBell from '@/components/shared/notification-bell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetTitle,
+} from '@/components/ui/sheet';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import type { UmkmStatus } from '@/types/domain';
@@ -19,15 +29,25 @@ const umkmTone: Record<UmkmStatus, 'gold' | 'teal' | 'brick' | 'neutral'> = {
     suspended: 'neutral',
 };
 
-function NavList({ items, onNavigate }: { items: DashboardNavItem[]; onNavigate?: () => void }) {
+function NavList({
+    items,
+    onNavigate,
+}: {
+    items: DashboardNavItem[];
+    onNavigate?: () => void;
+}) {
     const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
     const { sidebarBadges } = usePage().props;
 
     return (
         <nav aria-label="Menu dashboard" className="flex flex-col gap-1">
             {items.map((item) => {
-                const active = item.exact ? isCurrentUrl(item.href) : isCurrentOrParentUrl(item.href);
-                const count = item.badge ? (sidebarBadges?.[item.badge] ?? 0) : 0;
+                const active = item.exact
+                    ? isCurrentUrl(item.href)
+                    : isCurrentOrParentUrl(item.href);
+                const count = item.badge
+                    ? (sidebarBadges?.[item.badge] ?? 0)
+                    : 0;
                 const content = (
                     <Link
                         href={item.href}
@@ -45,10 +65,17 @@ function NavList({ items, onNavigate }: { items: DashboardNavItem[]; onNavigate?
                             <span className="absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-r bg-gold" />
                         )}
                         <item.icon
-                            className={cn('size-[18px] shrink-0', active ? 'text-gold' : 'text-sidebar-foreground/60 group-hover:text-gold')}
+                            className={cn(
+                                'size-[18px] shrink-0',
+                                active
+                                    ? 'text-gold'
+                                    : 'text-sidebar-foreground/60 group-hover:text-gold',
+                            )}
                             strokeWidth={1.75}
                         />
-                        <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                        <span className="min-w-0 flex-1 truncate">
+                            {item.title}
+                        </span>
                         {count > 0 && (
                             <span className="flex min-w-5 items-center justify-center rounded-full bg-gold px-1.5 text-[0.68rem] leading-5 font-bold text-navy">
                                 {count}
@@ -57,7 +84,13 @@ function NavList({ items, onNavigate }: { items: DashboardNavItem[]; onNavigate?
                     </Link>
                 );
 
-                return onNavigate ? <SheetClose asChild key={item.href}>{content}</SheetClose> : <div key={item.href}>{content}</div>;
+                return onNavigate ? (
+                    <SheetClose asChild key={item.href}>
+                        {content}
+                    </SheetClose>
+                ) : (
+                    <div key={item.href}>{content}</div>
+                );
             })}
         </nav>
     );
@@ -72,7 +105,10 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     return (
         <div className="flex h-full flex-col">
             <div className="px-5 pt-6 pb-5">
-                <Link href={isAdmin ? '/admin' : '/seller'} onClick={onNavigate}>
+                <Link
+                    href={isAdmin ? '/admin' : '/seller'}
+                    onClick={onNavigate}
+                >
                     <Logo tone="light" />
                 </Link>
                 <p className="mt-4 flex items-center gap-1.5 text-[0.7rem] font-bold tracking-[0.14em] text-gold uppercase">
@@ -88,8 +124,13 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             <div className="border-t border-sidebar-border p-4">
                 {!isAdmin && user?.umkm && (
                     <div className="mb-3 rounded-xl bg-sidebar-accent/70 p-3">
-                        <p className="truncate text-sm font-bold text-ivory">{user.umkm.name}</p>
-                        <Badge variant={umkmTone[user.umkm.status]} className="mt-1.5">
+                        <p className="truncate text-sm font-bold text-ivory">
+                            {user.umkm.name}
+                        </p>
+                        <Badge
+                            variant={umkmTone[user.umkm.status]}
+                            className="mt-1.5"
+                        >
                             {user.umkm.status_label}
                         </Badge>
                     </div>
@@ -106,7 +147,11 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     );
 }
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
     const [open, setOpen] = useState(false);
     const { app } = usePage().props;
 
@@ -119,9 +164,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             {/* Sidebar mobile */}
             <Sheet open={open} onOpenChange={setOpen}>
-                <SheetContent side="left" className="w-[18rem] max-w-[85vw] gap-0 border-0 bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden">
+                <SheetContent
+                    side="left"
+                    className="w-[18rem] max-w-[85vw] gap-0 border-0 bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+                >
                     <SheetTitle className="sr-only">Menu dashboard</SheetTitle>
-                    <SheetDescription className="sr-only">Navigasi dashboard</SheetDescription>
+                    <SheetDescription className="sr-only">
+                        Navigasi dashboard
+                    </SheetDescription>
                     <Button
                         variant="ghost"
                         size="icon-sm"
@@ -151,11 +201,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     </Link>
                     <div className="ml-auto flex items-center gap-1">
                         {app.demo && (
-                            <Badge variant="gold" className="mr-1 hidden sm:inline-flex">
+                            <Badge
+                                variant="gold"
+                                className="mr-1 hidden sm:inline-flex"
+                            >
                                 MODE DEMO
                             </Badge>
                         )}
-                        <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                        <Button
+                            asChild
+                            variant="ghost"
+                            size="sm"
+                            className="hidden sm:inline-flex"
+                        >
                             <Link href="/">
                                 <ExternalLink />
                                 Lihat toko
@@ -167,7 +225,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </header>
 
                 <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-                    <div className="mx-auto w-full max-w-[1180px]">{children}</div>
+                    <div className="mx-auto w-full max-w-[1180px]">
+                        {children}
+                    </div>
                 </main>
             </div>
         </div>

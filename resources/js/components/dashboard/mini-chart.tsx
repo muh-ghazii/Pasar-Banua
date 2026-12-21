@@ -23,7 +23,9 @@ export function BarChart({
 }) {
     const [active, setActive] = useState<number | null>(null);
     const max = Math.max(1, ...data.map((d) => d.value));
-    const summary = data.map((d) => `${d.label}: ${format(d.value)}`).join(', ');
+    const summary = data
+        .map((d) => `${d.label}: ${format(d.value)}`)
+        .join(', ');
 
     return (
         <div className={cn('w-full', className)}>
@@ -41,7 +43,10 @@ export function BarChart({
                     />
                 ))}
                 {data.map((d, i) => {
-                    const h = Math.max(d.value > 0 ? 4 : 0, (d.value / max) * 100);
+                    const h = Math.max(
+                        d.value > 0 ? 4 : 0,
+                        (d.value / max) * 100,
+                    );
 
                     return (
                         <div
@@ -60,7 +65,10 @@ export function BarChart({
                                 style={{
                                     height: `${h}%`,
                                     background: color,
-                                    opacity: active === null || active === i ? 1 : 0.45,
+                                    opacity:
+                                        active === null || active === i
+                                            ? 1
+                                            : 0.45,
                                 }}
                             />
                         </div>
@@ -105,11 +113,15 @@ export function LineChart({
         x: pad + i * stepX,
         y: pad + (1 - d.value / max) * (height - pad * 2),
     }));
-    const line = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+    const line = points
+        .map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`)
+        .join(' ');
     const area = points.length
         ? `${line} L${points[points.length - 1].x},${height - pad} L${points[0].x},${height - pad} Z`
         : '';
-    const summary = data.map((d) => `${d.label}: ${format(d.value)}`).join(', ');
+    const summary = data
+        .map((d) => `${d.label}: ${format(d.value)}`)
+        .join(', ');
 
     return (
         <div className={cn('relative w-full', className)}>
@@ -124,7 +136,11 @@ export function LineChart({
             >
                 <defs>
                     <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+                        <stop
+                            offset="0%"
+                            stopColor={color}
+                            stopOpacity="0.22"
+                        />
                         <stop offset="100%" stopColor={color} stopOpacity="0" />
                     </linearGradient>
                 </defs>
@@ -179,7 +195,10 @@ export function LineChart({
                     {data[active].label} · {format(data[active].value)}
                 </div>
             )}
-            <div className="mt-2 flex justify-between text-[0.65rem] text-muted-foreground" aria-hidden="true">
+            <div
+                className="mt-2 flex justify-between text-[0.65rem] text-muted-foreground"
+                aria-hidden="true"
+            >
                 <span>{data[0]?.label}</span>
                 <span>{data[data.length - 1]?.label}</span>
             </div>

@@ -1,9 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import type {
-    OrderStatus,
-    ProductStatus,
-    UmkmStatus,
-} from '@/types/domain';
+import type { OrderStatus, ProductStatus, UmkmStatus } from '@/types/domain';
 
 type Variant = React.ComponentProps<typeof Badge>['variant'];
 
@@ -65,7 +61,11 @@ export function ActiveBadge({
 /** Penanda data simulasi. Tampil di dashboard/analitik saat mode demo aktif. */
 export function DemoBadge({ className }: { className?: string }) {
     return (
-        <Badge variant="gold" className={className} title="Data simulasi untuk demonstrasi">
+        <Badge
+            variant="gold"
+            className={className}
+            title="Data simulasi untuk demonstrasi"
+        >
             DEMO
         </Badge>
     );

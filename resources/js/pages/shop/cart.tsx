@@ -74,7 +74,9 @@ export default function Cart({ cart }: { cart: CartSummary }) {
                                             className="flex min-w-0 items-center gap-2 font-heading text-sm font-bold text-navy hover:text-teal"
                                         >
                                             <Store className="size-4 shrink-0 text-teal" />
-                                            <span className="truncate">{group.umkm.name}</span>
+                                            <span className="truncate">
+                                                {group.umkm.name}
+                                            </span>
                                         </Link>
                                         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
                                             <MapPin className="size-3.5" />
@@ -83,15 +85,22 @@ export default function Cart({ cart }: { cart: CartSummary }) {
                                     </header>
                                     <ul className="divide-y divide-border/70">
                                         {group.items.map((item) => (
-                                            <CartRow key={item.id} item={item} />
+                                            <CartRow
+                                                key={item.id}
+                                                item={item}
+                                            />
                                         ))}
                                     </ul>
                                     <footer className="flex justify-between gap-3 border-t border-border/70 px-4 py-3 text-sm sm:px-5">
                                         <span className="text-muted-foreground">
-                                            Subtotal + ongkir {formatRupiah(group.shipping_fee)}
+                                            Subtotal + ongkir{' '}
+                                            {formatRupiah(group.shipping_fee)}
                                         </span>
                                         <span className="font-semibold text-navy">
-                                            {formatRupiah(group.subtotal + group.shipping_fee)}
+                                            {formatRupiah(
+                                                group.subtotal +
+                                                    group.shipping_fee,
+                                            )}
                                         </span>
                                     </footer>
                                 </section>
@@ -173,7 +182,9 @@ function CartRow({ item }: { item: CartLine }) {
                     </button>
                 </div>
                 {item.issue && (
-                    <p className="mt-1.5 text-xs font-semibold text-brick">{item.issue}</p>
+                    <p className="mt-1.5 text-xs font-semibold text-brick">
+                        {item.issue}
+                    </p>
                 )}
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3">
                     <QuantityStepper
@@ -199,15 +210,25 @@ function Summary({ cart, loggedIn }: { cart: CartSummary; loggedIn: boolean }) {
     return (
         <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-border/80 bg-ivory p-5 sm:p-6">
-                <h2 className="font-heading text-lg font-bold text-navy">Ringkasan belanja</h2>
+                <h2 className="font-heading text-lg font-bold text-navy">
+                    Ringkasan belanja
+                </h2>
                 <dl className="mt-4 grid gap-2.5 text-sm">
                     <div className="flex justify-between">
-                        <dt className="text-muted-foreground">Subtotal ({cart.items_count} barang)</dt>
-                        <dd className="font-semibold text-navy">{formatRupiah(cart.subtotal)}</dd>
+                        <dt className="text-muted-foreground">
+                            Subtotal ({cart.items_count} barang)
+                        </dt>
+                        <dd className="font-semibold text-navy">
+                            {formatRupiah(cart.subtotal)}
+                        </dd>
                     </div>
                     <div className="flex justify-between">
-                        <dt className="text-muted-foreground">Ongkos kirim ({cart.groups.length} UMKM)</dt>
-                        <dd className="font-semibold text-navy">{formatRupiah(cart.shipping_fee)}</dd>
+                        <dt className="text-muted-foreground">
+                            Ongkos kirim ({cart.groups.length} UMKM)
+                        </dt>
+                        <dd className="font-semibold text-navy">
+                            {formatRupiah(cart.shipping_fee)}
+                        </dd>
                     </div>
                     <div className="mt-2 flex items-baseline justify-between border-t border-border pt-3">
                         <dt className="font-semibold text-navy">Total</dt>
@@ -216,7 +237,12 @@ function Summary({ cart, loggedIn }: { cart: CartSummary; loggedIn: boolean }) {
                         </dd>
                     </div>
                 </dl>
-                <Button asChild={!disabled} size="lg" className="mt-5 hidden w-full lg:inline-flex" disabled={disabled}>
+                <Button
+                    asChild={!disabled}
+                    size="lg"
+                    className="mt-5 hidden w-full lg:inline-flex"
+                    disabled={disabled}
+                >
                     {disabled ? (
                         <span>Lanjut ke checkout</span>
                     ) : (
@@ -234,8 +260,8 @@ function Summary({ cart, loggedIn }: { cart: CartSummary; loggedIn: boolean }) {
                 )}
                 <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
                     <ShieldCheck className="mt-px size-4 shrink-0 text-teal" />
-                    Harga, stok, dan total dihitung ulang di server saat
-                    pesanan dibuat.
+                    Harga, stok, dan total dihitung ulang di server saat pesanan
+                    dibuat.
                 </p>
             </div>
 
@@ -244,7 +270,9 @@ function Summary({ cart, loggedIn }: { cart: CartSummary; loggedIn: boolean }) {
                 <div className="mx-auto flex max-w-lg items-center gap-3">
                     <div className="min-w-0 flex-1">
                         <p className="text-xs text-muted-foreground">Total</p>
-                        <p className="font-heading text-lg font-extrabold text-navy">{formatRupiah(cart.total)}</p>
+                        <p className="font-heading text-lg font-extrabold text-navy">
+                            {formatRupiah(cart.total)}
+                        </p>
                     </div>
                     {disabled ? (
                         <Button disabled>Checkout</Button>

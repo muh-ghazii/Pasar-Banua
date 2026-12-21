@@ -10,14 +10,23 @@ export function applyFilters(path: string, query: Query) {
     const clean: Record<string, string | number> = {};
 
     Object.entries(query).forEach(([key, value]) => {
-        if (value === null || value === undefined || value === '' || value === false) {
+        if (
+            value === null ||
+            value === undefined ||
+            value === '' ||
+            value === false
+        ) {
             return;
         }
 
         clean[key] = value === true ? 1 : value;
     });
 
-    router.get(path, clean, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(path, clean, {
+        preserveState: true,
+        preserveScroll: true,
+        replace: true,
+    });
 }
 
 /** Tab status berbentuk pil yang bisa digulir horizontal di layar kecil. */
@@ -60,7 +69,9 @@ export function StatusTabs({
                             <span
                                 className={cn(
                                     'rounded-full px-1.5 text-[0.7rem] leading-5',
-                                    active ? 'bg-cream/15 text-cream' : 'bg-cream-200 text-navy-700',
+                                    active
+                                        ? 'bg-cream/15 text-cream'
+                                        : 'bg-cream-200 text-navy-700',
                                 )}
                             >
                                 {item.count}

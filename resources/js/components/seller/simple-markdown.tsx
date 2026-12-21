@@ -106,7 +106,12 @@ export default function SimpleMarkdown({
     className?: string;
 }) {
     return (
-        <div className={cn('text-[0.95rem] leading-relaxed text-navy/85', className)}>
+        <div
+            className={cn(
+                'text-[0.95rem] leading-relaxed text-navy/85',
+                className,
+            )}
+        >
             {parse(source).map((block, i) => {
                 switch (block.type) {
                     case 'h2':
@@ -120,7 +125,10 @@ export default function SimpleMarkdown({
                         );
                     case 'h3':
                         return (
-                            <h3 key={i} className="mt-6 mb-2 font-heading text-base font-bold text-navy">
+                            <h3
+                                key={i}
+                                className="mt-6 mb-2 font-heading text-base font-bold text-navy"
+                            >
                                 <Inline text={block.text} />
                             </h3>
                         );

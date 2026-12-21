@@ -11,15 +11,35 @@ export default function ConfirmPassword() {
         <>
             <Head title="Konfirmasi kata sandi" />
 
-            <Form {...store.form()} resetOnSuccess={['password']} className="grid gap-5">
+            <Form
+                {...store.form()}
+                resetOnSuccess={['password']}
+                className="grid gap-5"
+            >
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-1.5">
-                            <Label htmlFor="password" className="font-semibold text-navy">Kata sandi</Label>
-                            <PasswordInput id="password" name="password" placeholder="Kata sandi Anda" autoComplete="current-password" autoFocus />
+                            <Label
+                                htmlFor="password"
+                                className="font-semibold text-navy"
+                            >
+                                Kata sandi
+                            </Label>
+                            <PasswordInput
+                                id="password"
+                                name="password"
+                                placeholder="Kata sandi Anda"
+                                autoComplete="current-password"
+                                autoFocus
+                            />
                             <InputError message={errors.password} />
                         </div>
-                        <Button size="lg" className="w-full" disabled={processing} data-test="confirm-password-button">
+                        <Button
+                            size="lg"
+                            className="w-full"
+                            disabled={processing}
+                            data-test="confirm-password-button"
+                        >
                             {processing && <Spinner />}
                             Konfirmasi
                         </Button>
@@ -32,5 +52,6 @@ export default function ConfirmPassword() {
 
 ConfirmPassword.layout = {
     title: 'Konfirmasi kata sandi',
-    description: 'Ini area aman. Konfirmasi kata sandi Anda sebelum melanjutkan.',
+    description:
+        'Ini area aman. Konfirmasi kata sandi Anda sebelum melanjutkan.',
 };

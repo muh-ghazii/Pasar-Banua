@@ -9,10 +9,17 @@ import ListSearch from '@/components/seller/list-search';
 import ConfirmDialog from '@/components/shared/confirm-dialog';
 import EmptyState from '@/components/shared/empty-state';
 import Pagination from '@/components/shared/pagination';
-import { DemoBadge, ProductStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    ProductStatusBadge,
+} from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Paginated, ProductStatus } from '@/types/domain';
@@ -33,12 +40,22 @@ const statusFilters: { value: '' | ProductStatus; label: string }[] = [
     { value: 'rejected', label: 'Ditolak' },
 ];
 
-export default function SellerProducts({ products, filters, counts, categories, canCreate }: Props) {
+export default function SellerProducts({
+    products,
+    filters,
+    counts,
+    categories,
+    canCreate,
+}: Props) {
     const [deleting, setDeleting] = useState<SellerProductRow | null>(null);
     const [processing, setProcessing] = useState(false);
 
     const toggle = (p: SellerProductRow) =>
-        router.patch(`/seller/produk/${p.slug}/aktif`, {}, { preserveScroll: true });
+        router.patch(
+            `/seller/produk/${p.slug}/aktif`,
+            {},
+            { preserveScroll: true },
+        );
 
     const destroy = () => {
         if (!deleting) {
@@ -55,7 +72,8 @@ export default function SellerProducts({ products, filters, counts, categories, 
         });
     };
 
-    const isFiltered = filters.q !== '' || filters.status !== '' || filters.kategori !== '';
+    const isFiltered =
+        filters.q !== '' || filters.status !== '' || filters.kategori !== '';
 
     return (
         <>
@@ -83,7 +101,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
                         label: s.label,
                         count: counts[s.value || 'all'],
                         active: filters.status === s.value,
-                        href: withQuery('/seller/produk', { status: s.value, q: filters.q, kategori: filters.kategori }),
+                        href: withQuery('/seller/produk', {
+                            status: s.value,
+                            q: filters.q,
+                            kategori: filters.kategori,
+                        }),
                     }))}
                 />
                 <div className="flex flex-col gap-2 sm:flex-row">
@@ -92,7 +114,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
                         value={filters.kategori}
                         onChange={(e) =>
                             router.get(
-                                withQuery('/seller/produk', { status: filters.status, q: filters.q, kategori: e.target.value }),
+                                withQuery('/seller/produk', {
+                                    status: filters.status,
+                                    q: filters.q,
+                                    kategori: e.target.value,
+                                }),
                                 {},
                                 { preserveState: true, preserveScroll: true },
                             )
@@ -109,7 +135,10 @@ export default function SellerProducts({ products, filters, counts, categories, 
                     <ListSearch
                         path="/seller/produk"
                         initial={filters.q}
-                        params={{ status: filters.status, kategori: filters.kategori }}
+                        params={{
+                            status: filters.status,
+                            kategori: filters.kategori,
+                        }}
                         placeholder="Cari nama produk"
                     />
                 </div>
@@ -118,7 +147,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
             {products.data.length === 0 ? (
                 <EmptyState
                     icon={Package}
-                    title={isFiltered ? 'Tidak ada produk yang cocok' : 'Belum ada produk'}
+                    title={
+                        isFiltered
+                            ? 'Tidak ada produk yang cocok'
+                            : 'Belum ada produk'
+                    }
                     description={
                         isFiltered
                             ? 'Coba ubah kata kunci atau filter yang dipilih.'
@@ -170,13 +203,24 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                                 {p.name}
                                             </Link>
                                             <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                                                {p.category?.name ?? 'Tanpa kategori'}
-                                                {p.is_featured && <span className="font-semibold text-gold-700">· Unggulan</span>}
-                                                {p.is_demo && <DemoBadge className="px-1.5 py-0 text-[0.6rem]" />}
+                                                {p.category?.name ??
+                                                    'Tanpa kategori'}
+                                                {p.is_featured && (
+                                                    <span className="font-semibold text-gold-700">
+                                                        · Unggulan
+                                                    </span>
+                                                )}
+                                                {p.is_demo && (
+                                                    <DemoBadge className="px-1.5 py-0 text-[0.6rem]" />
+                                                )}
                                             </p>
-                                            {p.status === 'rejected' && p.rejection_reason && (
-                                                <p className="mt-1 line-clamp-2 text-xs text-brick">Catatan admin: {p.rejection_reason}</p>
-                                            )}
+                                            {p.status === 'rejected' &&
+                                                p.rejection_reason && (
+                                                    <p className="mt-1 line-clamp-2 text-xs text-brick">
+                                                        Catatan admin:{' '}
+                                                        {p.rejection_reason}
+                                                    </p>
+                                                )}
                                         </div>
                                     </div>
                                 ),
@@ -185,7 +229,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                 key: 'price',
                                 header: 'Harga',
                                 align: 'right',
-                                cell: (p) => <span className="font-semibold text-navy">{formatRupiah(p.price)}</span>,
+                                cell: (p) => (
+                                    <span className="font-semibold text-navy">
+                                        {formatRupiah(p.price)}
+                                    </span>
+                                ),
                             },
                             {
                                 key: 'stock',
@@ -195,7 +243,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                     <span
                                         className={cn(
                                             'font-semibold',
-                                            p.stock === 0 ? 'text-brick' : p.stock <= 5 ? 'text-gold-700' : 'text-navy',
+                                            p.stock === 0
+                                                ? 'text-brick'
+                                                : p.stock <= 5
+                                                  ? 'text-gold-700'
+                                                  : 'text-navy',
                                         )}
                                     >
                                         {p.stock === 0 ? 'Habis' : p.stock}
@@ -207,12 +259,18 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                 header: 'Terjual',
                                 align: 'right',
                                 hideOnMobile: true,
-                                cell: (p) => <span className="text-muted-foreground">{p.sold_count}</span>,
+                                cell: (p) => (
+                                    <span className="text-muted-foreground">
+                                        {p.sold_count}
+                                    </span>
+                                ),
                             },
                             {
                                 key: 'status',
                                 header: 'Kurasi',
-                                cell: (p) => <ProductStatusBadge status={p.status} />,
+                                cell: (p) => (
+                                    <ProductStatusBadge status={p.status} />
+                                ),
                             },
                             {
                                 key: 'active',
@@ -221,7 +279,11 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                     <Switch
                                         checked={p.is_active}
                                         onCheckedChange={() => toggle(p)}
-                                        aria-label={p.is_active ? `Sembunyikan ${p.name}` : `Tampilkan ${p.name}`}
+                                        aria-label={
+                                            p.is_active
+                                                ? `Sembunyikan ${p.name}`
+                                                : `Tampilkan ${p.name}`
+                                        }
                                     />
                                 ),
                             },
@@ -234,16 +296,31 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                     <div className="flex justify-end gap-1">
                                         <Tooltip>
                                             <TooltipTrigger asChild>
-                                                <Button asChild variant="ghost" size="icon-sm" aria-label={`Pratinjau ${p.name}`}>
-                                                    <Link href={`/produk/${p.slug}`}>
+                                                <Button
+                                                    asChild
+                                                    variant="ghost"
+                                                    size="icon-sm"
+                                                    aria-label={`Pratinjau ${p.name}`}
+                                                >
+                                                    <Link
+                                                        href={`/produk/${p.slug}`}
+                                                    >
                                                         <Eye />
                                                     </Link>
                                                 </Button>
                                             </TooltipTrigger>
-                                            <TooltipContent>Pratinjau</TooltipContent>
+                                            <TooltipContent>
+                                                Pratinjau
+                                            </TooltipContent>
                                         </Tooltip>
-                                        <Button asChild variant="outline" size="sm">
-                                            <Link href={`/seller/produk/${p.slug}/ubah`}>
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            size="sm"
+                                        >
+                                            <Link
+                                                href={`/seller/produk/${p.slug}/ubah`}
+                                            >
                                                 <Pencil />
                                                 Ubah
                                             </Link>
@@ -255,12 +332,16 @@ export default function SellerProducts({ products, filters, counts, categories, 
                                                     size="icon-sm"
                                                     className="text-brick hover:bg-brick-100 hover:text-brick"
                                                     aria-label={`Hapus ${p.name}`}
-                                                    onClick={() => setDeleting(p)}
+                                                    onClick={() =>
+                                                        setDeleting(p)
+                                                    }
                                                 >
                                                     <Trash2 />
                                                 </Button>
                                             </TooltipTrigger>
-                                            <TooltipContent>Hapus</TooltipContent>
+                                            <TooltipContent>
+                                                Hapus
+                                            </TooltipContent>
                                         </Tooltip>
                                     </div>
                                 ),

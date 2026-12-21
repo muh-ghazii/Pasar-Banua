@@ -18,35 +18,48 @@ import type { OrderData, OrderStatus } from '@/types/domain';
 
 const copy: Record<
     OrderStatus,
-    { button: string; title: string; description: string; icon: typeof Truck; noteLabel?: string; notePlaceholder?: string }
+    {
+        button: string;
+        title: string;
+        description: string;
+        icon: typeof Truck;
+        noteLabel?: string;
+        notePlaceholder?: string;
+    }
 > = {
     processing: {
         button: 'Terima & proses',
         title: 'Terima pesanan ini?',
-        description: 'Pembeli akan diberi tahu bahwa pesanan sedang Anda siapkan. Setelah diproses, pembeli tidak dapat membatalkan sendiri.',
+        description:
+            'Pembeli akan diberi tahu bahwa pesanan sedang Anda siapkan. Setelah diproses, pembeli tidak dapat membatalkan sendiri.',
         icon: PackageCheck,
     },
     shipped: {
         button: 'Tandai dikirim',
         title: 'Tandai pesanan sudah dikirim',
-        description: 'Tambahkan catatan pengiriman agar pembeli mudah melacak paket. Pengiriman pada mode demo tidak terhubung ke ekspedisi.',
+        description:
+            'Tambahkan catatan pengiriman agar pembeli mudah melacak paket. Pengiriman pada mode demo tidak terhubung ke ekspedisi.',
         icon: Truck,
         noteLabel: 'Catatan pengiriman',
-        notePlaceholder: 'Contoh: Dikirim lewat kurir lokal, estimasi tiba besok sore.',
+        notePlaceholder:
+            'Contoh: Dikirim lewat kurir lokal, estimasi tiba besok sore.',
     },
     completed: {
         button: 'Tandai selesai',
         title: 'Tandai pesanan selesai?',
-        description: 'Gunakan bila pembeli sudah menerima pesanan namun belum mengonfirmasi.',
+        description:
+            'Gunakan bila pembeli sudah menerima pesanan namun belum mengonfirmasi.',
         icon: CheckCircle2,
     },
     cancelled: {
         button: 'Batalkan',
         title: 'Batalkan pesanan ini?',
-        description: 'Stok produk akan dikembalikan otomatis dan pembeli menerima notifikasi beserta alasan pembatalan.',
+        description:
+            'Stok produk akan dikembalikan otomatis dan pembeli menerima notifikasi beserta alasan pembatalan.',
         icon: XCircle,
         noteLabel: 'Alasan pembatalan',
-        notePlaceholder: 'Contoh: Bahan baku sedang kosong hingga minggu depan.',
+        notePlaceholder:
+            'Contoh: Bahan baku sedang kosong hingga minggu depan.',
     },
     pending: {
         button: '',
@@ -67,7 +80,10 @@ export default function OrderStatusActions({
     className?: string;
 }) {
     const [target, setTarget] = useState<OrderStatus | null>(null);
-    const form = useForm<{ status: string; note: string }>({ status: '', note: '' });
+    const form = useForm<{ status: string; note: string }>({
+        status: '',
+        note: '',
+    });
 
     if (!order.can?.update_status || !order.next_statuses?.length) {
         return null;
@@ -101,7 +117,10 @@ export default function OrderStatusActions({
                             type="button"
                             size={size}
                             variant={destructive ? 'outline' : 'default'}
-                            className={cn(destructive && 'border-brick/30 text-brick hover:bg-brick-100 hover:text-brick')}
+                            className={cn(
+                                destructive &&
+                                    'border-brick/30 text-brick hover:bg-brick-100 hover:text-brick',
+                            )}
                             onClick={() => open(s.value)}
                         >
                             <item.icon />
@@ -111,14 +130,20 @@ export default function OrderStatusActions({
                 })}
             </div>
 
-            <Dialog open={target !== null} onOpenChange={(v) => !v && setTarget(null)}>
+            <Dialog
+                open={target !== null}
+                onOpenChange={(v) => !v && setTarget(null)}
+            >
                 <DialogContent>
                     {current && target && (
                         <>
                             <DialogHeader>
-                                <DialogTitle className="font-heading text-lg font-bold text-navy">{current.title}</DialogTitle>
+                                <DialogTitle className="font-heading text-lg font-bold text-navy">
+                                    {current.title}
+                                </DialogTitle>
                                 <DialogDescription className="text-pretty">
-                                    Pesanan {order.number}. {current.description}
+                                    Pesanan {order.number}.{' '}
+                                    {current.description}
                                 </DialogDescription>
                             </DialogHeader>
                             {current.noteLabel && (
@@ -133,28 +158,43 @@ export default function OrderStatusActions({
                                         rows={3}
                                         maxLength={255}
                                         value={form.data.note}
-                                        onChange={(e) => form.setData('note', e.target.value)}
+                                        onChange={(e) =>
+                                            form.setData('note', e.target.value)
+                                        }
                                         placeholder={current.notePlaceholder}
                                         aria-invalid={!!form.errors.note}
                                     />
                                 </FormField>
                             )}
                             {form.errors.status && (
-                                <p role="alert" className="text-sm font-medium text-brick">
+                                <p
+                                    role="alert"
+                                    className="text-sm font-medium text-brick"
+                                >
                                     {form.errors.status}
                                 </p>
                             )}
                             <DialogFooter className="gap-2 sm:gap-2">
-                                <Button variant="outline" onClick={() => setTarget(null)} disabled={form.processing}>
+                                <Button
+                                    variant="outline"
+                                    onClick={() => setTarget(null)}
+                                    disabled={form.processing}
+                                >
                                     Kembali
                                 </Button>
                                 <Button
-                                    variant={target === 'cancelled' ? 'destructive' : 'default'}
+                                    variant={
+                                        target === 'cancelled'
+                                            ? 'destructive'
+                                            : 'default'
+                                    }
                                     onClick={submit}
                                     disabled={form.processing}
                                 >
                                     {form.processing && <Spinner />}
-                                    {target === 'cancelled' ? 'Ya, batalkan pesanan' : current.button}
+                                    {target === 'cancelled'
+                                        ? 'Ya, batalkan pesanan'
+                                        : current.button}
                                 </Button>
                             </DialogFooter>
                         </>

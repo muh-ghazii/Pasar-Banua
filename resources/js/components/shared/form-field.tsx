@@ -21,7 +21,10 @@ export default function FormField({
 }) {
     return (
         <div className={cn('grid gap-1.5', className)}>
-            <Label htmlFor={htmlFor} className="text-[0.8125rem] font-semibold text-navy">
+            <Label
+                htmlFor={htmlFor}
+                className="text-[0.8125rem] font-semibold text-navy"
+            >
                 {label}
                 {required && <span className="ml-0.5 text-brick">*</span>}
             </Label>

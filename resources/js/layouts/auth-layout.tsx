@@ -27,21 +27,33 @@ export default function AuthLayout({
                     className="absolute inset-0 size-full object-cover opacity-35"
                 />
                 <div className="absolute inset-0 bg-navy/70" />
-                <div className="motif-wave absolute inset-x-0 bottom-0 h-4 opacity-70" aria-hidden="true" />
+                <div
+                    className="motif-wave absolute inset-x-0 bottom-0 h-4 opacity-70"
+                    aria-hidden="true"
+                />
                 <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
                     <Link href="/" aria-label="Kembali ke beranda">
                         <Logo tone="light" />
                     </Link>
                     <div>
-                        <p className="eyebrow mb-4 text-gold">Marketplace terkurasi Kalimantan Selatan</p>
+                        <p className="eyebrow mb-4 text-gold">
+                            Marketplace terkurasi Kalimantan Selatan
+                        </p>
                         <h2 className="font-heading text-4xl leading-[1.1] font-extrabold text-balance xl:text-[2.75rem]">
-                            Karya dan rasa Banua, langsung dari tangan pembuatnya.
+                            Karya dan rasa Banua, langsung dari tangan
+                            pembuatnya.
                         </h2>
                         <ul className="mt-8 grid gap-4">
                             {points.map((p) => (
-                                <li key={p.text} className="flex items-center gap-3 text-[0.95rem] text-cream/85">
+                                <li
+                                    key={p.text}
+                                    className="flex items-center gap-3 text-[0.95rem] text-cream/85"
+                                >
                                     <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-cream/10 text-gold">
-                                        <p.icon className="size-[18px]" strokeWidth={1.75} />
+                                        <p.icon
+                                            className="size-[18px]"
+                                            strokeWidth={1.75}
+                                        />
                                     </span>
                                     {p.text}
                                 </li>
@@ -49,7 +61,8 @@ export default function AuthLayout({
                         </ul>
                     </div>
                     <p className="text-xs text-cream/55">
-                        Foto: pasar terapung Banjarmasin, Wikimedia Commons (CC BY-SA 4.0)
+                        Foto: pasar terapung Banjarmasin, Wikimedia Commons (CC
+                        BY-SA 4.0)
                     </p>
                 </div>
             </aside>
@@ -66,13 +79,18 @@ export default function AuthLayout({
                             {title}
                         </h1>
                         {description && (
-                            <p className="mt-2 text-sm text-pretty text-muted-foreground">{description}</p>
+                            <p className="mt-2 text-sm text-pretty text-muted-foreground">
+                                {description}
+                            </p>
                         )}
                     </div>
                     {children}
                 </div>
                 <p className="mt-10 text-center text-xs text-muted-foreground">
-                    <Link href="/" className="font-semibold text-teal hover:underline">
+                    <Link
+                        href="/"
+                        className="font-semibold text-teal hover:underline"
+                    >
                         ← Kembali ke Pasar Banua
                     </Link>
                 </p>

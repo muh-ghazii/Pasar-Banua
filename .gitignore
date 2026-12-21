@@ -54,3 +54,6 @@ yarn-error.log
 
 # Dokumen presentasi (tidak ikut dipublikasikan)
 /*.pdf
+
+# Skrip & data pengembangan lokal
+/.tools

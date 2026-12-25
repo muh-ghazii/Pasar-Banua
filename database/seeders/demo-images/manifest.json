@@ -168,5 +168,155 @@
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "source_url": "https://commons.wikimedia.org/wiki/File:Rumah_Banjar_Bubungan_Tinggi_Habirau.jpg",
         "alt": "Rumah Banjar bubungan tinggi dari kayu"
+    },
+    {
+        "key": "dodol-pandan",
+        "file": "dodol-pandan.jpg",
+        "title": "Dodol.jpg",
+        "author": "Nelynnnnn",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dodol.jpg",
+        "alt": "Potongan dodol Kandangan varian pandan siap santap"
+    },
+    {
+        "key": "tikar-purun",
+        "file": "tikar-purun.jpg",
+        "title": "Anyaman Tikar Purun.jpg",
+        "author": "Diranputri12",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Anyaman_Tikar_Purun.jpg",
+        "alt": "Tikar anyaman purun khas Kalimantan Selatan"
+    },
+    {
+        "key": "tudung-saji",
+        "file": "tudung-saji.jpg",
+        "title": "TUDUNG SAJI.jpg",
+        "author": "Smktsz",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:TUDUNG_SAJI.jpg",
+        "alt": "Tudung saji anyaman tradisional"
+    },
+    {
+        "key": "alas-piring",
+        "file": "alas-piring.jpg",
+        "title": "Placemat La Paz Abra1.jpg",
+        "author": "Wikimedia Commons contributor",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Placemat_La_Paz_Abra1.jpg",
+        "alt": "Set alas piring anyaman serat alami"
+    },
+    {
+        "key": "tempat-tisu",
+        "file": "tempat-tisu.jpg",
+        "title": "ANYAMAN.jpg",
+        "author": "Nuraininini",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source_url": "https://commons.wikimedia.org/wiki/File:ANYAMAN.jpg",
+        "alt": "Kerajinan anyaman tradisional untuk wadah rumah tangga"
+    },
+    {
+        "key": "selendang-sasirangan",
+        "file": "selendang-sasirangan.jpg",
+        "title": "Kain Sasirangan Banjarmasin Berwarna Biru.jpg",
+        "author": "Opalegam",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kain_Sasirangan_Banjarmasin_Berwarna_Biru.jpg",
+        "alt": "Selendang kain Sasirangan Banjar berwarna biru"
+    },
+    {
+        "key": "dompet-sasirangan",
+        "file": "dompet-sasirangan.jpg",
+        "title": "Dompet.jpg",
+        "author": "SATELIT BM",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dompet.jpg",
+        "alt": "Dompet kain bermotif tradisional dengan resleting"
+    },
+    {
+        "key": "taplak-sasirangan",
+        "file": "taplak-sasirangan.jpg",
+        "title": "Kain Sasirangan di Kampung Sasirangan Banjarmasin.jpg",
+        "author": "Riky Mandai",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kain_Sasirangan_di_Kampung_Sasirangan_Banjarmasin.jpg",
+        "alt": "Kain taplak bermotif Sasirangan khas Banjarmasin"
+    },
+    {
+        "key": "sarung-bantal",
+        "file": "sarung-bantal.jpg",
+        "title": "Batik Kawung Cushion.jpg",
+        "author": "Gunarta",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Batik_Kawung_Cushion.jpg",
+        "alt": "Sarung bantal sofa bermotif wastra Nusantara"
+    },
+    {
+        "key": "kemeja-sasirangan",
+        "file": "kemeja-sasirangan.jpg",
+        "title": "Baju Sasirangan di Kampung Sasirangan.jpg",
+        "author": "Mia Sulisnawati",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Baju_Sasirangan_di_Kampung_Sasirangan.jpg",
+        "alt": "Kemeja pria bermotif Sasirangan khas Kalimantan Selatan"
+    },
+    {
+        "key": "miniatur-jukung",
+        "file": "miniatur-jukung.jpg",
+        "title": "Jukung Tradisional.jpg",
+        "author": "Martini Rahman",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jukung_Tradisional.jpg",
+        "alt": "Perahu jukung kayu tradisional khas sungai Banjar"
+    },
+    {
+        "key": "talenan-kayu",
+        "file": "talenan-kayu.jpg",
+        "title": "Chopping Board.jpg",
+        "author": "Donovan Govan.",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chopping_Board.jpg",
+        "alt": "Talenan kayu solid untuk perlengkapan dapur"
+    },
+    {
+        "key": "nastar-keju",
+        "file": "nastar-keju.jpg",
+        "title": "Kue Nastar Nanas.jpg",
+        "author": "Cendy00",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kue_Nastar_Nanas.jpg",
+        "alt": "Kue nastar panggang keemasan"
+    },
+    {
+        "key": "keranjang-purun",
+        "file": "keranjang-purun.jpg",
+        "title": "Woven-Basket.jpg",
+        "author": "AgnesAbah",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Woven-Basket.jpg",
+        "alt": "Keranjang anyaman serat alami serbaguna"
+    },
+    {
+        "key": "sasirangan-premium",
+        "file": "sasirangan-premium.jpg",
+        "title": "Kain Sasirangan 002.JPG",
+        "author": "Ezagren (bicara / talk)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kain_Sasirangan_002.JPG",
+        "alt": "Kain Sasirangan motif khas Banjar"
     }
 ]

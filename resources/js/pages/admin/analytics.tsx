@@ -87,7 +87,7 @@ export default function AdminAnalytics({
     ratings: RatingStat[];
 }) {
     const { app } = usePage().props;
-    const demo = app.demo || totals.has_demo;
+    const demo = app.demo;
     const maxCat = Math.max(1, ...categories.map((c) => c.quantity));
     const totalStatus = statuses.reduce((s, x) => s + x.count, 0);
     const totalRatings = ratings.reduce((s, x) => s + x.count, 0);

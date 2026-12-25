@@ -3,6 +3,7 @@ import { MapPin, Plus } from 'lucide-react';
 import { useState } from 'react';
 import ProductImage from '@/components/brand/product-visual';
 import { RatingInline } from '@/components/shared/rating';
+import WishlistButton from '@/components/shop/wishlist-button';
 import { Spinner } from '@/components/ui/spinner';
 import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -60,13 +61,11 @@ export default function ProductCard({
                     />
                 </Link>
 
-                <div className="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-start justify-between gap-2">
-                    {product.is_featured ? (
+                <div className="pointer-events-none absolute top-2.5 left-2.5 flex max-w-[calc(100%-4rem)] flex-col items-start gap-1.5">
+                    {product.is_featured && (
                         <span className="rounded-md bg-navy/90 px-2 py-1 text-[0.62rem] font-bold tracking-wide text-cream uppercase">
                             Pilihan kurator
                         </span>
-                    ) : (
-                        <span />
                     )}
                     {soldOut && (
                         <span className="rounded-md bg-ivory/95 px-2 py-1 text-[0.62rem] font-bold tracking-wide text-brick uppercase">
@@ -74,6 +73,12 @@ export default function ProductCard({
                         </span>
                     )}
                 </div>
+
+                <WishlistButton
+                    productId={product.id}
+                    productName={product.name}
+                    className="absolute top-2.5 right-2.5 z-10"
+                />
 
                 {!soldOut && (
                     <button

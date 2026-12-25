@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
+use App\Http\Controllers\Account\WishlistController as AccountWishlistController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Shop\AboutController;
 use App\Http\Controllers\Shop\CartController;
@@ -59,6 +60,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/akun/pesanan/{order}', [AccountOrderController::class, 'show'])->name('account.orders.show');
     Route::post('/akun/pesanan/{order}/batal', [AccountOrderController::class, 'cancel'])->name('account.orders.cancel');
     Route::post('/akun/pesanan/{order}/diterima', [AccountOrderController::class, 'received'])->name('account.orders.received');
+
+    Route::get('/akun/wishlist', [AccountWishlistController::class, 'index'])->name('account.wishlist.index');
+    Route::middleware('throttle:wishlist')->group(function () {
+        Route::post('/akun/wishlist/toggle', [AccountWishlistController::class, 'toggle'])->name('account.wishlist.toggle');
+        Route::post('/akun/wishlist/{product:id}/ke-keranjang', [AccountWishlistController::class, 'moveToCart'])->name('account.wishlist.move-to-cart');
+        Route::delete('/akun/wishlist/{product:id}', [AccountWishlistController::class, 'destroy'])->name('account.wishlist.destroy');
+    });
 
     Route::post('/produk/{product:slug}/ulasan', [ReviewController::class, 'store'])->middleware('throttle:reviews')->name('reviews.store');
 

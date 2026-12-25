@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ChevronDown, Search, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, Heart, Search, ShoppingBag, X } from 'lucide-react';
 import { useState } from 'react';
 import Logo from '@/components/brand/logo';
 import { categoryIcon } from '@/components/brand/category-icon';
@@ -16,6 +16,32 @@ import {
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import SearchForm from './search-form';
+
+export function WishlistNavButton({ className }: { className?: string }) {
+    const { wishlistIds } = usePage().props;
+    const count = wishlistIds.length;
+
+    return (
+        <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className={cn('relative', className)}
+        >
+            <Link
+                href="/akun/wishlist"
+                aria-label={`Wishlist${count ? `, ${count} produk` : ''}`}
+            >
+                <Heart className="size-5" strokeWidth={1.75} />
+                {count > 0 && (
+                    <span className="absolute top-1 right-1 flex min-w-[1.1rem] items-center justify-center rounded-full bg-brick px-1 text-[0.62rem] leading-[1.1rem] font-bold text-ivory ring-2 ring-cream">
+                        {count > 99 ? '99+' : count}
+                    </span>
+                )}
+            </Link>
+        </Button>
+    );
+}
 
 export function CartButton({ className }: { className?: string }) {
     const { cartCount } = usePage().props;
@@ -161,6 +187,7 @@ export default function SiteHeader() {
                                 <Search className="size-5" strokeWidth={1.75} />
                             )}
                         </Button>
+                        {auth.user && <WishlistNavButton />}
                         <CartButton className="hidden lg:inline-flex" />
                         {auth.user ? (
                             <>

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { CheckCircle2, Store } from 'lucide-react';
 import { OrderStatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
@@ -6,6 +6,7 @@ import { formatRupiah } from '@/lib/format';
 import type { OrderData } from '@/types/domain';
 
 export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
+    const { app } = usePage().props;
     const grandTotal = orders.reduce((sum, o) => sum + o.total, 0);
 
     return (
@@ -24,8 +25,9 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                             ? `Pesanan dipecah menjadi ${orders.length} bagian karena berasal dari UMKM yang berbeda. `
                             : ''}
                         Penjual akan mengonfirmasi pesanan. Pantau statusnya di
-                        halaman Pesanan saya. Ini adalah transaksi demo: tidak
-                        ada pembayaran yang ditagihkan.
+                        halaman Pesanan saya.
+                        {app.demo &&
+                            ' Ini adalah transaksi demo: tidak ada pembayaran yang ditagihkan.'}
                     </p>
                 </div>
 

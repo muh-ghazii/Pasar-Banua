@@ -1,4 +1,4 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import {
     BadgeCheck,
     ChevronRight,
@@ -23,6 +23,7 @@ import { ProductGrid } from '@/components/shop/product-card';
 import SectionHeading from '@/components/shop/section-heading';
 import { StoryVerificationNote } from '@/components/shop/story-card';
 import { UmkmAvatar } from '@/components/shop/umkm-card';
+import WishlistButton from '@/components/shop/wishlist-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -433,6 +434,14 @@ function PurchasePanel({
                         Beli sekarang
                     </Button>
                 </div>
+
+                <WishlistButton
+                    productId={product.id}
+                    productName={product.name}
+                    variant="button"
+                    disabled={disabled}
+                    className="mt-2.5 w-full"
+                />
             </div>
 
             <ul className="mt-5 grid gap-2.5 text-sm text-navy-700">
@@ -458,6 +467,11 @@ function PurchasePanel({
                                 {formatRupiah(product.price * quantity)}
                             </p>
                         </div>
+                        <WishlistButton
+                            productId={product.id}
+                            productName={product.name}
+                            className="shrink-0 border border-border"
+                        />
                         <Button
                             disabled={soldOut || processing}
                             onClick={() => add(false)}
@@ -545,6 +559,8 @@ function StorySection({ story, slug }: { story: StoryDetail; slug: string }) {
 }
 
 function UmkmAside({ umkm }: { umkm: NonNullable<Props['umkm']> }) {
+    const { app } = usePage().props;
+
     return (
         <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-border/80 bg-card p-6">
@@ -575,7 +591,7 @@ function UmkmAside({ umkm }: { umkm: NonNullable<Props['umkm']> }) {
                         {umkm.description}
                     </p>
                 )}
-                {umkm.is_demo && (
+                {app.demo && umkm.is_demo && (
                     <p className="mt-4 rounded-lg bg-gold-100 px-3 py-2 text-xs text-gold-700">
                         Profil UMKM ini fiktif untuk keperluan demonstrasi.
                     </p>

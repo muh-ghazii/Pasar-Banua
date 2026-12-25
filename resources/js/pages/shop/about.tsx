@@ -72,8 +72,7 @@ export default function About({ credits, stats, targets }: Props) {
                     <p className="mt-4 text-sm leading-relaxed text-pretty text-muted-foreground">
                         Pasar Banua dikembangkan sebagai proyek mata kuliah
                         Manajemen Proyek TI, Program Studi Teknologi Informasi
-                        ULM. Versi saat ini berjalan dalam mode demo: UMKM,
-                        produk, dan transaksi bersifat simulasi.
+                        ULM.
                     </p>
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                         <Button asChild size="lg">
@@ -128,8 +127,7 @@ export default function About({ credits, stats, targets }: Props) {
                         <p className="mt-3 text-sm text-pretty text-muted-foreground">
                             Angka di samping adalah target proyek, bukan
                             capaian. Capaian saat ini: {stats.umkm} UMKM
-                            terverifikasi dan {stats.products} produk tayang
-                            (data demo).
+                            terverifikasi dan {stats.products} produk tayang.
                         </p>
                     </div>
                     <dl className="grid gap-4 sm:grid-cols-3">
@@ -155,10 +153,8 @@ export default function About({ credits, stats, targets }: Props) {
                         Kredit foto
                     </h2>
                     <p className="mt-2 max-w-2xl text-sm text-pretty text-muted-foreground">
-                        Foto produk dan suasana pada mode demo berasal dari
-                        Wikimedia Commons dengan lisensi terbuka. Produk dan
-                        UMKM pada situs ini fiktif dan tidak berkaitan dengan
-                        pemilik foto.
+                        Sebagian foto produk dan suasana berasal dari Wikimedia
+                        Commons dengan lisensi terbuka.
                     </p>
                     <ul className="mt-5 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
                         {credits.map((c) => (

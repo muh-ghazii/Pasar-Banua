@@ -16,6 +16,7 @@ declare module '@inertiajs/core' {
             name: string;
             auth: { user: SharedUser | null };
             cartCount: number;
+            wishlistIds: number[];
             navCategories: NavCategory[];
             notifications: {
                 unread: number;

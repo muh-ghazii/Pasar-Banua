@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { BadgeCheck, Instagram, MapPin, PackageOpen } from 'lucide-react';
 import EmptyState from '@/components/shared/empty-state';
 import Pagination from '@/components/shared/pagination';
@@ -35,6 +35,8 @@ type Props = {
 };
 
 export default function UmkmShow({ umkm, products, filters }: Props) {
+    const { app } = usePage().props;
+    const showDemoNote = app.demo && umkm.is_demo;
     const instagram = umkm.instagram?.replace(/^@/, '');
 
     return (
@@ -107,7 +109,7 @@ export default function UmkmShow({ umkm, products, filters }: Props) {
                                 </p>
                             )}
                         </div>
-                        {(umkm.story || umkm.is_demo) && (
+                        {(umkm.story || showDemoNote) && (
                             <div className="rounded-2xl bg-ivory p-5">
                                 {umkm.story && (
                                     <>
@@ -119,7 +121,7 @@ export default function UmkmShow({ umkm, products, filters }: Props) {
                                         </p>
                                     </>
                                 )}
-                                {umkm.is_demo && (
+                                {showDemoNote && (
                                     <p className="mt-3 rounded-lg bg-gold-100 px-3 py-2 text-xs text-gold-700">
                                         UMKM ini fiktif dan dibuat untuk
                                         demonstrasi. Tidak mewakili mitra

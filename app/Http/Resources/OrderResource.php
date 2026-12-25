@@ -15,8 +15,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class OrderResource extends JsonResource
 {
     public const PAYMENT_LABELS = [
-        'transfer_demo' => 'Transfer bank (demo)',
-        'cod_demo' => 'Bayar di tempat / COD (demo)',
+        'transfer_demo' => 'Transfer bank',
+        'cod_demo' => 'Bayar di tempat / COD',
     ];
 
     /**

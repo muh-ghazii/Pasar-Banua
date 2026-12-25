@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import {
     AlertTriangle,
     ArrowLeft,
@@ -44,6 +44,7 @@ export default function Checkout({
     defaults,
     paymentMethods,
 }: Props) {
+    const { app } = usePage().props;
     const preferred = addresses.find((a) => a.is_default) ?? addresses[0];
     const form = useForm({
         recipient_name: preferred?.recipient_name ?? defaults.recipient_name,
@@ -88,7 +89,7 @@ export default function Checkout({
                     <h1 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
                         Checkout
                     </h1>
-                    <Badge variant="gold">MODE DEMO</Badge>
+                    {app.demo && <Badge variant="gold">MODE DEMO</Badge>}
                 </div>
 
                 <form
@@ -364,13 +365,16 @@ export default function Checkout({
                                     {errors.payment_method}
                                 </p>
                             )}
-                            <p className="mt-4 flex items-start gap-2 rounded-lg bg-gold-100/70 p-3 text-xs leading-relaxed text-gold-700">
-                                <Info className="mt-px size-4 shrink-0" />
-                                Pasar Banua belum terhubung dengan payment
-                                gateway maupun ekspedisi. Pesanan pada mode demo
-                                tidak memotong saldo apa pun; penjual
-                                memperbarui status secara manual dari dashboard.
-                            </p>
+                            {app.demo && (
+                                <p className="mt-4 flex items-start gap-2 rounded-lg bg-gold-100/70 p-3 text-xs leading-relaxed text-gold-700">
+                                    <Info className="mt-px size-4 shrink-0" />
+                                    Pasar Banua belum terhubung dengan payment
+                                    gateway maupun ekspedisi. Pesanan pada mode
+                                    demo tidak memotong saldo apa pun; penjual
+                                    memperbarui status secara manual dari
+                                    dashboard.
+                                </p>
+                            )}
                         </section>
                     </div>
 
@@ -430,9 +434,7 @@ export default function Checkout({
                                             ))}
                                         </ul>
                                         <p className="mt-2 flex justify-between text-xs text-muted-foreground">
-                                            <span>
-                                                Ongkir (tarif tetap demo)
-                                            </span>
+                                            <span>Ongkir (tarif tetap)</span>
                                             <span>
                                                 {formatRupiah(g.shipping_fee)}
                                             </span>

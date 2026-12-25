@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\UmkmProfile;
 use App\Models\User;
 use App\Services\CartService;
+use App\Services\WishlistService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
@@ -38,6 +39,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user ? $this->userPayload($user) : null,
             ],
             'cartCount' => fn () => app(CartService::class)->count($user),
+            'wishlistIds' => fn () => app(WishlistService::class)->productIds($user),
             'navCategories' => fn () => Cache::remember('nav.categories', 300, fn () => Category::active()
                 ->ordered()
                 ->get(['id', 'name', 'slug', 'icon'])

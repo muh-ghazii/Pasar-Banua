@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import type { OrderStatus, ProductStatus, UmkmStatus } from '@/types/domain';
 
@@ -60,6 +61,12 @@ export function ActiveBadge({
 
 /** Penanda data simulasi. Tampil di dashboard/analitik saat mode demo aktif. */
 export function DemoBadge({ className }: { className?: string }) {
+    const { app } = usePage().props;
+
+    if (!app.demo) {
+        return null;
+    }
+
     return (
         <Badge
             variant="gold"

@@ -134,7 +134,7 @@ export default function SellerOrderShow({ order }: { order: OrderData }) {
                             </div>
                             <div className="flex justify-between">
                                 <dt className="text-muted-foreground">
-                                    Ongkos kirim (tarif flat demo)
+                                    Ongkos kirim (tarif flat)
                                 </dt>
                                 <dd className="font-semibold text-navy">
                                     {formatRupiah(order.shipping_fee)}

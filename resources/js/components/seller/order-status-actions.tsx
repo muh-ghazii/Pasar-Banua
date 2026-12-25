@@ -38,7 +38,7 @@ const copy: Record<
         button: 'Tandai dikirim',
         title: 'Tandai pesanan sudah dikirim',
         description:
-            'Tambahkan catatan pengiriman agar pembeli mudah melacak paket. Pengiriman pada mode demo tidak terhubung ke ekspedisi.',
+            'Tambahkan catatan pengiriman agar pembeli mudah melacak paket.',
         icon: Truck,
         noteLabel: 'Catatan pengiriman',
         notePlaceholder:

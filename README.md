@@ -77,7 +77,7 @@ Semua kata sandi: `password`
 
 ## Fitur
 
-**Pembeli**: beranda, katalog dengan pencarian, filter (kategori, kota, harga, ketersediaan) dan pengurutan; detail produk dengan galeri, cerita, ulasan, produk terkait; keranjang tersimpan di database (tamu lewat token sesi, digabung saat login); checkout dengan validasi backend (pesanan dipecah per UMKM, harga/stok/total dihitung ulang server di dalam transaksi dengan row lock); riwayat & detail pesanan, pembatalan, konfirmasi diterima, ulasan setelah pesanan selesai; direktori UMKM; Cerita Banua; notifikasi dalam aplikasi.
+**Pembeli**: beranda, katalog dengan pencarian, filter (kategori, kota, harga, ketersediaan) dan pengurutan; detail produk dengan galeri, cerita, ulasan, produk terkait; wishlist produk (`/akun/wishlist`) dengan filter stok tersedia, pengurutan, dan pindah langsung ke keranjang; keranjang tersimpan di database (tamu lewat token sesi, digabung saat login); checkout dengan validasi backend (pesanan dipecah per UMKM, harga/stok/total dihitung ulang server di dalam transaksi dengan row lock); riwayat & detail pesanan, pembatalan, konfirmasi diterima, ulasan setelah pesanan selesai; direktori UMKM; Cerita Banua; notifikasi dalam aplikasi.
 
 **Seller / UMKM** (`/seller`): ringkasan & grafik penjualan, CRUD produk + unggah foto (JPG/PNG/WebP, maks. 3 MB, maks. 6 foto), manajemen stok, pesanan masuk dengan alur status (Menunggu → Diproses → Dikirim → Selesai / Dibatalkan, stok dikembalikan saat batal), profil UMKM (logo & sampul), cerita produk, panduan & pelatihan dengan progres.
 
@@ -128,7 +128,7 @@ php artisan test
 ## Struktur penting
 
 ```
-app/Services/            CartService, OrderService, CatalogService, SellerProductService, AnalyticsService, ImageStorage
+app/Services/            CartService, OrderService, CatalogService, SellerProductService, AnalyticsService, ImageStorage, WishlistService
 app/Http/Controllers/    Shop/, Account/, Seller/, Admin/
 app/Policies/            ProductPolicy, OrderPolicy, UmkmProfilePolicy
 routes/                  web.php, seller.php, admin.php

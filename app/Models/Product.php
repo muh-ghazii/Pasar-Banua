@@ -112,6 +112,14 @@ class Product extends Model
     }
 
     /**
+     * @return HasMany<Wishlist, $this>
+     */
+    public function wishlists(): HasMany
+    {
+        return $this->hasMany(Wishlist::class);
+    }
+
+    /**
      * Produk yang tampil ke publik: disetujui admin, aktif, dan UMKM terverifikasi.
      *
      * @param  Builder<Product>  $query

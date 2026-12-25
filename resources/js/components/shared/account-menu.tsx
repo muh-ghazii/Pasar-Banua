@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import {
     ChevronDown,
+    Heart,
     LayoutDashboard,
     LogOut,
     Receipt,
@@ -26,7 +27,7 @@ export default function AccountMenu({
     tone?: 'dark' | 'light';
     showName?: boolean;
 }) {
-    const { auth } = usePage().props;
+    const { auth, wishlistIds } = usePage().props;
     const user = auth.user;
 
     if (!user) {
@@ -94,6 +95,22 @@ export default function AccountMenu({
                     <Link href="/akun/pesanan" className="cursor-pointer">
                         <Receipt />
                         Pesanan saya
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link
+                        href="/akun/wishlist"
+                        className="cursor-pointer justify-between"
+                    >
+                        <span className="flex items-center gap-2">
+                            <Heart className="size-4" />
+                            Wishlist saya
+                        </span>
+                        {wishlistIds.length > 0 && (
+                            <span className="rounded-full bg-cream-200 px-1.5 py-0.5 text-[0.68rem] font-bold text-navy">
+                                {wishlistIds.length}
+                            </span>
+                        )}
                     </Link>
                 </DropdownMenuItem>
                 {user.role !== 'customer' && (

@@ -108,7 +108,7 @@ export default function AdminDashboard({
     latestOrders: LatestOrder[];
 }) {
     const { auth, app } = usePage().props;
-    const demo = app.demo || totals.has_demo;
+    const demo = app.demo;
     const firstName = auth.user?.name.split(' ')[0] ?? 'Admin';
 
     return (

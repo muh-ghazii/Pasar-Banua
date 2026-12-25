@@ -200,6 +200,7 @@ class DemoMarketplaceSeeder extends Seeder
         $this->createProduct($pending, $categories, [
             'name' => 'Nastar Keju Toples',
             'category' => 'kuliner',
+            'image' => 'nastar-keju',
             'price' => 78000,
             'stock' => 24,
             'weight' => 350,
@@ -232,6 +233,7 @@ class DemoMarketplaceSeeder extends Seeder
         $this->createProduct($approved[4], $categories, [
             'name' => 'Keranjang Pakaian Purun',
             'category' => 'rumah-tangga',
+            'image' => 'keranjang-purun',
             'price' => 145000,
             'stock' => 8,
             'weight' => 900,
@@ -242,6 +244,7 @@ class DemoMarketplaceSeeder extends Seeder
         $rejected = $this->createProduct($approved[5], $categories, [
             'name' => 'Kain Sasirangan Premium Super',
             'category' => 'kain-fashion',
+            'image' => 'sasirangan-premium',
             'price' => 999000,
             'stock' => 5,
             'weight' => 400,
@@ -477,6 +480,7 @@ class DemoMarketplaceSeeder extends Seeder
                     [
                         'name' => 'Dodol Kandangan Pandan 300 g',
                         'category' => 'kuliner', 'price' => 45000, 'stock' => 36, 'weight' => 300,
+                        'image' => 'dodol-pandan',
                         'summary' => 'Dodol dengan aroma pandan yang harum dan manis lembut.',
                         'description' => 'Varian dodol beraroma pandan dalam kemasan 300 gram. Teksturnya kenyal dengan rasa manis yang tidak berlebihan.',
                     ],
@@ -585,24 +589,28 @@ class DemoMarketplaceSeeder extends Seeder
                     [
                         'name' => 'Tikar Purun 120 x 180 cm',
                         'category' => 'rumah-tangga', 'price' => 135000, 'stock' => 12, 'weight' => 1800,
+                        'image' => 'tikar-purun',
                         'summary' => 'Tikar anyaman purun yang adem dan mudah digulung.',
                         'description' => 'Tikar purun berukuran 120 x 180 cm. Teksturnya rapat dan adem untuk alas duduk atau tidur siang.',
                     ],
                     [
                         'name' => 'Tudung Saji Anyaman Purun',
                         'category' => 'rumah-tangga', 'price' => 85000, 'stock' => 20, 'weight' => 500,
+                        'image' => 'tudung-saji',
                         'summary' => 'Tudung saji ringan dengan anyaman rapat.',
                         'description' => 'Tudung saji diameter sekitar 45 cm untuk menutup hidangan di meja makan.',
                     ],
                     [
                         'name' => 'Alas Piring Purun Set 4',
                         'category' => 'rumah-tangga', 'price' => 68000, 'stock' => 35, 'weight' => 300,
+                        'image' => 'alas-piring',
                         'summary' => 'Empat alas piring anyaman untuk meja makan.',
                         'description' => 'Set 4 alas piring anyaman purun berdiameter 30 cm. Tampilan alami untuk meja makan sehari-hari.',
                     ],
                     [
                         'name' => 'Tempat Tisu Anyaman Purun',
                         'category' => 'kerajinan', 'price' => 55000, 'stock' => 26, 'weight' => 250,
+                        'image' => 'tempat-tisu',
                         'summary' => 'Kotak tisu anyaman dengan penutup rapi.',
                         'description' => 'Tempat tisu persegi panjang dari anyaman purun, muat tisu ukuran standar.',
                     ],
@@ -657,6 +665,7 @@ class DemoMarketplaceSeeder extends Seeder
                     [
                         'name' => 'Selendang Sasirangan Polos Motif',
                         'category' => 'kain-fashion', 'price' => 115000, 'stock' => 25, 'weight' => 150,
+                        'image' => 'selendang-sasirangan',
                         'summary' => 'Selendang ringan untuk padanan busana harian.',
                         'description' => 'Selendang sasirangan ukuran 50 x 180 cm. Ringan, mudah dipadukan dengan pakaian formal maupun kasual.',
                     ],
@@ -677,24 +686,28 @@ class DemoMarketplaceSeeder extends Seeder
                     [
                         'name' => 'Dompet Kain Sasirangan Resleting',
                         'category' => 'kain-fashion', 'price' => 48000, 'stock' => 40, 'weight' => 100,
+                        'image' => 'dompet-sasirangan',
                         'summary' => 'Dompet kecil untuk koin, kartu, dan kunci.',
                         'description' => 'Dompet kain bermotif sasirangan dengan resleting dan lapisan dalam. Ukuran sekitar 12 x 9 cm.',
                     ],
                     [
                         'name' => 'Taplak Meja Sasirangan 100 x 100 cm',
                         'category' => 'rumah-tangga', 'price' => 125000, 'stock' => 14, 'weight' => 300,
+                        'image' => 'taplak-sasirangan',
                         'summary' => 'Taplak persegi untuk meja makan atau meja tamu.',
                         'description' => 'Taplak meja bermotif sasirangan ukuran 100 x 100 cm. Mudah dicuci dan cepat kering.',
                     ],
                     [
                         'name' => 'Sarung Bantal Sasirangan Set 2',
                         'category' => 'rumah-tangga', 'price' => 98000, 'stock' => 22, 'weight' => 250,
+                        'image' => 'sarung-bantal',
                         'summary' => 'Sepasang sarung bantal sofa bermotif.',
                         'description' => 'Set 2 sarung bantal sofa ukuran 40 x 40 cm dengan resleting tersembunyi. Isi bantal tidak termasuk.',
                     ],
                     [
                         'name' => 'Kemeja Pria Sasirangan',
                         'category' => 'kain-fashion', 'price' => 245000, 'stock' => 9, 'weight' => 400,
+                        'image' => 'kemeja-sasirangan',
                         'summary' => 'Kemeja lengan pendek dengan panel sasirangan di bagian depan.',
                         'description' => 'Kemeja pria lengan pendek berpanel sasirangan. Tersedia ukuran M, L, dan XL (hubungi penjual untuk ketersediaan).',
                     ],
@@ -728,12 +741,14 @@ class DemoMarketplaceSeeder extends Seeder
                     [
                         'name' => 'Miniatur Jukung Kayu 30 cm',
                         'category' => 'kerajinan', 'price' => 120000, 'stock' => 10, 'weight' => 500,
+                        'image' => 'miniatur-jukung',
                         'summary' => 'Miniatur perahu sungai untuk pajangan meja.',
                         'description' => 'Miniatur jukung dari kayu sepanjang 30 cm lengkap dengan dayung kecil. Cocok sebagai hiasan atau cenderamata.',
                     ],
                     [
                         'name' => 'Talenan Kayu Ulin Kecil',
                         'category' => 'rumah-tangga', 'price' => 89000, 'stock' => 20, 'weight' => 700,
+                        'image' => 'talenan-kayu',
                         'summary' => 'Talenan kayu ulin yang padat dan awet.',
                         'description' => 'Talenan kayu ulin ukuran 25 x 15 cm dengan tebal sekitar 2 cm. Cuci dengan air biasa lalu keringkan, jangan direndam.',
                     ],

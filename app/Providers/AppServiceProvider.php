@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\User;
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Services\WishlistService;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -23,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(CartService::class);
         $this->app->scoped(OrderService::class);
+        $this->app->scoped(WishlistService::class);
     }
 
     public function boot(): void
@@ -67,6 +69,7 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('checkout', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('cart', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('wishlist', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('reviews', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
     }

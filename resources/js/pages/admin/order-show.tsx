@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     Mail,
@@ -64,6 +64,7 @@ export default function AdminOrderShow({
     sellerContact: { phone: string | null; id: number } | null;
     canCancel: boolean;
 }) {
+    const { app } = usePage().props;
     const [cancelling, setCancelling] = useState(false);
 
     return (
@@ -97,8 +98,8 @@ export default function AdminOrderShow({
 
             <div className="mb-6 flex flex-wrap items-center gap-2">
                 <OrderStatusBadge status={order.status} />
-                {order.is_demo && <DemoBadge />}
-                {order.is_demo && (
+                {app.demo && order.is_demo && <DemoBadge />}
+                {app.demo && order.is_demo && (
                     <span className="text-xs text-muted-foreground">
                         Transaksi simulasi, tanpa pembayaran sungguhan.
                     </span>
@@ -159,7 +160,7 @@ export default function AdminOrderShow({
                             </div>
                             <div className="flex justify-between">
                                 <dt className="text-muted-foreground">
-                                    Ongkos kirim (tarif flat demo)
+                                    Ongkos kirim (tarif flat)
                                 </dt>
                                 <dd className="text-navy">
                                     {formatRupiah(order.shipping_fee)}

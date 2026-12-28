@@ -25,6 +25,7 @@ declare module '@inertiajs/core' {
             sidebarBadges: Record<string, number>;
             app: {
                 demo: boolean;
+                onlinePayment: boolean;
                 contact: { email: string; phone: string; address: string };
                 social: {
                     instagram: string;

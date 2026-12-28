@@ -1,6 +1,10 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { CheckCircle2, Store } from 'lucide-react';
-import { OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
+import PayButton from '@/components/shop/pay-button';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/format';
 import type { OrderData } from '@/types/domain';
@@ -8,6 +12,8 @@ import type { OrderData } from '@/types/domain';
 export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
     const { app } = usePage().props;
     const grandTotal = orders.reduce((sum, o) => sum + o.total, 0);
+
+    const unpaid = orders.some((o) => o.awaits_payment);
 
     return (
         <>
@@ -24,9 +30,11 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                         {orders.length > 1
                             ? `Pesanan dipecah menjadi ${orders.length} bagian karena berasal dari UMKM yang berbeda. `
                             : ''}
-                        Penjual akan mengonfirmasi pesanan. Pantau statusnya di
-                        halaman Pesanan saya.
+                        {unpaid
+                            ? 'Selesaikan pembayaran tiap pesanan di bawah ini. Penjual memprosesnya setelah pembayaran diterima.'
+                            : 'Penjual akan mengonfirmasi pesanan. Pantau statusnya di halaman Pesanan saya.'}
                         {app.demo &&
+                            !orders.some((o) => o.payment_status) &&
                             ' Ini adalah transaksi demo: tidak ada pembayaran yang ditagihkan.'}
                     </p>
                 </div>
@@ -47,10 +55,22 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                                 </p>
                             </div>
                             <div className="flex items-center justify-between gap-4 sm:justify-end">
-                                <OrderStatusBadge status={o.status} />
+                                {o.payment_status ? (
+                                    <PaymentStatusBadge
+                                        status={o.payment_status}
+                                    />
+                                ) : (
+                                    <OrderStatusBadge status={o.status} />
+                                )}
                                 <span className="font-heading font-extrabold text-navy">
                                     {formatRupiah(o.total)}
                                 </span>
+                                {o.awaits_payment && (
+                                    <PayButton
+                                        orderNumber={o.number}
+                                        size="sm"
+                                    />
+                                )}
                                 <Button asChild variant="outline" size="sm">
                                     <Link href={`/akun/pesanan/${o.number}`}>
                                         Detail

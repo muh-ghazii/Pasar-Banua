@@ -29,6 +29,9 @@ class ProfileController extends SellerController
                 'phone' => $umkm->phone,
                 'whatsapp' => $umkm->whatsapp,
                 'instagram' => $umkm->instagram,
+                'bank_name' => $umkm->bank_name,
+                'bank_account_number' => $umkm->bank_account_number,
+                'bank_account_holder' => $umkm->bank_account_holder,
                 'logo_url' => $umkm->logoUrl(),
                 'cover_url' => $umkm->coverUrl(),
                 'status' => $umkm->status->value,
@@ -37,6 +40,7 @@ class ProfileController extends SellerController
                 'verified_at' => $umkm->verified_at?->toIso8601String(),
                 'is_demo' => $umkm->is_demo,
             ],
+            'banks' => config('pasarbanua.banks'),
             'maxImageMb' => round(config('pasarbanua.uploads.max_image_kb') / 1024, 1),
         ]);
     }
@@ -68,6 +72,9 @@ class ProfileController extends SellerController
             'phone' => $data['phone'],
             'whatsapp' => $data['whatsapp'] ?? null,
             'instagram' => isset($data['instagram']) ? ltrim($data['instagram'], '@') : null,
+            'bank_name' => $data['bank_name'],
+            'bank_account_number' => $data['bank_account_number'],
+            'bank_account_holder' => $data['bank_account_holder'],
         ]);
 
         // UMKM yang ditolak dapat memperbaiki profil lalu diajukan ulang untuk verifikasi.

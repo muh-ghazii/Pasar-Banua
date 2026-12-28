@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\UmkmProfile;
 use App\Models\User;
 use App\Services\CartService;
+use App\Services\MidtransClient;
 use App\Services\WishlistService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -60,6 +61,7 @@ class HandleInertiaRequests extends Middleware
             'sidebarBadges' => fn () => $this->sidebarBadges($user),
             'app' => [
                 'demo' => (bool) config('pasarbanua.demo'),
+                'onlinePayment' => app(MidtransClient::class)->isConfigured(),
                 'contact' => config('pasarbanua.contact'),
                 'social' => config('pasarbanua.social'),
                 'shippingFlat' => (int) config('pasarbanua.shipping_flat'),
@@ -78,6 +80,7 @@ class HandleInertiaRequests extends Middleware
             return [
                 'orders' => Order::where('umkm_profile_id', $user->umkmProfile->id)
                     ->where('status', OrderStatus::Pending)
+                    ->paymentCleared()
                     ->count(),
             ];
         }
@@ -113,6 +116,7 @@ class HandleInertiaRequests extends Middleware
                 'slug' => $umkm->slug,
                 'status' => $umkm->status->value,
                 'status_label' => $umkm->status->label(),
+                'has_bank_account' => $umkm->hasBankAccount(),
                 'logo_url' => $umkm->logoUrl(),
             ] : null,
         ];

@@ -7,7 +7,11 @@ import ListSearch from '@/components/seller/list-search';
 import OrderStatusActions from '@/components/seller/order-status-actions';
 import EmptyState from '@/components/shared/empty-state';
 import Pagination from '@/components/shared/pagination';
-import { DemoBadge, OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatRupiah } from '@/lib/format';
 import type { OrderData, OrderStatus, Paginated } from '@/types/domain';
@@ -151,7 +155,16 @@ export default function SellerOrders({ orders, filters, counts }: Props) {
                                 key: 'status',
                                 header: 'Status',
                                 cell: (o) => (
-                                    <OrderStatusBadge status={o.status} />
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {!o.awaits_payment && (
+                                            <OrderStatusBadge
+                                                status={o.status}
+                                            />
+                                        )}
+                                        <PaymentStatusBadge
+                                            status={o.payment_status}
+                                        />
+                                    </div>
                                 ),
                             },
                             {

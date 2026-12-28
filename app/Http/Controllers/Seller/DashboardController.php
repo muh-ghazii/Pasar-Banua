@@ -28,10 +28,14 @@ class DashboardController extends SellerController
         $statusCounts = (clone $orders)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
         $count = fn (OrderStatus $s) => (int) ($statusCounts[$s->value] ?? 0);
 
+        // Pesanan yang belum dibayar online belum perlu dikerjakan penjual.
+        $awaitingConfirmation = (clone $orders)->where('status', OrderStatus::Pending)->paymentCleared()->count();
+
         // Pendapatan UMKM dihitung dari subtotal barang (ongkir tidak termasuk).
         $revenueCompleted = (int) (clone $orders)->where('status', OrderStatus::Completed)->sum('subtotal');
         $revenueInProgress = (int) (clone $orders)
             ->whereIn('status', [OrderStatus::Pending, OrderStatus::Processing, OrderStatus::Shipped])
+            ->paymentCleared()
             ->sum('subtotal');
 
         $latestOrders = (clone $orders)
@@ -91,8 +95,8 @@ class DashboardController extends SellerController
                 'rejected_products' => (clone $products)->where('status', ProductStatus::Rejected)->count(),
                 'total_products' => (clone $products)->count(),
                 'total_orders' => (int) $statusCounts->sum(),
-                'to_process' => $count(OrderStatus::Pending) + $count(OrderStatus::Processing),
-                'awaiting_confirmation' => $count(OrderStatus::Pending),
+                'to_process' => $awaitingConfirmation + $count(OrderStatus::Processing),
+                'awaiting_confirmation' => $awaitingConfirmation,
                 'completed_orders' => $count(OrderStatus::Completed),
                 'revenue_completed' => $revenueCompleted,
                 'revenue_in_progress' => $revenueInProgress,
@@ -123,6 +127,7 @@ class DashboardController extends SellerController
         $rows = Order::query()
             ->where('umkm_profile_id', $umkmId)
             ->where('status', '!=', OrderStatus::Cancelled)
+            ->paymentCleared()
             ->where('created_at', '>=', $start)
             ->get(['created_at', 'subtotal']);
 

@@ -2,6 +2,7 @@
  * Tipe khusus panel admin. Mengikuti payload dari App\Http\Controllers\Admin\*.
  */
 import type {
+    BankAccount,
     OrderStatus,
     ProductStatus,
     Role,
@@ -70,6 +71,7 @@ export type AdminUmkmDetail = {
     phone: string | null;
     whatsapp: string | null;
     instagram: string | null;
+    bank_account: BankAccount | null;
     logo_url: string | null;
     cover_url: string | null;
     status: UmkmStatus;

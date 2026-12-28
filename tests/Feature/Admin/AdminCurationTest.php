@@ -40,6 +40,15 @@ class AdminCurationTest extends TestCase
         $this->assertSame(1, $umkm->user->notifications()->count());
     }
 
+    public function test_umkm_without_bank_account_cannot_be_approved(): void
+    {
+        $umkm = UmkmProfile::factory()->pending()->withoutBankAccount()->create();
+
+        $this->actingAs($this->admin)->post("/admin/umkm/{$umkm->id}/setujui")->assertRedirect();
+
+        $this->assertSame(UmkmStatus::Pending, $umkm->refresh()->status);
+    }
+
     public function test_rejecting_umkm_requires_reason(): void
     {
         $umkm = UmkmProfile::factory()->pending()->create();

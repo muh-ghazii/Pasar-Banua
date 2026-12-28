@@ -28,6 +28,18 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    | Payment gateway. Kunci sandbox (gratis, transaksi simulasi) diambil dari
+    | dashboard.sandbox.midtrans.com. Tanpa server key, checkout memakai
+    | transfer simulasi.
+    */
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+        'notification_url' => env('MIDTRANS_NOTIFICATION_URL'),
+        'expiry_hours' => (int) env('MIDTRANS_EXPIRY_HOURS', 24),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

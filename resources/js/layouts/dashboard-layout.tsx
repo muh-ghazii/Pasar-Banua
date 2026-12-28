@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ExternalLink, Menu, ShieldCheck, X } from 'lucide-react';
+import { ExternalLink, Landmark, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 import Logo from '@/components/brand/logo';
 import {
@@ -153,7 +153,11 @@ export default function DashboardLayout({
     children: React.ReactNode;
 }) {
     const [open, setOpen] = useState(false);
-    const { app } = usePage().props;
+    const { props, component } = usePage();
+    const { app, auth } = props;
+    const needsBankAccount =
+        auth.user?.umkm?.has_bank_account === false &&
+        component !== 'seller/profile';
     useLiveData();
 
     return (
@@ -227,6 +231,26 @@ export default function DashboardLayout({
 
                 <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                     <div className="mx-auto w-full max-w-[1180px]">
+                        {needsBankAccount && (
+                            <div
+                                role="alert"
+                                className="mb-6 flex flex-col gap-3 rounded-2xl border border-brick/25 bg-brick-100/70 p-4 text-sm sm:flex-row sm:items-center"
+                            >
+                                <Landmark className="size-5 shrink-0 text-brick" />
+                                <p className="flex-1 text-pretty text-navy">
+                                    <span className="font-semibold">
+                                        Rekening pencairan belum diisi.
+                                    </span>{' '}
+                                    Lengkapi agar Anda dapat menambah produk dan
+                                    menerima hasil penjualan.
+                                </p>
+                                <Button asChild variant="navy" size="sm">
+                                    <Link href="/seller/profil">
+                                        Isi rekening
+                                    </Link>
+                                </Button>
+                            </div>
+                        )}
                         {children}
                     </div>
                 </main>

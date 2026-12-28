@@ -2,10 +2,18 @@
 
 namespace App\Http\Requests\Seller;
 
+use App\Concerns\BankAccountValidationRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UmkmProfileRequest extends FormRequest
 {
+    use BankAccountValidationRules;
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['bank_account_number' => $this->normalizeAccountNumber($this->input('bank_account_number'))]);
+    }
+
     public function authorize(): bool
     {
         $umkm = $this->user()->umkmProfile;
@@ -31,6 +39,7 @@ class UmkmProfileRequest extends FormRequest
             'phone' => ['required', 'string', 'regex:/^[0-9+\-\s()]{8,30}$/'],
             'whatsapp' => ['nullable', 'string', 'regex:/^[0-9+\-\s()]{8,30}$/'],
             'instagram' => ['nullable', 'string', 'max:100', 'regex:/^@?[A-Za-z0-9._]{1,30}$/'],
+            ...$this->bankAccountRules(),
             'logo' => $image,
             'cover' => $image,
             'remove_logo' => ['nullable', 'boolean'],
@@ -64,6 +73,7 @@ class UmkmProfileRequest extends FormRequest
     public function messages(): array
     {
         return [
+            ...$this->bankAccountMessages(),
             'phone.regex' => 'Nomor telepon hanya boleh berisi angka, spasi, +, -, dan tanda kurung.',
             'whatsapp.regex' => 'Nomor WhatsApp hanya boleh berisi angka, spasi, +, -, dan tanda kurung.',
             'instagram.regex' => 'Tulis nama akun Instagram saja, misalnya @dapurbanua.',

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Enums\ProductStatus;
 use App\Enums\Role;
 use App\Enums\UmkmStatus;
@@ -29,7 +30,7 @@ class AnalyticsService
      */
     private function transactions(): Builder
     {
-        return Order::query()->where('status', '!=', OrderStatus::Cancelled->value);
+        return Order::query()->where('status', '!=', OrderStatus::Cancelled->value)->paymentCleared();
     }
 
     /**
@@ -160,6 +161,7 @@ class AnalyticsService
             ->join('products', 'products.id', '=', 'order_items.product_id')
             ->join('categories', 'categories.id', '=', 'products.category_id')
             ->where('orders.status', '!=', OrderStatus::Cancelled->value)
+            ->where(fn ($q) => $q->whereNull('orders.payment_status')->orWhere('orders.payment_status', '!=', PaymentStatus::Unpaid->value))
             ->groupBy('categories.id', 'categories.name', 'categories.slug')
             ->orderByDesc('quantity')
             ->limit($limit)

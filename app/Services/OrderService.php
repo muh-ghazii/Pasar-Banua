@@ -3,11 +3,14 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
+use App\Exceptions\PaymentGatewayException;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
 use App\Notifications\AppNotification;
+use App\Support\PaymentMethods;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -15,7 +18,10 @@ use Illuminate\Validation\ValidationException;
 
 class OrderService
 {
-    public function __construct(private readonly CartService $carts) {}
+    public function __construct(
+        private readonly CartService $carts,
+        private readonly MidtransClient $midtrans,
+    ) {}
 
     /**
      * Ubah isi keranjang menjadi pesanan (satu pesanan per UMKM).
@@ -65,6 +71,7 @@ class OrderService
             }
 
             $created = new \Illuminate\Database\Eloquent\Collection;
+            $online = $data['payment_method'] === PaymentMethods::MIDTRANS;
             $shippingFlat = (int) config('pasarbanua.shipping_flat');
 
             foreach ($lines as $umkmId => $group) {
@@ -82,6 +89,8 @@ class OrderService
                     'postal_code' => $data['postal_code'] ?? null,
                     'notes' => $data['notes'] ?? null,
                     'payment_method' => $data['payment_method'],
+                    'payment_status' => $online ? PaymentStatus::Unpaid : null,
+                    'payment_expires_at' => $online ? now()->addHours((int) config('services.midtrans.expiry_hours')) : null,
                     'subtotal' => $subtotal,
                     'shipping_fee' => $shippingFlat,
                     'total' => $subtotal + $shippingFlat,
@@ -116,15 +125,23 @@ class OrderService
         });
 
         foreach ($orders as $order) {
-            $order->umkm->user->notify(new AppNotification(
-                'Pesanan baru masuk',
-                "Pesanan {$order->number} dari {$order->recipient_name} menunggu konfirmasi.",
-                "/seller/pesanan/{$order->number}",
-                'success',
-            ));
+            // Pesanan online baru diteruskan ke penjual setelah lunas.
+            if (! $order->awaitsPayment()) {
+                $this->notifySeller($order);
+            }
         }
 
         return $orders->load(['items', 'umkm']);
+    }
+
+    public function notifySeller(Order $order): void
+    {
+        $order->umkm->user->notify(new AppNotification(
+            'Pesanan baru masuk',
+            "Pesanan {$order->number} dari {$order->recipient_name} menunggu konfirmasi.",
+            "/seller/pesanan/{$order->number}",
+            'success',
+        ));
     }
 
     /**
@@ -132,7 +149,9 @@ class OrderService
      */
     public function transition(Order $order, OrderStatus $to, ?string $note = null, ?User $actor = null): Order
     {
-        return DB::transaction(function () use ($order, $to, $note) {
+        $voidPayment = false;
+
+        $order = DB::transaction(function () use ($order, $to, $note, &$voidPayment) {
             $order = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
 
             if ($order->status->isFinal()) {
@@ -143,7 +162,16 @@ class OrderService
                 return $order;
             }
 
+            if ($order->awaitsPayment() && $to !== OrderStatus::Cancelled) {
+                throw ValidationException::withMessages(['status' => 'Pesanan ini belum dibayar oleh pembeli.']);
+            }
+
             $attributes = ['status' => $to];
+
+            if ($order->awaitsPayment()) {
+                $attributes['payment_status'] = PaymentStatus::Cancelled;
+                $voidPayment = $order->payment_redirect_url !== null;
+            }
 
             match ($to) {
                 OrderStatus::Processing => $attributes['processed_at'] = now(),
@@ -168,6 +196,17 @@ class OrderService
 
             return $order;
         });
+
+        if ($voidPayment) {
+            // Bila gagal dan pembeli tetap membayar, pesanan ditandai perlu pengembalian dana.
+            try {
+                $this->midtrans->cancel($order->number);
+            } catch (PaymentGatewayException $e) {
+                report($e);
+            }
+        }
+
+        return $order;
     }
 
     private function restoreStock(Order $order): void

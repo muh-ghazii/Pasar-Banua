@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import ImageUploader from '@/components/dashboard/image-uploader';
 import PageHeader from '@/components/dashboard/page-header';
+import BankAccountFields from '@/components/shared/bank-account-fields';
 import FormField from '@/components/shared/form-field';
 import { DemoBadge, UmkmStatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,9 @@ type FormData = {
     phone: string;
     whatsapp: string;
     instagram: string;
+    bank_name: string;
+    bank_account_number: string;
+    bank_account_holder: string;
     logo: File[];
     cover: File[];
     remove_logo: boolean;
@@ -60,9 +64,11 @@ function Section({
 export default function SellerProfile({
     umkm,
     maxImageMb,
+    banks,
 }: {
     umkm: SellerUmkmProfile;
     maxImageMb: number;
+    banks: string[];
 }) {
     const form = useForm<FormData>({
         name: umkm.name,
@@ -74,6 +80,9 @@ export default function SellerProfile({
         phone: umkm.phone ?? '',
         whatsapp: umkm.whatsapp ?? '',
         instagram: umkm.instagram ? `@${umkm.instagram}` : '',
+        bank_name: umkm.bank_name ?? '',
+        bank_account_number: umkm.bank_account_number ?? '',
+        bank_account_holder: umkm.bank_account_holder ?? '',
         logo: [],
         cover: [],
         remove_logo: false,
@@ -306,6 +315,18 @@ export default function SellerProfile({
                                     />
                                 </FormField>
                             </div>
+                        </Section>
+
+                        <Section
+                            title="Rekening pencairan"
+                            description="Wajib diisi. Admin memakai rekening ini untuk mencairkan hasil penjualan secara manual. Tidak ditampilkan kepada pembeli."
+                        >
+                            <BankAccountFields
+                                banks={banks}
+                                data={data}
+                                errors={errors}
+                                onChange={(key, value) => setData(key, value)}
+                            />
                         </Section>
                     </div>
 

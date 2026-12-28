@@ -36,6 +36,7 @@ type Props = {
     addresses: Address[];
     defaults: { recipient_name: string; phone: string | null };
     paymentMethods: { value: string; label: string }[];
+    paymentSandbox: boolean;
 };
 
 export default function Checkout({
@@ -43,6 +44,7 @@ export default function Checkout({
     addresses,
     defaults,
     paymentMethods,
+    paymentSandbox,
 }: Props) {
     const { app } = usePage().props;
     const preferred = addresses.find((a) => a.is_default) ?? addresses[0];
@@ -68,6 +70,9 @@ export default function Checkout({
             postal_code: a.postal_code ?? '',
         }));
     };
+
+    const online = form.data.payment_method === 'midtrans';
+    const gatewayActive = paymentMethods.some((m) => m.value === 'midtrans');
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -365,7 +370,20 @@ export default function Checkout({
                                     {errors.payment_method}
                                 </p>
                             )}
-                            {app.demo && (
+                            {online && (
+                                <p className="mt-4 flex items-start gap-2 rounded-lg bg-gold-100/70 p-3 text-xs leading-relaxed text-gold-700">
+                                    <Info className="mt-px size-4 shrink-0" />
+                                    <span>
+                                        Anda akan diarahkan ke halaman Midtrans
+                                        untuk membayar.
+                                        {cart.groups.length > 1 &&
+                                            ` Pesanan dari ${cart.groups.length} UMKM dibayar satu per satu.`}
+                                        {paymentSandbox &&
+                                            ' Pembayaran memakai mode sandbox: transaksinya simulasi dan tidak ada uang yang berpindah.'}
+                                    </span>
+                                </p>
+                            )}
+                            {app.demo && !gatewayActive && (
                                 <p className="mt-4 flex items-start gap-2 rounded-lg bg-gold-100/70 p-3 text-xs leading-relaxed text-gold-700">
                                     <Info className="mt-px size-4 shrink-0" />
                                     Pasar Banua belum terhubung dengan payment
@@ -475,7 +493,9 @@ export default function Checkout({
                                 disabled={form.processing || cart.has_issues}
                             >
                                 {form.processing ? <Spinner /> : <Lock />}
-                                Buat pesanan
+                                {online
+                                    ? 'Buat pesanan dan bayar'
+                                    : 'Buat pesanan'}
                             </Button>
                             <p className="mt-3 text-center text-xs text-muted-foreground">
                                 Total akhir dihitung ulang oleh server.

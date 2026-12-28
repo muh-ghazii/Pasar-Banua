@@ -25,6 +25,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $phone
  * @property string|null $whatsapp
  * @property string|null $instagram
+ * @property string|null $bank_name
+ * @property string|null $bank_account_number
+ * @property string|null $bank_account_holder
  * @property string|null $logo_path
  * @property string|null $cover_path
  * @property UmkmStatus $status
@@ -43,9 +46,13 @@ class UmkmProfile extends Model
 
     protected $fillable = [
         'user_id', 'name', 'slug', 'tagline', 'description', 'story', 'city', 'address',
-        'phone', 'whatsapp', 'instagram', 'logo_path', 'cover_path', 'status',
+        'phone', 'whatsapp', 'instagram', 'bank_name', 'bank_account_number',
+        'bank_account_holder', 'logo_path', 'cover_path', 'status',
         'verified_at', 'rejection_reason', 'is_demo',
     ];
+
+    /** @var list<string> */
+    protected $hidden = ['bank_name', 'bank_account_number', 'bank_account_holder'];
 
     /**
      * @return array<string, string>
@@ -55,6 +62,7 @@ class UmkmProfile extends Model
         return [
             'status' => UmkmStatus::class,
             'verified_at' => 'datetime',
+            'bank_account_number' => 'encrypted',
             'is_demo' => 'boolean',
         ];
     }
@@ -95,6 +103,14 @@ class UmkmProfile extends Model
     public function isApproved(): bool
     {
         return $this->status === UmkmStatus::Approved;
+    }
+
+    /** Rekening pencairan wajib lengkap sebelum UMKM menambah produk atau diverifikasi. */
+    public function hasBankAccount(): bool
+    {
+        return filled($this->bank_name)
+            && filled($this->attributes['bank_account_number'] ?? null)
+            && filled($this->bank_account_holder);
     }
 
     public function logoUrl(): ?string

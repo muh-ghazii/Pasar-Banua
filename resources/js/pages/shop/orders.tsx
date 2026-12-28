@@ -3,7 +3,11 @@ import { ChevronRight, Receipt, Store } from 'lucide-react';
 import ProductImage from '@/components/brand/product-visual';
 import EmptyState from '@/components/shared/empty-state';
 import Pagination from '@/components/shared/pagination';
-import { DemoBadge, OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDate, formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -125,7 +129,10 @@ function OrderCard({ order }: { order: OrderData }) {
                     </p>
                     <div className="flex items-center gap-2">
                         {order.is_demo && <DemoBadge />}
-                        <OrderStatusBadge status={order.status} />
+                        <PaymentStatusBadge status={order.payment_status} />
+                        {!order.awaits_payment && (
+                            <OrderStatusBadge status={order.status} />
+                        )}
                     </div>
                 </div>
                 <div className="flex items-center gap-4 p-4 sm:p-5">

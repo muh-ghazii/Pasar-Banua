@@ -12,7 +12,11 @@ import ProductImage from '@/components/brand/product-visual';
 import PageHeader from '@/components/dashboard/page-header';
 import OrderStatusActions from '@/components/seller/order-status-actions';
 import OrderTimeline from '@/components/shared/order-timeline';
-import { DemoBadge, OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -62,10 +66,21 @@ export default function SellerOrderShow({ order }: { order: OrderData }) {
                 actions={
                     <div className="flex items-center gap-2">
                         {order.is_demo && <DemoBadge />}
-                        <OrderStatusBadge status={order.status} />
+                        <PaymentStatusBadge status={order.payment_status} />
+                        {!order.awaits_payment && (
+                            <OrderStatusBadge status={order.status} />
+                        )}
                     </div>
                 }
             />
+
+            {order.awaits_payment && (
+                <div className="mb-6 rounded-2xl border border-gold/30 bg-gold-100/70 p-4 text-sm text-pretty text-navy">
+                    Pembeli belum menyelesaikan pembayaran. Pesanan dapat
+                    diproses setelah lunas, dan batal otomatis bila melewati{' '}
+                    {formatDateTime(order.payment_expires_at)}.
+                </div>
+            )}
 
             {order.can?.update_status && (
                 <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-teal/20 bg-teal-50 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -142,7 +157,9 @@ export default function SellerOrderShow({ order }: { order: OrderData }) {
                             </div>
                             <div className="flex justify-between border-t border-border/70 pt-2 text-base">
                                 <dt className="font-heading font-bold text-navy">
-                                    Total dibayar pembeli
+                                    {order.awaits_payment
+                                        ? 'Total tagihan pembeli'
+                                        : 'Total dibayar pembeli'}
                                 </dt>
                                 <dd className="font-heading font-extrabold text-navy">
                                     {formatRupiah(order.total)}

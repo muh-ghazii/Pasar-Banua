@@ -48,6 +48,12 @@ class ProductController extends SellerController
 
     public function create(Request $request): Response|RedirectResponse
     {
+        if (! $this->umkm($request)->hasBankAccount()) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => 'Isi rekening pencairan terlebih dahulu sebelum menambah produk.']);
+
+            return to_route('seller.profile.edit');
+        }
+
         if ($request->user()->cannot('create', Product::class)) {
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Status UMKM Anda belum memungkinkan menambah produk. Hubungi admin Pasar Banua.']);
 

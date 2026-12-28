@@ -3,6 +3,9 @@ import { ShoppingBag, Store } from 'lucide-react';
 import { useState } from 'react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import BankAccountFields, {
+    type BankAccountData,
+} from '@/components/shared/bank-account-fields';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +18,7 @@ import { store } from '@/routes/register';
 type Props = {
     passwordRules: string;
     defaultRole: 'customer' | 'seller';
+    banks: string[];
 };
 
 const roles = [
@@ -32,8 +36,13 @@ const roles = [
     },
 ] as const;
 
-export default function Register({ passwordRules, defaultRole }: Props) {
+export default function Register({ passwordRules, defaultRole, banks }: Props) {
     const [role, setRole] = useState<'customer' | 'seller'>(defaultRole);
+    const [bank, setBank] = useState<BankAccountData>({
+        bank_name: '',
+        bank_account_number: '',
+        bank_account_holder: '',
+    });
 
     return (
         <>
@@ -193,6 +202,28 @@ export default function Register({ passwordRules, defaultRole }: Props) {
                                         />
                                         <InputError message={errors.phone} />
                                     </div>
+                                </div>
+                                <div className="grid gap-4 border-t border-teal/20 pt-4">
+                                    <div>
+                                        <p className="text-sm font-semibold text-navy">
+                                            Rekening pencairan
+                                        </p>
+                                        <p className="mt-0.5 text-xs text-pretty text-muted-foreground">
+                                            Tujuan pencairan hasil penjualan.
+                                            Hanya terlihat oleh Anda dan admin.
+                                        </p>
+                                    </div>
+                                    <BankAccountFields
+                                        banks={banks}
+                                        data={bank}
+                                        errors={errors}
+                                        onChange={(key, value) =>
+                                            setBank((b) => ({
+                                                ...b,
+                                                [key]: value,
+                                            }))
+                                        }
+                                    />
                                 </div>
                             </div>
                         )}

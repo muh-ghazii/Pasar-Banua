@@ -27,6 +27,9 @@ class UmkmProfileFactory extends Factory
             'description' => fake()->sentence(12),
             'city' => fake()->randomElement(['Banjarmasin', 'Martapura', 'Kandangan', 'Barabai', 'Amuntai']),
             'phone' => '08'.fake()->numerify('##########'),
+            'bank_name' => 'Bank Kalsel',
+            'bank_account_number' => fake()->numerify('00########'),
+            'bank_account_holder' => fake()->name(),
             'status' => UmkmStatus::Approved,
             'verified_at' => now(),
         ];
@@ -40,6 +43,11 @@ class UmkmProfileFactory extends Factory
     public function rejected(): static
     {
         return $this->state(['status' => UmkmStatus::Rejected, 'verified_at' => null]);
+    }
+
+    public function withoutBankAccount(): static
+    {
+        return $this->state(['bank_name' => null, 'bank_account_number' => null, 'bank_account_holder' => null]);
     }
 
     public function forUser(User $user): static

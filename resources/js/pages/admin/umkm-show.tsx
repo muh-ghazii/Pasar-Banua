@@ -5,6 +5,7 @@ import {
     Ban,
     ExternalLink,
     Instagram,
+    Landmark,
     Mail,
     MapPin,
     Pencil,
@@ -504,6 +505,28 @@ export default function AdminUmkmShow({
                                 </InfoRow>
                             )}
                         </ul>
+                    </section>
+
+                    <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft">
+                        <h2 className="mb-3 font-heading text-base font-bold text-navy">
+                            Rekening pencairan
+                        </h2>
+                        {umkm.bank_account ? (
+                            <ul className="grid gap-2.5">
+                                <InfoRow icon={Landmark}>
+                                    {umkm.bank_account.bank_name}{' '}
+                                    {umkm.bank_account.account_number}
+                                    <span className="block text-xs text-muted-foreground">
+                                        a.n. {umkm.bank_account.account_holder}
+                                    </span>
+                                </InfoRow>
+                            </ul>
+                        ) : (
+                            <p className="text-sm text-pretty text-brick">
+                                Belum diisi. UMKM baru dapat diverifikasi
+                                setelah rekening dilengkapi.
+                            </p>
+                        )}
                     </section>
 
                     {umkm.owner && (

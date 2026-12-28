@@ -95,6 +95,10 @@ class DemoMarketplaceSeeder extends Seeder
                 'phone' => $data['phone'],
                 'whatsapp' => $data['phone'],
                 'instagram' => $data['instagram'],
+                // Rekening rekaan untuk data demo.
+                'bank_name' => 'Bank Kalsel',
+                'bank_account_number' => sprintf('000000%04d', $i + 1),
+                'bank_account_holder' => $data['owner'],
                 'status' => UmkmStatus::Approved,
                 'verified_at' => now()->subDays(80 - $i * 6),
                 'is_demo' => true,
@@ -193,6 +197,9 @@ class DemoMarketplaceSeeder extends Seeder
             'description' => 'Usaha rumahan kue kering dan camilan oleh-oleh. Profil demonstrasi, menunggu verifikasi admin.',
             'city' => 'Martapura',
             'phone' => '081355500101',
+            'bank_name' => 'BRI',
+            'bank_account_number' => '0000000101',
+            'bank_account_holder' => 'Hendra Saputra',
             'status' => UmkmStatus::Pending,
             'is_demo' => true,
         ]);

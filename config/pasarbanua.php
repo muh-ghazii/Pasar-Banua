@@ -46,6 +46,17 @@ return [
         'max_product_images' => 6,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Bank tujuan pencairan UMKM
+    |--------------------------------------------------------------------------
+    */
+    'banks' => [
+        'Bank Kalsel', 'Bank Kalsel Syariah', 'BCA', 'BNI', 'BRI', 'BSI', 'BTN', 'Bank Mandiri',
+        'Bank Danamon', 'Bank Jago', 'Bank Mega', 'Bank Muamalat', 'CIMB Niaga', 'OCBC',
+        'Panin Bank', 'Permata Bank', 'SeaBank',
+    ],
+
     'social' => [
         'instagram' => env('PASARBANUA_INSTAGRAM', 'https://instagram.com/pasarbanua'),
         'facebook' => env('PASARBANUA_FACEBOOK', 'https://facebook.com/pasarbanua'),

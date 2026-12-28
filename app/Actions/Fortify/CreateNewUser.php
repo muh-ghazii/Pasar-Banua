@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Concerns\BankAccountValidationRules;
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Enums\Role;
@@ -16,7 +17,7 @@ use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
 {
-    use PasswordValidationRules, ProfileValidationRules;
+    use BankAccountValidationRules, PasswordValidationRules, ProfileValidationRules;
 
     /**
      * Validasi dan buat pengguna baru. Admin tidak dapat dibuat lewat registrasi publik.
@@ -28,6 +29,8 @@ class CreateNewUser implements CreatesNewUsers
     {
         $isSeller = ($input['role'] ?? null) === Role::Seller->value;
 
+        $input['bank_account_number'] = $this->normalizeAccountNumber($input['bank_account_number'] ?? null);
+
         $validated = Validator::make($input, [
             ...$this->profileRules(),
             'password' => $this->passwordRules(),
@@ -35,7 +38,10 @@ class CreateNewUser implements CreatesNewUsers
             'phone' => [$isSeller ? 'required' : 'nullable', 'string', 'max:30', 'regex:/^[0-9+\-\s()]{8,30}$/'],
             'umkm_name' => [Rule::requiredIf($isSeller), 'nullable', 'string', 'max:120'],
             'city' => [Rule::requiredIf($isSeller), 'nullable', 'string', 'max:100'],
+            // Rekening pencairan hanya berlaku (dan wajib) untuk pendaftar UMKM.
+            ...($isSeller ? $this->bankAccountRules() : []),
         ], [
+            ...$this->bankAccountMessages(),
             'phone.regex' => 'Nomor telepon hanya boleh berisi angka, spasi, +, -, dan tanda kurung.',
             'umkm_name.required' => 'Nama UMKM wajib diisi.',
             'city.required' => 'Kota/kabupaten wajib diisi.',
@@ -61,6 +67,9 @@ class CreateNewUser implements CreatesNewUsers
                     'slug' => Slug::unique(UmkmProfile::class, $validated['umkm_name']),
                     'city' => $validated['city'],
                     'phone' => $validated['phone'],
+                    'bank_name' => $validated['bank_name'],
+                    'bank_account_number' => $validated['bank_account_number'],
+                    'bank_account_holder' => $validated['bank_account_holder'],
                     'status' => UmkmStatus::Pending,
                 ]);
             }

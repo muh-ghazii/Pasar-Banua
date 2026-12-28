@@ -14,6 +14,19 @@ export type OrderStatus =
     | 'completed'
     | 'cancelled';
 
+export type PaymentStatus =
+    | 'unpaid'
+    | 'paid'
+    | 'expired'
+    | 'cancelled'
+    | 'refunded';
+
+export type BankAccount = {
+    bank_name: string;
+    account_number: string;
+    account_holder: string;
+};
+
 export type Paginated<T> = {
     data: T[];
     current_page: number;
@@ -80,6 +93,7 @@ export type SharedUser = {
         slug: string;
         status: UmkmStatus;
         status_label: string;
+        has_bank_account: boolean;
         logo_url: string | null;
     } | null;
 };
@@ -118,6 +132,14 @@ export type OrderData = {
     notes: string | null;
     payment_method: string;
     payment_label: string;
+    payment_status: PaymentStatus | null;
+    payment_channel: string | null;
+    payment_expires_at: string | null;
+    paid_at: string | null;
+    /** Menunggu pembayaran online dari pembeli */
+    awaits_payment: boolean;
+    /** Sudah dibayar tetapi dibatalkan; dana dikembalikan manual */
+    needs_refund: boolean;
     subtotal: number;
     shipping_fee: number;
     total: number;

@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\User;
 
@@ -13,16 +14,20 @@ class OrderPolicy
         return $user->isAdmin() || $this->isBuyer($user, $order) || $this->isSeller($user, $order);
     }
 
-    /** Penjual memperbarui status sesuai alur. */
+    /** Penjual memperbarui status sesuai alur, setelah pembayaran online lunas. */
     public function updateStatus(User $user, Order $order): bool
     {
-        return $this->isSeller($user, $order) && ! $order->status->isFinal();
+        return $this->isSeller($user, $order) && ! $order->status->isFinal() && ! $order->awaitsPayment();
     }
 
-    /** Pembeli boleh membatalkan selama pesanan belum dikonfirmasi penjual. */
+    /**
+     * Pembeli boleh membatalkan selama pesanan belum dikonfirmasi penjual dan
+     * belum dibayar online (setelah lunas, pembatalan perlu pengembalian dana).
+     */
     public function cancel(User $user, Order $order): bool
     {
-        return $this->isBuyer($user, $order) && $order->status === OrderStatus::Pending;
+        return $this->isBuyer($user, $order) && $order->status === OrderStatus::Pending
+            && $order->payment_status !== PaymentStatus::Paid;
     }
 
     /** Pembeli mengonfirmasi pesanan sudah diterima. */

@@ -121,6 +121,9 @@ export type SellerUmkmProfile = {
     phone: string | null;
     whatsapp: string | null;
     instagram: string | null;
+    bank_name: string | null;
+    bank_account_number: string | null;
+    bank_account_holder: string | null;
     logo_url: string | null;
     cover_url: string | null;
     status: UmkmStatus;

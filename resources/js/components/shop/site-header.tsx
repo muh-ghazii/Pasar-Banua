@@ -88,7 +88,9 @@ export default function SiteHeader() {
                             MODE DEMO
                         </span>
                         Produk, UMKM, dan transaksi bersifat simulasi.
-                        Pembayaran dan ekspedisi belum terintegrasi.
+                        {app.onlinePayment
+                            ? 'Pembayaran online memakai mode uji Midtrans; ekspedisi belum terintegrasi.'
+                            : 'Pembayaran dan ekspedisi belum terintegrasi.'}
                     </p>
                 </div>
             )}

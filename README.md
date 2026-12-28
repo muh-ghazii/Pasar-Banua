@@ -2,7 +2,7 @@
 
 Marketplace terkurasi untuk produk kuliner dan kerajinan khas Kalimantan Selatan. Pembeli menemukan produk UMKM lokal beserta ceritanya, UMKM mengelola katalog, stok, dan pesanan, dan admin memverifikasi UMKM serta mengkurasi produk.
 
-> **Mode demo.** Seluruh UMKM, produk, pesanan, dan ulasan hasil seeder adalah fiktif (ditandai `is_demo`). Pembayaran dan ekspedisi **belum** terintegrasi: checkout membuat pesanan sungguhan di database, tetapi tanpa penagihan.
+> **Mode demo.** Seluruh UMKM, produk, pesanan, dan ulasan hasil seeder adalah fiktif (ditandai `is_demo`). Pembayaran online memakai Midtrans **sandbox** (transaksi simulasi, tidak ada uang yang berpindah); ekspedisi belum terintegrasi.
 
 ## Teknologi
 
@@ -58,6 +58,22 @@ Konfigurasi tambahan (opsional) di `.env`:
 | `PASARBANUA_UPLOAD_DISK`        | Disk penyimpanan foto (mis. `s3`) | `public`   |
 | `PASARBANUA_PUBLIC_STORAGE_URL` | URL dasar file publik (CDN)       | `/storage` |
 
+### Payment gateway (Midtrans sandbox, gratis)
+
+1. Daftar di https://dashboard.sandbox.midtrans.com, pilih environment **Sandbox**, lalu salin **Server Key** dari _Settings → Access Keys_.
+2. Isi `.env`. Jangan menaruh kunci di Git.
+
+    ```dotenv
+    MIDTRANS_SERVER_KEY=<server key sandbox>
+    MIDTRANS_NOTIFICATION_URL=https://domain-publik-anda/pembayaran/midtrans/notifikasi
+    ```
+
+Tanpa server key, checkout kembali memakai transfer simulasi. `MIDTRANS_NOTIFICATION_URL` boleh kosong di localhost: status juga diperiksa ke Midtrans saat halaman pesanan dibuka. `php artisan payments:sync` (terjadwal tiap 10 menit bila scheduler berjalan) membatalkan pesanan yang melewati batas bayar (`MIDTRANS_EXPIRY_HOURS`, bawaan 24 jam) dan mengembalikan stok.
+
+Alur: checkout → halaman Midtrans → notifikasi bertanda tangan → server menanyakan status resmi ke Midtrans → pesanan lunas dan penjual diberi tahu. Pesanan dari beberapa UMKM dibayar satu per satu.
+
+Rekening bank wajib diisi penjual saat mendaftar. UMKM lama yang belum mengisinya tetap berjualan, tetapi tidak dapat menambah produk sampai rekening dilengkapi. Pencairan ke penjual dan refund dilakukan **manual** oleh admin.
+
 ### Catatan lingkungan lokal pengembang (Windows)
 
 Folder `.tools/` berisi skrip untuk menjalankan MySQL portabel di port 3310 (`.tools/start-mysql.ps1`) dan `.tools/env.sh` untuk memakai PHP 8.3 dari Herd di Git Bash. Ini hanya untuk mesin pengembang; instalasi biasa tidak membutuhkannya.
@@ -93,7 +109,8 @@ Semua kata sandi: `password`
 
 ### Yang masih simulasi
 
-- Pembayaran (transfer/COD berlabel demo) dan ongkos kirim (tarif flat).
+- Pembayaran Midtrans mode sandbox, COD, dan ongkos kirim (tarif flat).
+- Pencairan dana ke rekening penjual (manual, tidak otomatis).
 - Data UMKM, produk, pesanan, ulasan, dan grafik analitik hasil seeder (berlabel DEMO).
 - Cerita produk tulisan penjual ditandai "Konten contoh" sampai diverifikasi.
 - Notifikasi hanya di dalam aplikasi (tanpa email/WhatsApp).
@@ -123,7 +140,7 @@ Batasan paket gratis:
 php artisan test
 ```
 
-82 tes fitur mencakup autentikasi, akses antar-role, katalog, keranjang, checkout (perhitungan total & stok), pembatalan, CRUD produk & validasi unggahan, alur status pesanan, profil UMKM, kurasi dan verifikasi admin, kategori, serta manajemen pengguna.
+Tes fitur mencakup autentikasi, akses antar-role, katalog, keranjang, checkout (perhitungan total & stok), pembayaran Midtrans (respons tiruan), rekening penjual, pembatalan, CRUD produk & validasi unggahan, alur status pesanan, profil UMKM, kurasi dan verifikasi admin, kategori, serta manajemen pengguna.
 
 ## Struktur penting
 

@@ -6,10 +6,53 @@ use App\Enums\UmkmStatus;
 use App\Models\Product;
 use App\Models\TrainingMaterial;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class SellerProfileStoryTrainingTest extends SellerTestCase
 {
+    /**
+     * @return array<string, string>
+     */
+    private function bank(): array
+    {
+        return ['bank_name' => 'BRI', 'bank_account_number' => '1234-5678 90', 'bank_account_holder' => 'Siti Rahmah'];
+    }
+
+    public function test_bank_account_is_normalized_and_stored_encrypted(): void
+    {
+        $seller = $this->seller();
+
+        $this->actingAs($seller)
+            ->put('/seller/profil', ['name' => 'UMKM Baru', 'city' => 'Banjarmasin', 'phone' => '081234567890', ...$this->bank()])
+            ->assertSessionHasNoErrors();
+
+        $umkm = $seller->umkmProfile->fresh();
+        $this->assertSame('1234567890', $umkm->bank_account_number);
+        $this->assertNotSame('1234567890', DB::table('umkm_profiles')->where('id', $umkm->id)->value('bank_account_number'));
+        $this->assertArrayNotHasKey('bank_account_number', $umkm->toArray());
+    }
+
+    public function test_bank_account_number_and_bank_must_be_valid(): void
+    {
+        $this->actingAs($this->seller())
+            ->put('/seller/profil', [
+                'name' => 'UMKM Baru', 'city' => 'Banjarmasin', 'phone' => '081234567890',
+                'bank_name' => 'Bank Fiktif', 'bank_account_number' => '12ab', 'bank_account_holder' => 'Siti Rahmah',
+            ])
+            ->assertSessionHasErrors(['bank_name', 'bank_account_number']);
+    }
+
+    public function test_existing_seller_without_bank_account_must_fill_it_before_adding_products(): void
+    {
+        $seller = $this->seller([], fn ($f) => $f->withoutBankAccount());
+
+        $this->actingAs($seller)->get('/seller')
+            ->assertInertia(fn ($page) => $page->where('auth.user.umkm.has_bank_account', false));
+        $this->actingAs($seller)->get('/seller/produk/tambah')->assertRedirect('/seller/profil');
+        $this->actingAs($seller)->post('/seller/produk', [])->assertForbidden();
+    }
+
     public function test_seller_can_update_profile_with_logo(): void
     {
         Storage::fake('public');
@@ -25,6 +68,7 @@ class SellerProfileStoryTrainingTest extends SellerTestCase
                 'phone' => '081234567890',
                 'whatsapp' => '081234567890',
                 'instagram' => '@dapuramplang',
+                ...$this->bank(),
                 'logo' => UploadedFile::fake()->image('logo.png', 300, 300),
             ])
             ->assertRedirect('/seller/profil')
@@ -43,7 +87,7 @@ class SellerProfileStoryTrainingTest extends SellerTestCase
 
         $this->actingAs($seller)
             ->put('/seller/profil', ['name' => '', 'city' => '', 'phone' => 'abc'])
-            ->assertSessionHasErrors(['name', 'city', 'phone']);
+            ->assertSessionHasErrors(['name', 'city', 'phone', 'bank_name', 'bank_account_number', 'bank_account_holder']);
     }
 
     public function test_rejected_umkm_is_resubmitted_after_profile_update(): void
@@ -51,7 +95,7 @@ class SellerProfileStoryTrainingTest extends SellerTestCase
         $seller = $this->seller(['rejection_reason' => 'Kontak tidak valid.'], fn ($f) => $f->rejected());
 
         $this->actingAs($seller)
-            ->put('/seller/profil', ['name' => 'UMKM Baru', 'city' => 'Banjarmasin', 'phone' => '081234567890'])
+            ->put('/seller/profil', ['name' => 'UMKM Baru', 'city' => 'Banjarmasin', 'phone' => '081234567890', ...$this->bank()])
             ->assertSessionHasNoErrors();
 
         $umkm = $seller->umkmProfile->fresh();

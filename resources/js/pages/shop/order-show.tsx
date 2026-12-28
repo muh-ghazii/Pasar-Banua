@@ -13,7 +13,12 @@ import { useState } from 'react';
 import ProductImage from '@/components/brand/product-visual';
 import ConfirmDialog from '@/components/shared/confirm-dialog';
 import OrderTimeline from '@/components/shared/order-timeline';
-import { DemoBadge, OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
+import PayButton from '@/components/shop/pay-button';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatRupiah } from '@/lib/format';
 import type { OrderData } from '@/types/domain';
@@ -69,7 +74,10 @@ export default function OrderShow({ order, sellerContact }: Props) {
                     </div>
                     <div className="flex items-center gap-2">
                         {order.is_demo && <DemoBadge />}
-                        <OrderStatusBadge status={order.status} />
+                        <PaymentStatusBadge status={order.payment_status} />
+                        {!order.awaits_payment && (
+                            <OrderStatusBadge status={order.status} />
+                        )}
                     </div>
                 </div>
 
@@ -198,6 +206,26 @@ export default function OrderShow({ order, sellerContact }: Props) {
                     </div>
 
                     <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+                        {order.awaits_payment && (
+                            <section className="grid gap-3 rounded-2xl border border-gold/30 bg-gold-100/70 p-5">
+                                <h2 className="font-heading text-base font-bold text-navy">
+                                    Menunggu pembayaran
+                                </h2>
+                                <p className="text-sm text-pretty text-navy/80">
+                                    Bayar {formatRupiah(order.total)} sebelum{' '}
+                                    {formatDateTime(order.payment_expires_at)}.
+                                    Lewat dari itu pesanan batal otomatis.
+                                </p>
+                                <PayButton orderNumber={order.number} />
+                            </section>
+                        )}
+                        {order.needs_refund && (
+                            <section className="rounded-2xl border border-brick/25 bg-brick-100/70 p-5 text-sm text-pretty text-navy">
+                                Pesanan ini batal setelah dibayar. Admin akan
+                                mengembalikan dana Anda secara manual.
+                            </section>
+                        )}
+
                         <section className="rounded-2xl border border-border/80 bg-ivory p-5">
                             <h2 className="mb-5 font-heading text-base font-bold text-navy">
                                 Status pesanan

@@ -2,20 +2,25 @@
 
 namespace App\Http\Controllers\Shop;
 
+use App\Exceptions\PaymentGatewayException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Shop\CheckoutRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Services\CartService;
+use App\Services\MidtransClient;
 use App\Services\OrderService;
+use App\Services\PaymentService;
+use App\Support\PaymentMethods;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class CheckoutController extends Controller
 {
-    public function create(Request $request, CartService $cart): Response|RedirectResponse
+    public function create(Request $request, CartService $cart, MidtransClient $midtrans): Response|RedirectResponse
     {
         $user = $request->user();
         $summary = $cart->summary($user);
@@ -42,14 +47,15 @@ class CheckoutController extends Controller
                 'recipient_name' => $user->name,
                 'phone' => $user->phone,
             ],
-            'paymentMethods' => collect(OrderResource::PAYMENT_LABELS)->map(fn ($label, $value) => [
-                'value' => $value,
-                'label' => $label,
-            ])->values()->all(),
+            'paymentMethods' => array_map(fn (string $method) => [
+                'value' => $method,
+                'label' => PaymentMethods::label($method),
+            ], PaymentMethods::available()),
+            'paymentSandbox' => ! $midtrans->isProduction(),
         ]);
     }
 
-    public function store(CheckoutRequest $request, OrderService $orders, CartService $cart): RedirectResponse
+    public function store(CheckoutRequest $request, OrderService $orders, CartService $cart, PaymentService $payments): HttpResponse|RedirectResponse
     {
         $summary = $cart->summary($request->user());
 
@@ -60,6 +66,19 @@ class CheckoutController extends Controller
         $placed = $orders->placeFromCart($request->user(), $request->orderData());
 
         $request->session()->flash('placed_orders', $placed->pluck('number')->all());
+
+        // Satu pesanan langsung menuju halaman bayar. Pesanan dari beberapa UMKM
+        // dibayar satu per satu agar pembatalan dan pencairannya tidak tercampur.
+        $first = $placed->first();
+
+        if ($placed->count() === 1 && $first?->awaitsPayment()) {
+            try {
+                return Inertia::location($payments->checkoutUrl($first));
+            } catch (PaymentGatewayException $e) {
+                report($e);
+                Inertia::flash('toast', ['type' => 'error', 'message' => 'Pesanan tersimpan, tetapi halaman pembayaran belum dapat dibuka. Coba lagi lewat tombol Bayar sekarang.']);
+            }
+        }
 
         return to_route('checkout.success');
     }

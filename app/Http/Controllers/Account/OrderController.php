@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Services\OrderService;
+use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -40,9 +41,12 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(Request $request, Order $order): Response
+    public function show(Request $request, Order $order, PaymentService $payments): Response
     {
         $this->authorize('view', $order);
+
+        // Juga menjadi halaman kembali dari Midtrans.
+        $order = $payments->refresh($order);
 
         $order->load(['items.product:id,slug', 'umkm:id,name,slug,city,phone,whatsapp']);
 
@@ -52,9 +56,18 @@ class OrderController extends Controller
         ]);
     }
 
-    public function cancel(Request $request, Order $order, OrderService $orders): RedirectResponse
+    public function cancel(Request $request, Order $order, OrderService $orders, PaymentService $payments): RedirectResponse
     {
         $this->authorize('cancel', $order);
+
+        // Pastikan pembayaran tidak baru saja masuk.
+        $order = $payments->refresh($order, force: true);
+
+        if ($request->user()->cannot('cancel', $order)) {
+            Inertia::flash('toast', ['type' => 'info', 'message' => "Pesanan {$order->number} tidak dapat dibatalkan karena statusnya baru saja berubah."]);
+
+            return back();
+        }
 
         $orders->transition($order, OrderStatus::Cancelled, 'Dibatalkan oleh pembeli.', $request->user());
 

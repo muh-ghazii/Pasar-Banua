@@ -3,6 +3,7 @@
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\Account\WishlistController as AccountWishlistController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Shop\AboutController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CatalogController;
@@ -42,6 +43,8 @@ Route::middleware('throttle:cart')->group(function () {
     Route::delete('/keranjang/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
+Route::post('/pembayaran/midtrans/notifikasi', [PaymentController::class, 'notification'])->name('payments.midtrans.notification');
+
 /*
 |--------------------------------------------------------------------------
 | Wajib login
@@ -58,6 +61,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/akun/pesanan', [AccountOrderController::class, 'index'])->name('account.orders.index');
     Route::get('/akun/pesanan/{order}', [AccountOrderController::class, 'show'])->name('account.orders.show');
+    Route::post('/akun/pesanan/{order}/bayar', [PaymentController::class, 'pay'])->middleware('throttle:checkout')->name('account.orders.pay');
     Route::post('/akun/pesanan/{order}/batal', [AccountOrderController::class, 'cancel'])->name('account.orders.cancel');
     Route::post('/akun/pesanan/{order}/diterima', [AccountOrderController::class, 'received'])->name('account.orders.received');
 

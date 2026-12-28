@@ -59,6 +59,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(fn (Request $request) => Inertia::render('auth/register', [
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
             'defaultRole' => $request->query('sebagai') === 'umkm' ? 'seller' : 'customer',
+            'banks' => config('pasarbanua.banks'),
         ]));
 
         Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));

@@ -1,6 +1,11 @@
 import { usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
-import type { OrderStatus, ProductStatus, UmkmStatus } from '@/types/domain';
+import type {
+    OrderStatus,
+    PaymentStatus,
+    ProductStatus,
+    UmkmStatus,
+} from '@/types/domain';
 
 type Variant = React.ComponentProps<typeof Badge>['variant'];
 
@@ -10,6 +15,14 @@ const orderMap: Record<OrderStatus, { label: string; variant: Variant }> = {
     shipped: { label: 'Dikirim', variant: 'navy' },
     completed: { label: 'Selesai', variant: 'default' },
     cancelled: { label: 'Dibatalkan', variant: 'brick' },
+};
+
+const paymentMap: Record<PaymentStatus, { label: string; variant: Variant }> = {
+    unpaid: { label: 'Belum dibayar', variant: 'gold' },
+    paid: { label: 'Lunas', variant: 'teal' },
+    expired: { label: 'Pembayaran kedaluwarsa', variant: 'neutral' },
+    cancelled: { label: 'Pembayaran batal', variant: 'neutral' },
+    refunded: { label: 'Dana dikembalikan', variant: 'neutral' },
 };
 
 const productMap: Record<ProductStatus, { label: string; variant: Variant }> = {
@@ -27,6 +40,21 @@ const umkmMap: Record<UmkmStatus, { label: string; variant: Variant }> = {
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
     const item = orderMap[status];
+
+    return <Badge variant={item.variant}>{item.label}</Badge>;
+}
+
+/** Status pembayaran online. Kosong untuk pesanan COD dan pesanan lama. */
+export function PaymentStatusBadge({
+    status,
+}: {
+    status: PaymentStatus | null;
+}) {
+    if (!status) {
+        return null;
+    }
+
+    const item = paymentMap[status];
 
     return <Badge variant={item.variant}>{item.label}</Badge>;
 }

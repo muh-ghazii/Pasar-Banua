@@ -7,6 +7,7 @@ use App\Http\Requests\Seller\OrderStatusRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Services\OrderService;
+use App\Services\PaymentService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,9 +48,11 @@ class OrderController extends SellerController
         ]);
     }
 
-    public function show(Request $request, Order $order): Response
+    public function show(Request $request, Order $order, PaymentService $payments): Response
     {
         $this->authorizeOrder($request, $order);
+
+        $order = $payments->refresh($order);
 
         $order->load(['items.product:id,slug', 'user:id,name,email', 'umkm:id,name,slug,city']);
 
@@ -58,14 +61,18 @@ class OrderController extends SellerController
         ]);
     }
 
-    public function updateStatus(OrderStatusRequest $request, Order $order, OrderService $orders): RedirectResponse
+    public function updateStatus(OrderStatusRequest $request, Order $order, OrderService $orders, PaymentService $payments): RedirectResponse
     {
         $this->authorizeOrder($request, $order);
 
         $to = OrderStatus::from($request->string('status')->toString());
         $note = $request->filled('note') ? $request->string('note')->toString() : null;
 
-        $orders->transition($order, $to, $note, $request->user());
+        $order = $orders->transition($order, $to, $note, $request->user());
+
+        if ($order->needsRefund()) {
+            $payments->notifyRefundNeeded($order);
+        }
 
         Inertia::flash('toast', ['type' => 'success', 'message' => "Pesanan {$order->number} kini berstatus: {$to->label()}."]);
 

@@ -15,7 +15,8 @@ class ProductPolicy
         }
 
         return $user->isSeller()
-            && in_array($user->umkmProfile?->status, [UmkmStatus::Pending, UmkmStatus::Approved], true);
+            && in_array($user->umkmProfile?->status, [UmkmStatus::Pending, UmkmStatus::Approved], true)
+            && $user->umkmProfile->hasBankAccount();
     }
 
     public function update(User $user, Product $product): bool

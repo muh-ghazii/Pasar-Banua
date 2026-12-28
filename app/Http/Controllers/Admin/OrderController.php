@@ -9,6 +9,8 @@ use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Models\UmkmProfile;
 use App\Services\OrderService;
+use App\Services\PaymentService;
+use App\Support\PaymentMethods;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,7 +52,7 @@ class OrderController extends Controller
                 'items_count' => (int) $o->items_count,
                 'buyer' => $o->user ? ['name' => $o->user->name, 'email' => $o->user->email] : null,
                 'umkm' => $o->umkm ? ['name' => $o->umkm->name, 'city' => $o->umkm->city] : null,
-                'payment_label' => OrderResource::PAYMENT_LABELS[$o->payment_method] ?? $o->payment_method,
+                'payment_label' => PaymentMethods::label($o->payment_method),
                 'is_demo' => $o->is_demo,
                 'created_at' => $o->created_at?->toIso8601String(),
             ]);
@@ -64,9 +66,11 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(Request $request, Order $order): Response
+    public function show(Request $request, Order $order, PaymentService $payments): Response
     {
-        $order->load(['items.product:id,slug', 'umkm:id,name,slug,city,phone,whatsapp', 'user:id,name,email,phone']);
+        $order = $payments->refresh($order);
+
+        $order->load(['items.product:id,slug', 'umkm', 'user:id,name,email,phone']);
 
         return Inertia::render('admin/order-show', [
             'order' => OrderResource::make($order)->resolve($request),
@@ -75,21 +79,28 @@ class OrderController extends Controller
                 'phone' => $order->umkm->whatsapp ?: $order->umkm->phone,
                 'id' => $order->umkm->id,
             ] : null,
+            'payout' => $order->umkm?->hasBankAccount() ? [
+                'bank_name' => $order->umkm->bank_name,
+                'account_number' => $order->umkm->bank_account_number,
+                'account_holder' => $order->umkm->bank_account_holder,
+            ] : null,
             'canCancel' => ! $order->status->isFinal(),
         ]);
     }
 
-    public function cancel(ReasonRequest $request, Order $order, OrderService $orders): RedirectResponse
+    public function cancel(ReasonRequest $request, Order $order, OrderService $orders, PaymentService $payments): RedirectResponse
     {
+        $order = $payments->refresh($order, force: true);
+
         if ($order->status->isFinal()) {
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Pesanan yang sudah selesai atau dibatalkan tidak dapat diubah.']);
 
             return back();
         }
 
-        $orders->transition($order, OrderStatus::Cancelled, 'Dibatalkan admin: '.$request->validated('reason'), $request->user());
+        $order = $orders->transition($order, OrderStatus::Cancelled, 'Dibatalkan admin: '.$request->validated('reason'), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => "Pesanan {$order->number} dibatalkan dan stok dikembalikan."]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Pesanan {$order->number} dibatalkan dan stok dikembalikan.".($order->needsRefund() ? ' Dana pembeli perlu dikembalikan lewat dashboard Midtrans.' : '')]);
 
         return back();
     }

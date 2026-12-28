@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
+    Landmark,
     Mail,
     MapPin,
     Phone,
@@ -13,10 +14,14 @@ import { ReasonDialog } from '@/components/admin/actions';
 import ProductImage from '@/components/brand/product-visual';
 import PageHeader from '@/components/dashboard/page-header';
 import OrderTimeline from '@/components/shared/order-timeline';
-import { DemoBadge, OrderStatusBadge } from '@/components/shared/status-badge';
+import {
+    DemoBadge,
+    OrderStatusBadge,
+    PaymentStatusBadge,
+} from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatRupiah } from '@/lib/format';
-import type { OrderData } from '@/types/domain';
+import type { BankAccount, OrderData } from '@/types/domain';
 
 function Card({
     title,
@@ -58,11 +63,13 @@ export default function AdminOrderShow({
     buyerPhone,
     sellerContact,
     canCancel,
+    payout,
 }: {
     order: OrderData;
     buyerPhone: string | null;
     sellerContact: { phone: string | null; id: number } | null;
     canCancel: boolean;
+    payout: BankAccount | null;
 }) {
     const { app } = usePage().props;
     const [cancelling, setCancelling] = useState(false);
@@ -98,13 +105,27 @@ export default function AdminOrderShow({
 
             <div className="mb-6 flex flex-wrap items-center gap-2">
                 <OrderStatusBadge status={order.status} />
+                <PaymentStatusBadge status={order.payment_status} />
                 {app.demo && order.is_demo && <DemoBadge />}
-                {app.demo && order.is_demo && (
+                {app.demo && order.is_demo && !order.payment_status && (
                     <span className="text-xs text-muted-foreground">
                         Transaksi simulasi, tanpa pembayaran sungguhan.
                     </span>
                 )}
             </div>
+
+            {order.needs_refund && (
+                <div
+                    role="alert"
+                    className="mb-6 rounded-2xl border border-brick/25 bg-brick-100/70 p-4 text-sm text-pretty text-navy"
+                >
+                    <span className="font-semibold text-brick">
+                        Perlu pengembalian dana.
+                    </span>{' '}
+                    Pembeli sudah membayar {formatRupiah(order.total)}, tetapi
+                    pesanan batal. Lakukan refund lewat dashboard Midtrans.
+                </div>
+            )}
 
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
                 <div className="grid content-start gap-6">
@@ -239,6 +260,30 @@ export default function AdminOrderShow({
                                     Lihat data UMKM
                                 </Link>
                             )}
+                        </Card>
+                    )}
+                    {order.payment_status && (
+                        <Card title="Pencairan ke penjual">
+                            {payout ? (
+                                <ul className="grid gap-2.5">
+                                    <Line icon={Landmark}>
+                                        {payout.bank_name}{' '}
+                                        {payout.account_number}
+                                        <span className="block text-xs text-muted-foreground">
+                                            a.n. {payout.account_holder}
+                                        </span>
+                                    </Line>
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-brick">
+                                    Penjual belum mengisi rekening.
+                                </p>
+                            )}
+                            <p className="mt-3 text-xs text-pretty text-muted-foreground">
+                                Pencairan dilakukan manual oleh admin; Midtrans
+                                tidak meneruskan dana ke penjual secara
+                                otomatis.
+                            </p>
                         </Card>
                     )}
                 </aside>

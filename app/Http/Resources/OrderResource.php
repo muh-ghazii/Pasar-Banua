@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Order;
+use App\Support\PaymentMethods;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,11 +15,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class OrderResource extends JsonResource
 {
-    public const PAYMENT_LABELS = [
-        'transfer_demo' => 'Transfer bank',
-        'cod_demo' => 'Bayar di tempat / COD',
-    ];
-
     /**
      * @return array<string, mixed>
      */
@@ -38,7 +34,13 @@ class OrderResource extends JsonResource
             'postal_code' => $this->postal_code,
             'notes' => $this->notes,
             'payment_method' => $this->payment_method,
-            'payment_label' => self::PAYMENT_LABELS[$this->payment_method] ?? $this->payment_method,
+            'payment_label' => PaymentMethods::label($this->payment_method),
+            'payment_status' => $this->payment_status?->value,
+            'payment_channel' => $this->payment_channel,
+            'payment_expires_at' => $this->payment_expires_at?->toIso8601String(),
+            'paid_at' => $this->paid_at?->toIso8601String(),
+            'awaits_payment' => $this->resource->awaitsPayment(),
+            'needs_refund' => $this->resource->needsRefund(),
             'subtotal' => $this->subtotal,
             'shipping_fee' => $this->shipping_fee,
             'total' => $this->total,

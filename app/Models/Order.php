@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use Carbon\CarbonImmutable;
 use Database\Factories\OrderFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,6 +25,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $postal_code
  * @property string|null $notes
  * @property string $payment_method
+ * @property PaymentStatus|null $payment_status
+ * @property string|null $payment_channel
+ * @property string|null $payment_redirect_url
+ * @property CarbonImmutable|null $payment_expires_at
+ * @property CarbonImmutable|null $paid_at
  * @property int $subtotal
  * @property int $shipping_fee
  * @property int $total
@@ -44,7 +51,8 @@ class Order extends Model
 
     protected $fillable = [
         'number', 'user_id', 'umkm_profile_id', 'status', 'recipient_name', 'phone', 'address_line',
-        'city', 'postal_code', 'notes', 'payment_method', 'subtotal', 'shipping_fee', 'total',
+        'city', 'postal_code', 'notes', 'payment_method', 'payment_status', 'payment_channel',
+        'payment_redirect_url', 'payment_expires_at', 'paid_at', 'subtotal', 'shipping_fee', 'total',
         'tracking_note', 'cancel_reason', 'processed_at', 'shipped_at', 'completed_at',
         'cancelled_at', 'is_demo',
     ];
@@ -56,6 +64,9 @@ class Order extends Model
     {
         return [
             'status' => OrderStatus::class,
+            'payment_status' => PaymentStatus::class,
+            'payment_expires_at' => 'datetime',
+            'paid_at' => 'datetime',
             'subtotal' => 'integer',
             'shipping_fee' => 'integer',
             'total' => 'integer',
@@ -89,6 +100,30 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Pesanan yang tidak sedang menunggu pembayaran online.
+     *
+     * @param  Builder<Order>  $query
+     * @return Builder<Order>
+     */
+    public function scopePaymentCleared(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $q) => $q->whereNull('orders.payment_status')
+            ->orWhere('orders.payment_status', '!=', PaymentStatus::Unpaid->value));
+    }
+
+    /** Menunggu pembayaran online; penjual belum boleh memprosesnya. */
+    public function awaitsPayment(): bool
+    {
+        return $this->payment_status === PaymentStatus::Unpaid && ! $this->status->isFinal();
+    }
+
+    /** Sudah dibayar tetapi batal; dana dikembalikan manual oleh admin. */
+    public function needsRefund(): bool
+    {
+        return $this->payment_status === PaymentStatus::Paid && $this->status === OrderStatus::Cancelled;
     }
 
     public function getRouteKeyName(): string

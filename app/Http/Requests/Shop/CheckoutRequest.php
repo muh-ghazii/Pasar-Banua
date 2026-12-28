@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Shop;
 
+use App\Support\PaymentMethods;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -43,7 +44,7 @@ class CheckoutRequest extends FormRequest
             'city' => ['required', 'string', 'max:100'],
             'postal_code' => ['nullable', 'string', 'regex:/^[0-9]{5}$/'],
             'notes' => ['nullable', 'string', 'max:500'],
-            'payment_method' => ['required', Rule::in(['transfer_demo', 'cod_demo'])],
+            'payment_method' => ['required', Rule::in(PaymentMethods::available())],
             'save_address' => ['nullable', 'boolean'],
         ];
     }

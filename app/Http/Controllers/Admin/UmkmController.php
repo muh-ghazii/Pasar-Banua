@@ -98,6 +98,11 @@ class UmkmController extends Controller
                 'phone' => $umkm->phone,
                 'whatsapp' => $umkm->whatsapp,
                 'instagram' => $umkm->instagram,
+                'bank_account' => $umkm->hasBankAccount() ? [
+                    'bank_name' => $umkm->bank_name,
+                    'account_number' => $umkm->bank_account_number,
+                    'account_holder' => $umkm->bank_account_holder,
+                ] : null,
                 'logo_url' => $umkm->logoUrl(),
                 'cover_url' => $umkm->coverUrl(),
                 'status' => $umkm->status->value,
@@ -139,6 +144,12 @@ class UmkmController extends Controller
 
     public function approve(UmkmProfile $umkm): RedirectResponse
     {
+        if (! $umkm->hasBankAccount()) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => "{$umkm->name} belum mengisi rekening pencairan, jadi belum dapat diverifikasi."]);
+
+            return back();
+        }
+
         $umkm->update([
             'status' => UmkmStatus::Approved,
             'verified_at' => $umkm->verified_at ?? now(),

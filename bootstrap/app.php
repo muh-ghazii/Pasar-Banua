@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Di hosting (Render, dsb.) TLS diterminasi oleh proxy; percayai header X-Forwarded-*.
         $middleware->trustProxies(at: '*');
 
+        // Notifikasi server-ke-server; diamankan dengan tanda tangan Midtrans.
+        $middleware->preventRequestForgery(except: ['pembayaran/midtrans/notifikasi']);
+
         $middleware->web(append: [
             EnsureUserIsActive::class,
             HandleInertiaRequests::class,

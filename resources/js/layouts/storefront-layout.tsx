@@ -1,12 +1,15 @@
 import MobileTabbar from '@/components/shop/mobile-tabbar';
 import SiteFooter from '@/components/shop/site-footer';
 import SiteHeader from '@/components/shop/site-header';
+import { useLiveData } from '@/hooks/use-live-data';
 
 export default function StorefrontLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
+    useLiveData();
+
     return (
         <div className="flex min-h-svh flex-col bg-background">
             <a

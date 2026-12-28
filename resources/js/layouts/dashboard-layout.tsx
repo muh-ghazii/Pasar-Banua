@@ -19,6 +19,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { useCurrentUrl } from '@/hooks/use-current-url';
+import { useLiveData } from '@/hooks/use-live-data';
 import { cn } from '@/lib/utils';
 import type { UmkmStatus } from '@/types/domain';
 
@@ -51,7 +52,6 @@ function NavList({
                 const content = (
                     <Link
                         href={item.href}
-                        prefetch
                         aria-current={active ? 'page' : undefined}
                         onClick={onNavigate}
                         className={cn(
@@ -154,6 +154,7 @@ export default function DashboardLayout({
 }) {
     const [open, setOpen] = useState(false);
     const { app } = usePage().props;
+    useLiveData();
 
     return (
         <div className="min-h-svh bg-background lg:pl-[17rem]">

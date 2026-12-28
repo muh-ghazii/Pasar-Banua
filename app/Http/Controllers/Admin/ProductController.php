@@ -90,7 +90,11 @@ class ProductController extends Controller
     {
         $product->update(['status' => ProductStatus::Approved, 'rejection_reason' => null]);
 
-        $this->notify($product, 'Produk disetujui', "\"{$product->name}\" lolos kurasi dan kini tampil di katalog.", 'success');
+        $message = $product->isPublished()
+            ? "\"{$product->name}\" lolos kurasi dan kini tampil di katalog."
+            : "\"{$product->name}\" lolos kurasi dan akan tampil di katalog setelah UMKM terverifikasi dan produk diaktifkan.";
+
+        $this->notify($product, 'Produk disetujui', $message, 'success');
 
         return $this->done("\"{$product->name}\" disetujui.");
     }

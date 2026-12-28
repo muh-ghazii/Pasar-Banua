@@ -104,6 +104,17 @@ class AdminCurationTest extends TestCase
         $this->assertSame(1, $other->umkm->user->notifications()->count());
     }
 
+    public function test_approval_message_does_not_claim_visibility_when_umkm_is_unverified(): void
+    {
+        $umkm = UmkmProfile::factory()->pending()->create();
+        $product = Product::factory()->pending()->for($umkm, 'umkm')->create();
+
+        $this->actingAs($this->admin)->post("/admin/produk/{$product->id}/setujui");
+
+        $this->assertFalse($product->refresh()->isPublished());
+        $this->assertStringContainsString('setelah UMKM terverifikasi', $umkm->user->notifications()->first()->data['message']);
+    }
+
     public function test_only_approved_products_can_be_featured(): void
     {
         $pending = Product::factory()->pending()->create();

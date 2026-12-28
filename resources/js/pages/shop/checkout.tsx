@@ -72,7 +72,7 @@ export default function Checkout({
     };
 
     const online = form.data.payment_method === 'midtrans';
-    const gatewayActive = paymentMethods.some((m) => m.value === 'midtrans');
+    const transfer = form.data.payment_method === 'transfer_demo';
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -383,14 +383,15 @@ export default function Checkout({
                                     </span>
                                 </p>
                             )}
-                            {app.demo && !gatewayActive && (
+                            {transfer && (
                                 <p className="mt-4 flex items-start gap-2 rounded-lg bg-gold-100/70 p-3 text-xs leading-relaxed text-gold-700">
                                     <Info className="mt-px size-4 shrink-0" />
-                                    Pasar Banua belum terhubung dengan payment
-                                    gateway maupun ekspedisi. Pesanan pada mode
-                                    demo tidak memotong saldo apa pun; penjual
-                                    memperbarui status secara manual dari
-                                    dashboard.
+                                    <span>
+                                        Nomor rekening penjual dan jumlah
+                                        transfer tampil setelah pesanan dibuat.
+                                        {cart.groups.length > 1 &&
+                                            ` Pesanan dari ${cart.groups.length} UMKM ditransfer ke rekening masing-masing.`}
+                                    </span>
                                 </p>
                             )}
                         </section>

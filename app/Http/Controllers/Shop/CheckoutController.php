@@ -96,11 +96,15 @@ class CheckoutController extends Controller
         $orders = Order::query()
             ->where('user_id', $request->user()->id)
             ->whereIn('number', $numbers)
-            ->with(['items', 'umkm:id,name,slug,city'])
+            ->with(['items', 'umkm:id,name,slug,city,phone,whatsapp,bank_name,bank_account_number,bank_account_holder,is_demo'])
             ->get();
 
         return Inertia::render('shop/checkout-success', [
             'orders' => OrderResource::collection($orders)->resolve(),
+            'transfers' => $orders->mapWithKeys(fn (Order $o) => [$o->number => [
+                'account' => $o->transferAccountFor($request->user()),
+                'phone' => $o->umkm?->whatsapp ?: $o->umkm?->phone,
+            ]])->all(),
         ]);
     }
 }

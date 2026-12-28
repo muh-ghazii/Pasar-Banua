@@ -209,8 +209,9 @@ export default function Register({ passwordRules, defaultRole, banks }: Props) {
                                             Rekening pencairan
                                         </p>
                                         <p className="mt-0.5 text-xs text-pretty text-muted-foreground">
-                                            Tujuan pencairan hasil penjualan.
-                                            Hanya terlihat oleh Anda dan admin.
+                                            Tujuan pencairan hasil penjualan,
+                                            dan tampil bagi pembeli yang memilih
+                                            transfer ke rekening Anda.
                                         </p>
                                     </div>
                                     <BankAccountFields

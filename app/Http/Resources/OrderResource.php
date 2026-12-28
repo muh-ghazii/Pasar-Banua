@@ -40,6 +40,7 @@ class OrderResource extends JsonResource
             'payment_expires_at' => $this->payment_expires_at?->toIso8601String(),
             'paid_at' => $this->paid_at?->toIso8601String(),
             'awaits_payment' => $this->resource->awaitsPayment(),
+            'awaits_transfer' => $this->resource->awaitsTransfer(),
             'needs_refund' => $this->resource->needsRefund(),
             'subtotal' => $this->subtotal,
             'shipping_fee' => $this->shipping_fee,

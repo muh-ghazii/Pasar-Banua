@@ -48,10 +48,11 @@ class OrderController extends Controller
         // Juga menjadi halaman kembali dari Midtrans.
         $order = $payments->refresh($order);
 
-        $order->load(['items.product:id,slug', 'umkm:id,name,slug,city,phone,whatsapp']);
+        $order->load(['items.product:id,slug', 'umkm:id,name,slug,city,phone,whatsapp,bank_name,bank_account_number,bank_account_holder,is_demo']);
 
         return Inertia::render('shop/order-show', [
             'order' => OrderResource::make($order)->resolve($request),
+            'transferAccount' => $order->transferAccountFor($request->user()),
             'sellerContact' => $order->umkm ? ['phone' => $order->umkm->whatsapp ?: $order->umkm->phone] : null,
         ]);
     }

@@ -87,10 +87,10 @@ export default function SiteHeader() {
                         <span className="mr-2 rounded bg-gold px-1.5 py-0.5 text-[0.62rem] font-extrabold tracking-wide text-navy">
                             MODE DEMO
                         </span>
-                        Produk, UMKM, dan transaksi bersifat simulasi.
+                        Produk, UMKM, dan transaksi bersifat simulasi.{' '}
                         {app.onlinePayment
                             ? 'Pembayaran online memakai mode uji Midtrans; ekspedisi belum terintegrasi.'
-                            : 'Pembayaran dan ekspedisi belum terintegrasi.'}
+                            : 'Rekening penjual adalah contoh; jangan mentransfer uang sungguhan.'}
                     </p>
                 </div>
             )}

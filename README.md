@@ -68,7 +68,7 @@ Konfigurasi tambahan (opsional) di `.env`:
     MIDTRANS_NOTIFICATION_URL=https://domain-publik-anda/pembayaran/midtrans/notifikasi
     ```
 
-Tanpa server key, checkout kembali memakai transfer simulasi. `MIDTRANS_NOTIFICATION_URL` boleh kosong di localhost: status juga diperiksa ke Midtrans saat halaman pesanan dibuka. `php artisan payments:sync` (terjadwal tiap 10 menit bila scheduler berjalan) membatalkan pesanan yang melewati batas bayar (`MIDTRANS_EXPIRY_HOURS`, bawaan 24 jam) dan mengembalikan stok.
+Tanpa server key, checkout memakai transfer langsung ke rekening penjual: nomor rekening hanya tampil bagi pembeli pesanan itu selama menunggu konfirmasi, lalu penjual memeriksa dana masuk secara manual. `MIDTRANS_NOTIFICATION_URL` boleh kosong di localhost: status juga diperiksa ke Midtrans saat halaman pesanan dibuka. `php artisan payments:sync` (terjadwal tiap 10 menit bila scheduler berjalan) membatalkan pesanan yang melewati batas bayar (`MIDTRANS_EXPIRY_HOURS`, bawaan 24 jam) dan mengembalikan stok.
 
 Alur: checkout → halaman Midtrans → notifikasi bertanda tangan → server menanyakan status resmi ke Midtrans → pesanan lunas dan penjual diberi tahu. Pesanan dari beberapa UMKM dibayar satu per satu.
 

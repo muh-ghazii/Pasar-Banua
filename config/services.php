@@ -31,7 +31,7 @@ return [
     /*
     | Payment gateway. Kunci sandbox (gratis, transaksi simulasi) diambil dari
     | dashboard.sandbox.midtrans.com. Tanpa server key, checkout memakai
-    | transfer simulasi.
+    | transfer langsung ke rekening penjual.
     */
     'midtrans' => [
         'server_key' => env('MIDTRANS_SERVER_KEY'),

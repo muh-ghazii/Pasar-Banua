@@ -86,7 +86,9 @@ export default function SellerOrderShow({ order }: { order: OrderData }) {
                 <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-teal/20 bg-teal-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-pretty text-teal-700">
                         {order.status === 'pending'
-                            ? 'Pesanan baru menunggu konfirmasi Anda. Periksa stok lalu terima pesanan.'
+                            ? order.awaits_transfer
+                                ? `Periksa mutasi rekening Anda. Terima pesanan setelah transfer ${formatRupiah(order.total)} dengan berita ${order.number} masuk.`
+                                : 'Pesanan baru menunggu konfirmasi Anda. Periksa stok lalu terima pesanan.'
                             : order.status === 'processing'
                               ? 'Siapkan dan kemas pesanan, lalu tandai dikirim beserta catatan pengiriman.'
                               : 'Pesanan dalam pengiriman. Pembeli akan mengonfirmasi saat barang diterima.'}
@@ -157,7 +159,8 @@ export default function SellerOrderShow({ order }: { order: OrderData }) {
                             </div>
                             <div className="flex justify-between border-t border-border/70 pt-2 text-base">
                                 <dt className="font-heading font-bold text-navy">
-                                    {order.awaits_payment
+                                    {order.awaits_payment ||
+                                    order.awaits_transfer
                                         ? 'Total tagihan pembeli'
                                         : 'Total dibayar pembeli'}
                                 </dt>

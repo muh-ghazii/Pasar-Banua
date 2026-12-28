@@ -319,7 +319,7 @@ export default function SellerProfile({
 
                         <Section
                             title="Rekening pencairan"
-                            description="Wajib diisi. Admin memakai rekening ini untuk mencairkan hasil penjualan secara manual. Tidak ditampilkan kepada pembeli."
+                            description="Wajib diisi. Dipakai admin untuk mencairkan hasil penjualan, dan ditampilkan kepada pembeli yang memilih transfer ke rekening Anda."
                         >
                             <BankAccountFields
                                 banks={banks}

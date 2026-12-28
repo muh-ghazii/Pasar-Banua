@@ -162,4 +162,54 @@ class CartCheckoutTest extends TestCase
 
         $this->actingAs($user)->post("/produk/{$product->slug}/ulasan", ['rating' => 5])->assertForbidden();
     }
+
+    public function test_transfer_account_is_shown_only_to_the_buyer_until_the_seller_confirms(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['stock' => 5]);
+        $umkm = $product->umkm;
+        $number = $umkm->bank_account_number;
+
+        $this->actingAs($user)->post('/keranjang', ['product_id' => $product->id]);
+        $this->actingAs($user)->post('/checkout', $this->checkoutPayload());
+
+        $order = Order::query()->sole();
+        $path = "/akun/pesanan/{$order->number}";
+
+        $this->actingAs($user)->get('/checkout/selesai')
+            ->assertInertia(fn (Assert $page) => $page->where("transfers.{$order->number}.account.account_number", $number));
+        $this->actingAs($user)->get($path)->assertInertia(fn (Assert $page) => $page
+            ->where('order.awaits_transfer', true)
+            ->where('transferAccount.bank_name', $umkm->bank_name)
+            ->where('transferAccount.account_number', $number)
+            ->where('transferAccount.account_holder', $umkm->bank_account_holder));
+
+        $this->actingAs(User::factory()->create())->get($path)->assertForbidden();
+        $this->assertStringNotContainsString($number, $this->actingAs($user)->get("/umkm/{$umkm->slug}")->getContent());
+
+        $order->update(['status' => OrderStatus::Processing]);
+        $this->actingAs($user)->get($path)->assertInertia(fn (Assert $page) => $page
+            ->where('order.awaits_transfer', false)
+            ->where('transferAccount', null));
+    }
+
+    public function test_cod_order_and_seller_without_account_show_no_transfer_account(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['stock' => 5]);
+
+        foreach (['cod_demo', 'transfer_demo'] as $method) {
+            $this->actingAs($user)->post('/keranjang', ['product_id' => $product->id]);
+            $this->actingAs($user)->post('/checkout', $this->checkoutPayload(['payment_method' => $method]));
+        }
+
+        $product->umkm->update(['bank_name' => null, 'bank_account_number' => null, 'bank_account_holder' => null]);
+
+        foreach (['cod_demo' => false, 'transfer_demo' => true] as $method => $awaits) {
+            $order = Order::query()->where('payment_method', $method)->sole();
+            $this->actingAs($user)->get("/akun/pesanan/{$order->number}")->assertInertia(fn (Assert $page) => $page
+                ->where('order.awaits_transfer', $awaits)
+                ->where('transferAccount', null));
+        }
+    }
 }

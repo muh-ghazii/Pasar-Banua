@@ -5,15 +5,26 @@ import {
     PaymentStatusBadge,
 } from '@/components/shared/status-badge';
 import PayButton from '@/components/shop/pay-button';
+import TransferInstructions from '@/components/shop/transfer-instructions';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/format';
-import type { OrderData } from '@/types/domain';
+import type { OrderData, TransferAccount } from '@/types/domain';
 
-export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
+export default function CheckoutSuccess({
+    orders,
+    transfers,
+}: {
+    orders: OrderData[];
+    transfers: Record<
+        string,
+        { account: TransferAccount | null; phone: string | null }
+    >;
+}) {
     const { app } = usePage().props;
     const grandTotal = orders.reduce((sum, o) => sum + o.total, 0);
 
     const unpaid = orders.some((o) => o.awaits_payment);
+    const transferring = orders.some((o) => o.awaits_transfer);
 
     return (
         <>
@@ -32,7 +43,9 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
                             : ''}
                         {unpaid
                             ? 'Selesaikan pembayaran tiap pesanan di bawah ini. Penjual memprosesnya setelah pembayaran diterima.'
-                            : 'Penjual akan mengonfirmasi pesanan. Pantau statusnya di halaman Pesanan saya.'}
+                            : transferring
+                              ? 'Transfer ke rekening penjual di bawah ini. Penjual memproses pesanan setelah dananya masuk.'
+                              : 'Penjual akan mengonfirmasi pesanan. Pantau statusnya di halaman Pesanan saya.'}
                         {app.demo &&
                             !orders.some((o) => o.payment_status) &&
                             ' Ini adalah transaksi demo: tidak ada pembayaran yang ditagihkan.'}
@@ -41,42 +54,52 @@ export default function CheckoutSuccess({ orders }: { orders: OrderData[] }) {
 
                 <ul className="mt-10 grid gap-3">
                     {orders.map((o) => (
-                        <li
-                            key={o.id}
-                            className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-5 sm:flex-row sm:items-center sm:justify-between"
-                        >
-                            <div className="min-w-0">
-                                <p className="font-heading text-sm font-bold text-navy">
-                                    {o.number}
-                                </p>
-                                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                                    <Store className="size-4 text-teal" />
-                                    {o.umkm?.name} · {o.items.length} produk
-                                </p>
+                        <li key={o.id} className="grid gap-3">
+                            <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="min-w-0">
+                                    <p className="font-heading text-sm font-bold text-navy">
+                                        {o.number}
+                                    </p>
+                                    <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                                        <Store className="size-4 text-teal" />
+                                        {o.umkm?.name} · {o.items.length} produk
+                                    </p>
+                                </div>
+                                <div className="flex items-center justify-between gap-4 sm:justify-end">
+                                    {o.payment_status ? (
+                                        <PaymentStatusBadge
+                                            status={o.payment_status}
+                                        />
+                                    ) : (
+                                        <OrderStatusBadge status={o.status} />
+                                    )}
+                                    <span className="font-heading font-extrabold text-navy">
+                                        {formatRupiah(o.total)}
+                                    </span>
+                                    {o.awaits_payment && (
+                                        <PayButton
+                                            orderNumber={o.number}
+                                            size="sm"
+                                        />
+                                    )}
+                                    <Button asChild variant="outline" size="sm">
+                                        <Link
+                                            href={`/akun/pesanan/${o.number}`}
+                                        >
+                                            Detail
+                                        </Link>
+                                    </Button>
+                                </div>
                             </div>
-                            <div className="flex items-center justify-between gap-4 sm:justify-end">
-                                {o.payment_status ? (
-                                    <PaymentStatusBadge
-                                        status={o.payment_status}
-                                    />
-                                ) : (
-                                    <OrderStatusBadge status={o.status} />
-                                )}
-                                <span className="font-heading font-extrabold text-navy">
-                                    {formatRupiah(o.total)}
-                                </span>
-                                {o.awaits_payment && (
-                                    <PayButton
-                                        orderNumber={o.number}
-                                        size="sm"
-                                    />
-                                )}
-                                <Button asChild variant="outline" size="sm">
-                                    <Link href={`/akun/pesanan/${o.number}`}>
-                                        Detail
-                                    </Link>
-                                </Button>
-                            </div>
+                            {o.awaits_transfer && (
+                                <TransferInstructions
+                                    order={o}
+                                    account={
+                                        transfers[o.number]?.account ?? null
+                                    }
+                                    phone={transfers[o.number]?.phone}
+                                />
+                            )}
                         </li>
                     ))}
                 </ul>

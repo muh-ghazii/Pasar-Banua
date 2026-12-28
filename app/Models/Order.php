@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Support\PaymentMethods;
 use Carbon\CarbonImmutable;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -118,6 +119,34 @@ class Order extends Model
     public function awaitsPayment(): bool
     {
         return $this->payment_status === PaymentStatus::Unpaid && ! $this->status->isFinal();
+    }
+
+    /** Transfer langsung ke penjual yang belum dikonfirmasi penjual. */
+    public function awaitsTransfer(): bool
+    {
+        return $this->payment_method === PaymentMethods::TRANSFER && $this->status === OrderStatus::Pending;
+    }
+
+    /**
+     * Rekening tujuan transfer. Hanya untuk pembeli pesanan ini, dan hanya
+     * selama transfernya masih ditunggu.
+     *
+     * @return array{bank_name: string|null, account_number: string|null, account_holder: string|null, is_demo: bool}|null
+     */
+    public function transferAccountFor(User $viewer): ?array
+    {
+        $umkm = $this->umkm;
+
+        if ($viewer->id !== $this->user_id || ! $this->awaitsTransfer() || ! $umkm?->hasBankAccount()) {
+            return null;
+        }
+
+        return [
+            'bank_name' => $umkm->bank_name,
+            'account_number' => $umkm->bank_account_number,
+            'account_holder' => $umkm->bank_account_holder,
+            'is_demo' => $umkm->is_demo,
+        ];
     }
 
     /** Sudah dibayar tetapi batal; dana dikembalikan manual oleh admin. */

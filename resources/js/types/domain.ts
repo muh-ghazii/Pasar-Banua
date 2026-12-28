@@ -27,6 +27,8 @@ export type BankAccount = {
     account_holder: string;
 };
 
+export type TransferAccount = BankAccount & { is_demo: boolean };
+
 export type Paginated<T> = {
     data: T[];
     current_page: number;
@@ -138,6 +140,8 @@ export type OrderData = {
     paid_at: string | null;
     /** Menunggu pembayaran online dari pembeli */
     awaits_payment: boolean;
+    /** Transfer langsung ke penjual, menunggu konfirmasi penjual */
+    awaits_transfer: boolean;
     /** Sudah dibayar tetapi dibatalkan; dana dikembalikan manual */
     needs_refund: boolean;
     subtotal: number;

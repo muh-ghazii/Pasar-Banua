@@ -19,16 +19,22 @@ import {
     PaymentStatusBadge,
 } from '@/components/shared/status-badge';
 import PayButton from '@/components/shop/pay-button';
+import TransferInstructions from '@/components/shop/transfer-instructions';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, formatRupiah } from '@/lib/format';
-import type { OrderData } from '@/types/domain';
+import type { OrderData, TransferAccount } from '@/types/domain';
 
 type Props = {
     order: OrderData;
+    transferAccount: TransferAccount | null;
     sellerContact: { phone: string | null } | null;
 };
 
-export default function OrderShow({ order, sellerContact }: Props) {
+export default function OrderShow({
+    order,
+    transferAccount,
+    sellerContact,
+}: Props) {
     const [confirm, setConfirm] = useState<'cancel' | 'received' | null>(null);
     const [processing, setProcessing] = useState(false);
 
@@ -83,6 +89,13 @@ export default function OrderShow({ order, sellerContact }: Props) {
 
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
                     <div className="space-y-6">
+                        {order.awaits_transfer && (
+                            <TransferInstructions
+                                order={order}
+                                account={transferAccount}
+                                phone={sellerContact?.phone}
+                            />
+                        )}
                         <section className="overflow-hidden rounded-2xl border border-border/80 bg-card">
                             <header className="flex items-center justify-between gap-3 border-b border-border/70 bg-cream-200/40 px-5 py-3">
                                 <Link
